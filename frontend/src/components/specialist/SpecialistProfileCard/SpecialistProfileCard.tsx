@@ -37,7 +37,7 @@ export const SpecialistProfileCard = ({ className, specialist, actions, isLoadin
                     isLoading={isLoading}
                     src={specialist.avatar_url}
                     className="profile-card__photo"
-                    alt={specialist.full_name}
+                    alt={specialist.full_name ?? ''}
                     shape="rectangle"
                     fluid
                 />

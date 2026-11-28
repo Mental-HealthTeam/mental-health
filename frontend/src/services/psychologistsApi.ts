@@ -2,9 +2,10 @@ import { createApi } from '@reduxjs/toolkit/query/react'
 
 import type { Booking } from '../types/booking'
 import type { GetPsychologistsParams, Psychologist, SymptomCode } from '../types/psychologist'
-import type { SpecialistProfile } from '../types/specialist'
+import type { SpecialistMeResponse, SpecialistProfile } from '../types/specialist'
 import { baseQueryWithReauth } from './baseQueryWithReauth'
 import type { SessionBooking, SessionsResponse } from '../types/session'
+import { normalizeCertificates } from '../utils/normalizeCertificates'
 
 export const psychologistsApi = createApi({
     reducerPath: 'psychologistsApi',
@@ -57,6 +58,13 @@ export const psychologistsApi = createApi({
                 url: `/psychologists/${id}`,
                 method: 'GET',
                 params: { lang },
+            }),
+            transformResponse: (raw: SpecialistMeResponse): SpecialistProfile => ({
+                ...raw,
+                certificates: normalizeCertificates(raw.certificates),
+                certificates_eng: raw.certificates_eng
+                    ? normalizeCertificates(raw.certificates_eng)
+                    : raw.certificates_eng,
             }),
         }),
 

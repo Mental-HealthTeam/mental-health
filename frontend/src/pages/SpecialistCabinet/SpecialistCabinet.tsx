@@ -16,6 +16,7 @@ import './SpecialistCabinet.scss'
 import { useMeQuery } from '../../services/authApi'
 import { localizeProfile } from '../../utils/localizeProfile'
 import { useGetSpecialistMeQuery } from '../../services/specialistProfileApi'
+import { ClientProfileCardSkeleton } from '../../components/ClientProfileCard/ClientProfileCardSkeleton'
 
 export const SpecialistCabinet = () => {
     const navigate = useNavigate()
@@ -24,8 +25,23 @@ export const SpecialistCabinet = () => {
         data: profile,
         isError: isErrorPsychologist,
         isLoading: isLoadingPsychologist,
+        refetch: refetchProfile,
     } = useGetSpecialistMeQuery({ lang: i18n.language })
-    const { data: me } = useMeQuery()
+
+    const {
+        data: me,
+        isError: isErrorMe,
+        isLoading: isLoadingMe,
+        refetch: refetchMe,
+    } = useMeQuery()
+
+    const isLoading = isLoadingPsychologist || isLoadingMe
+    const isError = isErrorPsychologist || isErrorMe
+
+    const handleRetry = () => {
+        if (isErrorPsychologist) void refetchProfile()
+        if (isErrorMe) void refetchMe()
+    }
 
     const specialist = useMemo(() => {
         if (!profile || !me) return undefined
@@ -50,8 +66,15 @@ export const SpecialistCabinet = () => {
                 <Container className="specialist-cabinet__container">
                     <BackButton />
 
-                    {isLoadingPsychologist && <p>{t('loading')}</p>}
-                    {isErrorPsychologist && <p role="alert">{t('loadError')}</p>}
+                    {isLoading && !specialist && <ClientProfileCardSkeleton />}
+                    {isError && !specialist && (
+                        <div role="alert">
+                            <p>{t('loadError')}</p>
+                            <button type="button" onClick={() => handleRetry()}>
+                                {t('retry')}
+                            </button>
+                        </div>
+                    )}
                     {specialist && (
                         <>
                             <h1 className="specialist-cabinet__title">{t('title')}</h1>

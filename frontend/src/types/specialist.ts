@@ -56,6 +56,14 @@ export type SpecialistProfile = {
     mock_slots: Slot[]
 }
 
+export type CertificateItem = string | { title: string }
+
+// GET /api/psychologists/me/profile (certificates можуть бути у двох форматах)
+export type SpecialistMeResponse = Omit<SpecialistProfile, 'certificates' | 'certificates_eng'> & {
+    certificates: CertificateItem[]
+    certificates_eng?: CertificateItem[] | null
+}
+
 // GET/PUT /api/psychologists/me/payout-details
 export type PayoutDetails = {
     iban: string

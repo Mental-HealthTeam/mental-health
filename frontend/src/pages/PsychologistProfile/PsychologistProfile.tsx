@@ -86,6 +86,7 @@ export const PsychologistProfile = () => {
                     animate={{ opacity: isLanguageLoading && !prefersReducedMotion ? 0.75 : 1 }}
                     transition={{ duration: prefersReducedMotion ? 0 : 0.18, ease: 'easeOut' }}
                     aria-busy={isLanguageLoading}
+                    className="psychologist-profile__body"
                 >
                     <SpecialistProfileCard
                         className="psychologist-profile__specialist-card"
