@@ -10,7 +10,7 @@ from pydantic import (
     Field, HttpUrl,
 )
 
-from database.models.models import SymptomCode, Language
+from database.models.models import SymptomCode, Language, Gender
 
 
 class MockSlot(BaseModel):
@@ -25,6 +25,7 @@ class PsychologistListItem(BaseModel):
     psychologist_id: UUID
     full_name: str
     avatar_url: str | None
+    session_minutes: int
     experience_years: int
     price_per_hour: Decimal
     methods: list[str]
@@ -140,3 +141,12 @@ class PsychologistProfileResponse(BaseModel):
     experience_years: int
     price_per_hour: Decimal
     mock_slots: list[MockSlot]
+
+
+class FeaturedPsychologistResponse(BaseModel):
+    psychologist_id: UUID
+    full_name: str
+    gender: Gender
+    languages: list
+    short_bio: str
+    avatar_url: str | None

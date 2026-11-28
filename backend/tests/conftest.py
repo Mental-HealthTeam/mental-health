@@ -34,6 +34,7 @@ from database.models.models import (
     Psychologist,
     PsychologistSpecialization,
     PsychologistStatus,
+    Review,
     SymptomCode,
     User,
     UserRole,
@@ -431,6 +432,75 @@ def make_paid_booking(make_booking):
         )
         defaults.update(kwargs)
         return await make_booking(client, psychologist, **defaults)
+    return _make
+
+
+@pytest.fixture
+def make_review(db_session, make_booking, slot):
+    """A review of a completed session; every review gets its own booking."""
+    async def _make(
+        client: User,
+        psychologist: Psychologist,
+        *,
+        rating: int = 5,
+        review_text: str | None = "Дуже корисна сесія, дякую.",
+        review_text_eng: str | None = "A very helpful session, thanks.",
+        **extra,
+    ) -> Review:
+        booking = await make_booking(
+            client,
+            psychologist,
+            status=BookingStatus.COMPLETED,
+            selected_time=slot(days=-next(_counter)),
+        )
+        review = Review(
+            booking_id=booking.id,
+            client_id=client.id,
+            psychologist_id=psychologist.psychologist_id,
+            rating=rating,
+            review_text=review_text,
+            review_text_eng=review_text_eng,
+            **extra,
+        )
+        db_session.add(review)
+        await db_session.commit()
+        return review
+    return _make
+
+
+@pytest_asyncio.fixture
+async def completed_booking(client_user, psychologist, make_booking):
+    return await make_booking(
+        client_user, psychologist, status=BookingStatus.COMPLETED
+    )
+
+
+@pytest.fixture
+def review_payload(client_user, completed_booking):
+    """A valid body for POST /api/reviews."""
+    return {
+        "booking_id": str(completed_booking.id),
+        "client_id": str(client_user.id),
+        "psychologist_id": str(completed_booking.psychologist_id),
+        "rating": 5,
+        "review_text": "Дуже корисна сесія, дякую.",
+    }
+
+
+@pytest_asyncio.fixture
+async def reviewer(make_user):
+    """A client who can appear on the main page: has a name and an avatar."""
+    return await make_user(
+        name="Оля", avatar_url="https://example.com/client.jpg"
+    )
+
+
+@pytest.fixture
+def make_featured_psychologist(make_psychologist):
+    """A psychologist with an avatar, as the featured reviews require."""
+    async def _make(**kwargs) -> Psychologist:
+        kwargs.setdefault("avatar_url", "https://example.com/psychologist.jpg")
+        return await make_psychologist(**kwargs)
     return _make
 
 
