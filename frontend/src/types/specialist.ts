@@ -58,15 +58,15 @@ export type SpecialistProfile = {
 
 // GET/PUT /api/psychologists/me/payout-details
 export type PayoutDetails = {
-  iban: string
-  tax_id: string
-  account_name: string
+    iban: string
+    tax_id: string
+    account_name: string
 }
 
 // PATCH /api/psychologists/me/profile
 export type UpdateProfileBody = {
     title?: string
-    bio?: SpecialistBio
+    bio?: Omit<SpecialistBio, 'scope'> & { scope?: string }
     topics?: SymptomCode[]
     methods?: string[]
     certificates?: string[]
@@ -76,13 +76,13 @@ export type UpdateProfileBody = {
 }
 
 export type ProfileFormState = {
-  name: string
-  experience_years: string
-  price_per_hour: string
-  approach: string
-  about: string
-  certificates: string[]
-  topics: SymptomCode[]
+    name: string
+    experience_years: string
+    price_per_hour: string
+    approach: string
+    about: string
+    certificates: string[]
+    topics: SymptomCode[]
 }
 
 export type OnFieldChange = <K extends keyof ProfileFormState>(

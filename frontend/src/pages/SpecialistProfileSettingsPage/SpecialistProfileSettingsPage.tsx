@@ -94,11 +94,13 @@ const ProfileEditor = ({ specialist }: ProfileEditorProps) => {
     const [updateMe] = useUpdateProfileMutation()
 
     const handleSubmit = async (values: SpecialistProfileSubmit) => {
+        const scope = initialProfile.bio?.scope?.trim()
+
         const body: UpdateProfileBody = {
             bio: {
                 about: values.about,
                 approach: values.approach,
-                scope: initialProfile.bio?.scope ?? '',
+                ...(scope ? { scope } : {}),
             },
             experience_years: values.experience_years,
             price_per_hour: Number(values.price_per_hour),
