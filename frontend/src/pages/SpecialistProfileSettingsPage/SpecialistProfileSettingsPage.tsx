@@ -3,7 +3,6 @@ import { Footer } from '../../components/Footer'
 import { Header } from '../../components/Header'
 import { BackButton } from '../../components/UI/Buttons'
 import './SpecialistProfileSettingsPage.scss'
-import { AiChat } from '../../components/AiChat'
 import { SpecialistProfileForm } from '../../components/SpecialistProfileForm/SpecialistProfileForm'
 import type {
     SpecialistProfileSubmit,
@@ -24,6 +23,7 @@ import {
     useGetSpecialistMeQuery,
     useUpdateSpecialistProfileMutation,
 } from '../../services/specialistProfileApi'
+import { PageLoadingOverlay } from '../../components/UI/PageLoadingOverlay'
 
 type ProfileEditorProps = {
     specialist: SpecialistProfile
@@ -150,6 +150,7 @@ export const SpecialistProfileSettingsPage = () => {
 
     const isError = isErrorPsychologist || isErrorMe
     const isLoading = isLoadingPsychologist || isLoadingMe
+    const isProfileLoading = isLoading && (!profile || !me)
 
     const specialist = useMemo<SpecialistProfile | undefined>(() => {
         if (!profile || !me) return undefined
@@ -172,8 +173,6 @@ export const SpecialistProfileSettingsPage = () => {
 
                     <h1 className="specialist-profile-settings__title">{t('title')}</h1>
 
-                    {isLoading && !specialist && <p role="status">{t('loading')}</p>}
-
                     {isError && !specialist && <p role="alert">{t('loadError')}</p>}
 
                     {specialist && (
@@ -182,9 +181,9 @@ export const SpecialistProfileSettingsPage = () => {
                 </Container>
             </main>
 
-            <AiChat />
-
             <Footer variant="page" />
+
+             <PageLoadingOverlay open={isProfileLoading} message={t('loading')} />
         </div>
     )
 }
