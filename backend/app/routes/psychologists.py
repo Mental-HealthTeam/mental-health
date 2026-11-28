@@ -24,13 +24,15 @@ from schemas.psychologist import (
     PsychologistListItem,
     PsychologistProfileResponse,
     PsychologistProfileUpdate,
+    FeaturedPsychologistResponse,
 )
 from schemas.reviews import ReviewListResponse
 from services.psychologist_service import (
     get_psychologists,
     get_psychologist_by_id as get_psychologist_by_id_service,
     get_my_psychologist_profile,
-    update_my_psychologist_profile
+    update_my_psychologist_profile,
+    get_featured_psychologist_service
 )
 from config.dependencies import get_settings
 from config.settings import BaseAppSettings
@@ -49,6 +51,7 @@ router = APIRouter()
 )
 async def list_psychologists(
     db: Annotated[AsyncSession, Depends(get_db)],
+    settings: Annotated[BaseAppSettings, Depends(get_settings)],
     limit: int = Query(default=5, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
     symptom_codes: list[SymptomCode] | None = Query(default=None),
@@ -74,6 +77,7 @@ async def list_psychologists(
         )
     return await get_psychologists(
         db=db,
+        settings=settings,
         limit=limit,
         offset=offset,
         symptom_codes=symptom_codes,
@@ -264,6 +268,23 @@ async def update_my_profile(
         )
 
     return profile
+
+
+@router.get(
+    "/featured",
+    response_model=FeaturedPsychologistResponse,
+    status_code=status.HTTP_200_OK
+)
+async def get_featured_psychologist(
+    db: Annotated[AsyncSession, Depends(get_db)],
+    settings: Annotated[BaseAppSettings, Depends(get_settings)],
+    lang: Language = Query(default=Language.UKRAINIAN)
+):
+    return await get_featured_psychologist_service(
+        db=db,
+        settings=settings,
+        lang=lang
+    )
 
 
 @router.get(
