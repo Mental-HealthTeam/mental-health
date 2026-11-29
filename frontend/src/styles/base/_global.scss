@@ -11,6 +11,17 @@
 
     font-synthesis: none;
     text-rendering: optimizeLegibility;
+    --header-offset: 70px;
+}
+
+@media (max-width: 767px) {
+    :root {
+        --header-offset: 66px;
+    }
+}
+
+html {
+    scroll-padding-top: var(--header-offset);
 }
 
 html,

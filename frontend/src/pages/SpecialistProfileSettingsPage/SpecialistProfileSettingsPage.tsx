@@ -167,7 +167,7 @@ export const SpecialistProfileSettingsPage = () => {
         <div className="specialist-profile-settings">
             <Header variant="page" />
 
-            <main className="specialist-profile-settings__main">
+            <main className="specialist-profile-settings__content">
                 <Container className="specialist-profile-settings__container">
                     <BackButton className="specialist-profile-settings__back" />
 

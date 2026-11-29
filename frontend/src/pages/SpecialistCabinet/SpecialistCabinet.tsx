@@ -60,7 +60,7 @@ export const SpecialistCabinet = () => {
 
     return (
         <div className="specialist-cabinet">
-            <Header />
+            <Header variant="page" />
 
             <main className="specialist-cabinet__content">
                 <Container className="specialist-cabinet__container">
@@ -105,7 +105,7 @@ export const SpecialistCabinet = () => {
                 </Container>
             </main>
 
-            <Footer />
+            <Footer variant="page" />
 
             <AiChat />
         </div>

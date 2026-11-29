@@ -21,6 +21,8 @@ type Props = {
     className?: string
 }
 
+const MENU_CLOSE_MS = 320
+
 export const Header = ({ variant = 'landing', className }: Props) => {
     const dispatch = useAppDispatch()
     const { data: user, isLoading } = useMeQuery()
@@ -47,11 +49,17 @@ export const Header = ({ variant = 'landing', className }: Props) => {
     }
 
     const handleNavigation = (href: string) => {
-        closeMenu()
+        const target = document.querySelector(href)
+        if (!target) return
 
-        document.querySelector(href)?.scrollIntoView({
-            behavior: 'smooth',
-        })
+        const scrollToTarget = () => target.scrollIntoView({ behavior: 'smooth' })
+
+        if (isMenuOpen) {
+            closeMenu()
+            window.setTimeout(scrollToTarget, MENU_CLOSE_MS + 50)
+        } else {
+            scrollToTarget()
+        }
     }
 
     const handleRouteNavigation = (path: string) => {

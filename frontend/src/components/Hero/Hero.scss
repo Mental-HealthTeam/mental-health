@@ -13,7 +13,7 @@
         flex-direction: column;
         gap: c.$hero-container-gap;
 
-        margin-bottom: 64px;
+        margin-bottom: 27px;
 
         padding-inline: c.$hero-padding-inline;
     }
@@ -234,7 +234,7 @@
 @media (min-width: 768px) {
     .hero {
         &__container {
-            margin-bottom: 88px;
+            margin-bottom: 44px;
         }
     }
 }
@@ -303,7 +303,7 @@
 @media (min-width: 1200px) {
     .hero {
         &__container {
-            margin-bottom: 114px;
+            margin-bottom: 64px;
         }
     }
 }
