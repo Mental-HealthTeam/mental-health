@@ -135,6 +135,7 @@ services:
     volumes:
       - /etc/letsencrypt:/etc/letsencrypt:ro
       - /opt/mental-health/media:/usr/share/nginx/html/media:ro
+      - /opt/letsencrypt:/var/www/letsencrypt:ro
     depends_on:
       - backend
 
