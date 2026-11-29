@@ -37,7 +37,7 @@ export const SpecialistProfileCard = ({ className, specialist, actions, isLoadin
                     isLoading={isLoading}
                     src={specialist.avatar_url}
                     className="profile-card__photo"
-                    alt={specialist.full_name}
+                    alt={specialist.full_name ?? ''}
                     shape="rectangle"
                     fluid
                 />
@@ -95,7 +95,7 @@ export const SpecialistProfileCard = ({ className, specialist, actions, isLoadin
                 <p className="profile-card__approach-label">
                     {t('specialistProfile:card.approach')}
                 </p>
-                <p className="profile-card__approach-value">{specialist.methods?.join(', ')}</p>
+                <p className="profile-card__approach-value">{specialist.bio.approach}</p>
             </div>
 
             <div className="profile-card__actions">

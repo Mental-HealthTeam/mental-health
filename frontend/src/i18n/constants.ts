@@ -27,6 +27,7 @@ export const NAMESPACES = [
     'login',
     'catalog',
     'specialistCabinet',
+    'specialistProfileSettings',
     'paymentCancel',
 ] as const
 
