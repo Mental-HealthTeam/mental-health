@@ -76,6 +76,8 @@ class BaseAppSettings(BaseSettings):
     MAX_AVATAR_PIXELS: int = 4096 * 4096
     AVATAR_STORAGE_URL: str = "/media/avatars/"
 
+    FEATURED_ROTATION_PERIOD_SECONDS: int = 12 * 60 * 60
+
     ENVIRONMENT: str = "development"
 
     @property
