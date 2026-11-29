@@ -101,6 +101,14 @@
         width: 100%;
         height: 100%;
     }
+
+    &--header {
+        background-color: a.$color-gray-20;
+    }
+
+    &--header &__placeholder {
+        color: a.$color-gray-0;
+    }
 }
 
 .avatar-group {
