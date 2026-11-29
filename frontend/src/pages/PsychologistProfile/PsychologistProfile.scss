@@ -11,6 +11,12 @@
         flex: 1;
     }
 
+    &__body {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
     &__container {
         display: flex;
         flex-direction: column;
@@ -59,5 +65,15 @@
         letter-spacing: a.$letter-spacing-h4;
         font-weight: a.$font-weight-h4;
         text-align: left;
+    }
+}
+
+@media (min-width: c.$pp-breakpoint-tablet) {
+    .psychologist-profile {
+        &__body {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
     }
 }

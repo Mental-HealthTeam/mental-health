@@ -1,0 +1,6 @@
+import type { CertificateItem } from '../types/specialist'
+
+export const normalizeCertificates = (items?: CertificateItem[] | null): string[] =>
+    (items ?? [])
+        .map((item) => (typeof item === 'string' ? item : item.title))
+        .filter((title) => title.trim() !== '')
