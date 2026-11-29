@@ -5,25 +5,37 @@ import classNames from 'classnames'
 
 import { useAppDispatch } from '../../app/hooks'
 import { openAiChat } from '../../app/store/slices/aiChatSlice'
-import { headerNavigationItems } from '../../constants/navigation'
 
 import { Container } from '../Container'
 import { LanguageSwitcher } from '../LanguageSwitcher'
 import { OutlineButton, PrimaryButton } from '../UI/Buttons'
 import { ArrowIcon, CloseIcon, LogoIcon, MenuIcon, SparkIcon } from '../UI/Icons'
 
+import { useLocation } from 'react-router-dom'
+import {
+    headerNavigationItems,
+    type HeaderAnchorItem,
+    type HeaderNavigationItem,
+} from '../../constants/navigation'
+
 import './Header.scss'
-import { useMeQuery } from '../../services/authApi'
+import { useLogoutMutation, useMeQuery, authApi } from '../../services/authApi'
 import { UserMenu } from '../UserMenu'
 
 type Props = {
     variant?: 'landing' | 'page'
+    navigationItems?: HeaderNavigationItem[]
     className?: string
 }
 
 const MENU_CLOSE_MS = 320
 
-export const Header = ({ variant = 'landing', className }: Props) => {
+export const Header = ({
+    variant = 'landing',
+    navigationItems = headerNavigationItems,
+    className,
+}: Props) => {
+    const { pathname } = useLocation()
     const dispatch = useAppDispatch()
     const { data: user, isLoading } = useMeQuery()
     const navigate = useNavigate()
@@ -32,13 +44,17 @@ export const Header = ({ variant = 'landing', className }: Props) => {
     const [isScrolled, setIsScrolled] = useState(false)
 
     const [isMenuOpen, setIsMenuOpen] = useState(false)
-    const [activeHref, setActiveHref] = useState('#about')
+    const [activeHref, setActiveHref] = useState('')
 
     const { t: tActions } = useTranslation('actions')
     const { t: tAccessibility } = useTranslation('accessibility')
     const { t: tNavigation } = useTranslation('navigation')
 
+    const [logout] = useLogoutMutation()
+
     const currentYear = new Date().getFullYear()
+
+    const isLanding = variant === 'landing'
 
     const closeMenu = () => {
         setIsMenuOpen(false)
@@ -46,6 +62,15 @@ export const Header = ({ variant = 'landing', className }: Props) => {
 
     const toggleMenu = () => {
         setIsMenuOpen((currentValue) => !currentValue)
+    }
+
+    const handleLogout = async () => {
+        try {
+            await logout().unwrap()
+        } finally {
+            dispatch(authApi.util.resetApiState())
+            navigate('/', { replace: true })
+        }
     }
 
     const handleNavigation = (href: string) => {
@@ -66,6 +91,12 @@ export const Header = ({ variant = 'landing', className }: Props) => {
         closeMenu()
         navigate(path)
     }
+
+    const isItemActive = (item: HeaderNavigationItem) =>
+        item.type === 'anchor' ? activeHref === item.href : pathname === item.path
+
+    const handleItemClick = (item: HeaderNavigationItem) =>
+        item.type === 'anchor' ? handleNavigation(item.href) : handleRouteNavigation(item.path)
 
     const handleOpenChat = () => {
         closeMenu()
@@ -98,7 +129,8 @@ export const Header = ({ variant = 'landing', className }: Props) => {
     }, [])
 
     useEffect(() => {
-        const sections = headerNavigationItems
+        const sections = navigationItems
+            .filter((item): item is HeaderAnchorItem => item.type === 'anchor')
             .map(({ href }) => document.querySelector(href))
             .filter((section): section is Element => Boolean(section))
 
@@ -121,7 +153,7 @@ export const Header = ({ variant = 'landing', className }: Props) => {
             },
             {
                 root: null,
-                rootMargin: '-30% 0px -60% 0px',
+                rootMargin: '-15% 0px -84% 0px',
                 threshold: 0,
             },
         )
@@ -133,7 +165,7 @@ export const Header = ({ variant = 'landing', className }: Props) => {
         return () => {
             observer.disconnect()
         }
-    }, [])
+    }, [navigationItems])
 
     return (
         <>
@@ -164,11 +196,12 @@ export const Header = ({ variant = 'landing', className }: Props) => {
                                 aria-label={tAccessibility('mainNavigation')}
                             >
                                 <ul className="header__navigation-list">
-                                    {headerNavigationItems.map(({ href, key }) => {
-                                        const isActive = activeHref === href
+                                    {navigationItems.map((item) => {
+                                        const id = item.type === 'anchor' ? item.href : item.path
+                                        const isActive = isItemActive(item)
 
                                         return (
-                                            <li key={href}>
+                                            <li key={id}>
                                                 <button
                                                     className={classNames(
                                                         'header__navigation-link',
@@ -178,10 +211,16 @@ export const Header = ({ variant = 'landing', className }: Props) => {
                                                         },
                                                     )}
                                                     type="button"
-                                                    aria-current={isActive ? 'location' : undefined}
-                                                    onClick={() => handleNavigation(href)}
+                                                    aria-current={
+                                                        isActive
+                                                            ? item.type === 'anchor'
+                                                                ? 'location'
+                                                                : 'page'
+                                                            : undefined
+                                                    }
+                                                    onClick={() => handleItemClick(item)}
                                                 >
-                                                    {tNavigation(key)}
+                                                    {tNavigation(item.key)}
                                                 </button>
                                             </li>
                                         )
@@ -230,6 +269,16 @@ export const Header = ({ variant = 'landing', className }: Props) => {
                                         onClick={() => handleRouteNavigation('/sign-in')}
                                     >
                                         {tActions('login')}
+                                    </OutlineButton>
+                                )}
+
+                                {!isLanding && user && (
+                                    <OutlineButton
+                                        className="header__logout-button"
+                                        variant="tertiary"
+                                        onClick={handleLogout}
+                                    >
+                                        {tActions('logout')}
                                     </OutlineButton>
                                 )}
 
@@ -295,11 +344,12 @@ export const Header = ({ variant = 'landing', className }: Props) => {
                                 aria-label={tAccessibility('mainNavigation')}
                             >
                                 <ul className="header__mobile-navigation-list">
-                                    {headerNavigationItems.map(({ href, key }) => {
-                                        const isActive = activeHref === href
+                                    {navigationItems.map((item) => {
+                                        const id = item.type === 'anchor' ? item.href : item.path
+                                        const isActive = isItemActive(item)
 
                                         return (
-                                            <li key={href}>
+                                            <li key={id}>
                                                 <button
                                                     className={classNames(
                                                         'header__mobile-navigation-link',
@@ -309,10 +359,16 @@ export const Header = ({ variant = 'landing', className }: Props) => {
                                                         },
                                                     )}
                                                     type="button"
-                                                    aria-current={isActive ? 'location' : undefined}
-                                                    onClick={() => handleNavigation(href)}
+                                                    aria-current={
+                                                        isActive
+                                                            ? item.type === 'anchor'
+                                                                ? 'location'
+                                                                : 'page'
+                                                            : undefined
+                                                    }
+                                                    onClick={() => handleItemClick(item)}
                                                 >
-                                                    {tNavigation(key)}
+                                                    {tNavigation(item.key)}
                                                 </button>
                                             </li>
                                         )

@@ -17,6 +17,7 @@ import { useMeQuery } from '../../services/authApi'
 import { localizeProfile } from '../../utils/localizeProfile'
 import { useGetSpecialistMeQuery } from '../../services/specialistProfileApi'
 import { ClientProfileCardSkeleton } from '../../components/ClientProfileCard/ClientProfileCardSkeleton'
+import { cabinetSpecialistNavigationItems } from '../../constants/navigation'
 
 export const SpecialistCabinet = () => {
     const navigate = useNavigate()
@@ -60,7 +61,7 @@ export const SpecialistCabinet = () => {
 
     return (
         <div className="specialist-cabinet">
-            <Header variant="page" />
+             <Header variant="page" navigationItems={cabinetSpecialistNavigationItems} />
 
             <main className="specialist-cabinet__content">
                 <Container className="specialist-cabinet__container">
