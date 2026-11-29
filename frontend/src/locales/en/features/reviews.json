@@ -6,5 +6,9 @@
     "ratingLabel": "Rating {{rating}} out of 5",
     "contentLabel": "Client reviews",
     "previousReview": "Previous review",
-    "nextReview": "Next review"
+    "nextReview": "Next review",
+    "loading": "Loading reviews…",
+    "loadError": "Failed to load reviews.",
+    "retry": "Try again",
+    "empty": "No reviews yet."
 }

@@ -1,20 +1,20 @@
 import classNames from 'classnames'
-import { Avatar } from '../UI/Avatar'
-import { ReviewIcon, StarIcon } from '../UI/Icons'
-
-import './ReviewCard.scss'
 import { useTranslation } from 'react-i18next'
 
+import { Avatar } from '../UI/Avatar'
+import { ReviewIcon, StarIcon } from '../UI/Icons'
 import type { Rating } from '../../types/specialist'
 
+import './ReviewCard.scss'
+
 type Props = {
-    name: string
-    age: number | null
-    date: string
-    rating: Rating
-    text: string
-    avatar: string | null
     className?: string
+    name: string
+    text: string
+    rating: Rating
+    avatar?: string | null
+    age?: number | null
+    date?: string | null
 }
 
 const MAX_RATING = 5
@@ -22,13 +22,16 @@ const MAX_RATING = 5
 export const ReviewCard = ({ age, avatar, date, name, rating, text, className }: Props) => {
     const { t, i18n } = useTranslation('reviews')
 
-    const dateValue = new Date(date.length === 10 ? `${date}T00:00:00` : date)
+    const parsedDate = date ? new Date(date.length === 10 ? `${date}T00:00:00` : date) : null
+    const hasDate = parsedDate !== null && Number.isFinite(parsedDate.getTime())
 
-    const formattedDate = new Intl.DateTimeFormat(i18n.language, {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-    }).format(dateValue)
+    const formattedDate = hasDate
+        ? new Intl.DateTimeFormat(i18n.language, {
+              day: 'numeric',
+              month: 'short',
+              year: 'numeric',
+          }).format(parsedDate)
+        : null
 
     return (
         <article className={classNames('review-card', className)}>
@@ -39,11 +42,13 @@ export const ReviewCard = ({ age, avatar, date, name, rating, text, className }:
                 <div className="review-card__author">
                     <h3 className="review-card__name">
                         {name}
-                        {age && `, ${t('age', { count: age })}`}
+                        {age != null && `, ${t('age', { count: age })}`}
                     </h3>
-                    <time className="review-card__date" dateTime={date}>
-                        {formattedDate}
-                    </time>
+                    {formattedDate && date && (
+                        <time className="review-card__date" dateTime={date}>
+                            {formattedDate}
+                        </time>
+                    )}
                 </div>
             </div>
 
