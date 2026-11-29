@@ -1,4 +1,5 @@
 import datetime
+import hashlib
 import uuid
 from contextlib import asynccontextmanager
 from typing import AsyncGenerator
@@ -25,6 +26,9 @@ def _register_sqlite_functions(dbapi_connection, connection_record):
     """Postgres-only server defaults (gen_random_uuid) do not exist in SQLite."""
     dbapi_connection.create_function(
         "gen_random_uuid", 0, lambda: uuid.uuid4().hex
+    )
+    dbapi_connection.create_function(
+        "md5", 1, lambda value: hashlib.md5(value.encode()).hexdigest()
     )
 
 

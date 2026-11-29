@@ -1,12 +1,14 @@
 from typing import Annotated
-from fastapi import Depends, status, APIRouter
+from fastapi import Depends, status, APIRouter, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from auth.dependencies import require_roles
+from config.dependencies import get_settings
+from config.settings import BaseAppSettings
 from database import get_db
-from database.models.models import UserRole, User
-from schemas.reviews import ReviewCreate, ReviewResponse
-from services.review_service import create_comment_service
+from database.models.models import UserRole, User, Language
+from schemas.reviews import ReviewCreate, ReviewResponse, FeaturedReviewResponse
+from services.review_service import create_comment_service, get_featured_reviews_service
 
 router = APIRouter()
 
@@ -25,4 +27,23 @@ async def create_comment(
         db=db,
         current_user=current_user,
         data=data
+    )
+
+
+@router.get(
+    "/featured",
+    response_model=list[FeaturedReviewResponse],
+    status_code=status.HTTP_200_OK,
+)
+async def get_featured_reviews(
+    db: Annotated[AsyncSession, Depends(get_db)],
+    settings: Annotated[BaseAppSettings, Depends(get_settings)],
+    lang: Language = Query(default=Language.UKRAINIAN),
+    limit: int = Query(ge=1, le=10, default=3)
+):
+    return await get_featured_reviews_service(
+        db=db,
+        settings=settings,
+        lang=lang,
+        limit=limit
     )

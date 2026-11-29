@@ -1,11 +1,12 @@
 import logging
+import time
 from datetime import datetime, timedelta
 from decimal import Decimal
 from uuid import UUID
 from zoneinfo import ZoneInfo
 
 from fastapi import status
-from sqlalchemy import func, select
+from sqlalchemy import func, select, cast, String
 from sqlalchemy.exc import SQLAlchemyError, IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -24,7 +25,7 @@ from schemas.psychologist import (
     PsychologistDetailResponse,
     PsychologistListItem,
     PsychologistProfileResponse,
-    PsychologistProfileUpdate
+    PsychologistProfileUpdate, FeaturedPsychologistResponse
 )
 from services.slot_service import (
     get_unavailable_slots,
@@ -40,6 +41,7 @@ logger = logging.getLogger(__name__)
 
 async def get_psychologists(
     db: AsyncSession,
+    settings: BaseAppSettings,
     limit: int,
     offset: int,
     lang: Language,
@@ -143,6 +145,7 @@ async def get_psychologists(
             avatar_url=psychologist.avatar_url,
             experience_years=psychologist.experience_years,
             price_per_hour=psychologist.price_per_hour,
+            session_minutes=settings.SESSION_DURATION_MIN,
             methods=pick(psychologist.methods, psychologist.methods_eng, lang) or [],
             topics=[
                 specialization.symptom_code.value
@@ -425,3 +428,46 @@ async def update_my_psychologist_profile(
             "PSYCHOLOGIST_PROFILE_UPDATE_FAILED",
             "Could not update the psychologist profile."
         ) from e
+
+
+async def get_featured_psychologist_service(
+    db: AsyncSession,
+    settings: BaseAppSettings,
+    lang: Language
+):
+    slot = int(time.time()) // settings.FEATURED_ROTATION_PERIOD_SECONDS
+    if lang == Language.UKRAINIAN:
+        name_attr, bio_attr = "full_name", "bio"
+    else:
+        name_attr, bio_attr = "full_name_eng", "bio_eng"
+    filters = [
+        Psychologist.profile_status == PsychologistStatus.ACTIVE,
+        getattr(Psychologist, name_attr).is_not(None),
+        func.nullif(
+            func.trim(getattr(Psychologist, bio_attr)["scope"].as_string()), ""
+        ).is_not(None)
+    ]
+    stmt = select(Psychologist).where(
+        *filters
+    ).order_by(
+        func.md5(cast(Psychologist.psychologist_id, String) + f":{slot}")
+    ).limit(1)
+
+    result = await db.execute(stmt)
+    psychologist = result.scalar_one_or_none()
+
+    if not psychologist:
+        raise AppError(
+            status.HTTP_404_NOT_FOUND,
+            "PSYCHOLOGIST_NOT_FOUND",
+            "Psychologist not found."
+        )
+
+    return FeaturedPsychologistResponse(
+        psychologist_id=psychologist.psychologist_id,
+        full_name=getattr(psychologist, name_attr),
+        gender=psychologist.gender,
+        languages=psychologist.languages,
+        short_bio=getattr(psychologist, bio_attr)["scope"],
+        avatar_url=psychologist.avatar_url,
+    )

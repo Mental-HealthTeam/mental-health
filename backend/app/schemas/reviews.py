@@ -79,3 +79,13 @@ class ReviewViewResponse(BaseModel):
 class ReviewListResponse(BaseModel):
     items: list[ReviewViewResponse]
     total: int
+
+
+class FeaturedReviewResponse(BaseModel):
+    psychologist_id: UUID
+    psychologist_full_name: str
+    client_name: str
+    avatar_url_client: str
+    avatar_url_psychologist: str
+    review_text: str
+    rating: int

@@ -1,14 +1,17 @@
+import time
 from uuid import UUID
 
 from fastapi import status
-from sqlalchemy import select, func
+from sqlalchemy import select, func, cast, String, and_
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from config.settings import BaseAppSettings
 from database.models.models import User, Booking, Review, Language, Psychologist, PsychologistStatus, BookingStatus
 from exceptions.base import AppError
-from schemas.reviews import ReviewCreate, ReviewResponse, UserReview, ReviewViewResponse, ReviewListResponse
+from schemas.reviews import ReviewCreate, ReviewResponse, UserReview, ReviewViewResponse, ReviewListResponse, \
+    FeaturedReviewResponse
 from services.localization import pick
 
 
@@ -143,3 +146,63 @@ async def get_psychologist_comments_service(
         items=items,
         total=total
     )
+
+
+async def get_featured_reviews_service(
+    db: AsyncSession,
+    settings: BaseAppSettings,
+    lang: Language,
+    limit: int
+):
+    slot = int(time.time()) // settings.FEATURED_ROTATION_PERIOD_SECONDS
+    if lang == Language.UKRAINIAN:
+        name_attr, review_text_attr = "full_name", "review_text"
+    else:
+        name_attr, review_text_attr = "full_name_eng", "review_text_eng"
+
+    ranked = select(
+        Review.booking_id,
+        func.row_number().over(
+            partition_by=Review.psychologist_id,
+            order_by=func.md5(cast(Review.booking_id, String) + f":{slot}")
+        ).label("position")
+    ).join(
+        Review.psychologist
+    ).where(
+        getattr(Review, review_text_attr).is_not(None),
+        Psychologist.profile_status == PsychologistStatus.ACTIVE,
+        getattr(Psychologist, name_attr).is_not(None),
+        Psychologist.user.has(User.avatar_url.is_not(None)),
+        Review.client.has(
+            and_(User.name.is_not(None), User.avatar_url.is_not(None))
+        )
+    ).subquery()
+
+    stmt = select(Review).join(
+        ranked, ranked.c.booking_id == Review.booking_id,
+    ).options(
+        selectinload(Review.psychologist),
+        selectinload(Review.client)
+    ).where(
+        ranked.c.position == 1,
+    ).order_by(
+        func.md5(cast(Review.psychologist_id, String) + f":{slot}")
+    ).limit(limit)
+
+    result = await db.execute(stmt)
+    reviews = result.scalars().all()
+
+    reviews = [
+        FeaturedReviewResponse(
+            psychologist_id=review.psychologist_id,
+            psychologist_full_name=getattr(review.psychologist, name_attr),
+            client_name=review.client.name,
+            avatar_url_client=review.client.avatar_url,
+            avatar_url_psychologist=review.psychologist.avatar_url,
+            review_text=getattr(review, review_text_attr),
+            rating=review.rating
+        )
+        for review in reviews
+    ]
+
+    return reviews
