@@ -137,6 +137,15 @@
         justify-content: center;
         gap: c.$reviews-section-controls-gap;
     }
+
+    &__state {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        margin: 0;
+        color: a.$color-text-secondary;
+    }
 }
 
 @media (min-width: a.$reviews-section-grid-breakpoint) {

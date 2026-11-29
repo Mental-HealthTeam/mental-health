@@ -8,6 +8,7 @@ import { authReducer } from './slices/authSlice'
 import { authApi } from '../../services/authApi'
 import { bookingReducer } from './slices/bookingSlice.ts'
 import { bookingsApi } from '../../services/bookingsApi.ts'
+import { reviewsApi } from '../../services/reviewsApi.ts'
 
 export const store = configureStore({
     reducer: {
@@ -18,6 +19,7 @@ export const store = configureStore({
         [psychologistsApi.reducerPath]: psychologistsApi.reducer,
         [authApi.reducerPath]: authApi.reducer,
         [bookingsApi.reducerPath]: bookingsApi.reducer,
+        [reviewsApi.reducerPath]: reviewsApi.reducer,
     },
 
     middleware: (getDefaultMiddleware) =>
@@ -25,6 +27,7 @@ export const store = configureStore({
             psychologistsApi.middleware,
             bookingsApi.middleware,
             authApi.middleware,
+            reviewsApi.middleware,
         ),
 })
 
