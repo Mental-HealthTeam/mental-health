@@ -15,6 +15,8 @@ from database.models.models import (
 from exceptions.base import AppError
 from schemas.users import UserProfileResponse, UserProfileUpdate
 from sqlalchemy.orm import selectinload
+
+from services.psychologist_service import _contains_cyrillic
 from storage.storage_interface import AvatarStorageInterface
 
 logger = logging.getLogger(__name__)
@@ -88,6 +90,19 @@ async def update_user_profile_service(
         allow_notifications = changes.pop("allow_notifications")
         if allow_notifications is not None:
             current_user.allow_notifications = allow_notifications
+    name = changes.get("name")
+    if name and current_user.role == UserRole.PSYCHOLOGIST:
+        psychologist = await db.get(Psychologist, current_user.id)
+        if psychologist is None:
+            raise AppError(
+                status.HTTP_404_NOT_FOUND,
+                "PSYCHOLOGIST_PROFILE_NOT_FOUND",
+                "Psychologist profile not found",
+            )
+        if _contains_cyrillic(name):
+            psychologist.full_name = name
+        else:
+            psychologist.full_name_eng = name
     for field, value in changes.items():
         setattr(current_user, field, value)
     try:
