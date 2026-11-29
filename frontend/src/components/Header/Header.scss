@@ -3,9 +3,12 @@
 
 .header {
     box-sizing: border-box;
-
     width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
     padding-inline: c.$header-padding-inline;
+    transition: padding a.$transition-default;
 
     &--landing {
         padding-block: c.$header-padding-top c.$header-padding-bottom;
@@ -15,14 +18,16 @@
         padding-block: c.$header-padding-top 0;
     }
 
+    &--scrolled {
+        padding-top: 0;
+        padding-inline: 0;
+    }
+
     &__container {
         position: relative;
-
         display: flex;
         flex-direction: column;
-
         box-sizing: border-box;
-
         width: 100%;
         min-width: 0;
         padding-inline: c.$header-container-padding-inline;
@@ -30,7 +35,21 @@
         border: c.$header-border-width solid a.$color-gray-20;
         border-radius: c.$header-border-radius;
 
-        background-color: a.$color-background;
+        background-color: rgb(255 255 255 / 93%);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+
+        transition:
+            border-radius a.$transition-default,
+            box-shadow a.$transition-default,
+            border-color a.$transition-default;
+    }
+
+    &--scrolled &__container {
+        border-radius: 0;
+        border-top-color: transparent;
+        border-inline-color: transparent;
+        box-shadow: 0 8px 24px rgb(0 0 0 / 4%);
     }
 
     &__top {
@@ -506,6 +525,10 @@
 @media (max-width: 767px) {
     .header {
         padding-inline: c.$header-padding-inline-mobile;
+
+        &--scrolled {
+            padding-inline: 0;
+        }
 
         &__container {
             padding-inline: c.$header-container-padding-mobile;

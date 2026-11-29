@@ -113,7 +113,7 @@ export const PsychologistProfile = () => {
 
     return (
         <div className="psychologist-profile">
-            <Header />
+            <Header variant="page" />
 
             <main className="psychologist-profile__content">
                 <Container className="psychologist-profile__container">
@@ -122,7 +122,7 @@ export const PsychologistProfile = () => {
                 </Container>
             </main>
 
-            <Footer />
+            <Footer variant="page" />
             <AiChat />
         </div>
     )
