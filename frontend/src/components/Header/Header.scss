@@ -5,13 +5,21 @@
     box-sizing: border-box;
 
     width: 100%;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
     padding-inline: c.$header-padding-inline;
 
-    &--landing {
-        padding-block: c.$header-padding-top c.$header-padding-bottom;
+    transition: padding 0.25s ease;
+
+    &__container {
+        transition:
+            border-radius 0.25s ease,
+            box-shadow 0.25s ease,
+            border-color 0.25s ease;
     }
-
-    padding-inline: c.$header-padding-inline;
 
     &--landing {
         padding-block: c.$header-padding-top c.$header-padding-bottom;
@@ -19,6 +27,18 @@
 
     &--page {
         padding-block: 0;
+    }
+
+    &--scrolled {
+        padding-top: 0;
+    }
+
+    &--scrolled &__container {
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+        border-top-color: transparent;
+
+        box-shadow: 0 8px 24px rgb(0 0 0 / 4%);
     }
 
     &__container {
@@ -37,6 +57,12 @@
         border-radius: c.$header-border-radius;
 
         background-color: a.$color-background;
+
+        background-color: rgb(255 255 255 / 85%);
+
+        backdrop-filter: blur(12px);
+
+        -webkit-backdrop-filter: blur(12px);
     }
 
     &__top {
