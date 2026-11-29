@@ -8,21 +8,26 @@ import { Container } from '../Container'
 
 import './ReviewsSection.scss'
 import { useTranslation } from 'react-i18next'
-import { REVIEWS_MOCK } from '../../mocks/reviewsMock'
+import { useGetFeaturedReviewsQuery } from '../../services/reviewsApi'
+import { Skeleton } from '../UI/Skeleton'
 
 const SLIDER_GAP = 16
 
 export const ReviewsSection = () => {
     const sliderRef = useRef<HTMLDivElement>(null)
-    const { t } = useTranslation('reviews')
+    const { i18n, t } = useTranslation('reviews')
     const [isAtStart, setIsAtStart] = useState(true)
     const [isAtEnd, setIsAtEnd] = useState(false)
+    const lang: 'uk' | 'en' = i18n.resolvedLanguage?.startsWith('en') ? 'en' : 'uk'
+    const { data: reviews, isLoading, isError, refetch } = useGetFeaturedReviewsQuery({ lang })
 
     const { visibleCards } = useScreenLayout()
 
     const sliderStyle = {
         '--visible-cards': visibleCards,
     } as CSSProperties
+
+    const items = reviews ?? []
 
     const handlePrevious = () => {
         const slider = sliderRef.current
@@ -64,14 +69,22 @@ export const ReviewsSection = () => {
     }, [])
 
     useEffect(() => {
+        const slider = sliderRef.current
+        if (!slider) return
+
         updateSliderButtons()
+
+        const observer = new ResizeObserver(updateSliderButtons)
+        observer.observe(slider)
+        Array.from(slider.children).forEach((child) => observer.observe(child))
 
         window.addEventListener('resize', updateSliderButtons)
 
         return () => {
+            observer.disconnect()
             window.removeEventListener('resize', updateSliderButtons)
         }
-    }, [updateSliderButtons])
+    }, [updateSliderButtons, items.length, visibleCards, isLoading, isError])
 
     return (
         <section className="reviews-section" aria-labelledby="reviews-section-title">
@@ -101,46 +114,82 @@ export const ReviewsSection = () => {
                     </div>
 
                     <div className="reviews-section__region-reviews">
-                        <div className="reviews-section__slider-wrapper" style={sliderStyle}>
+                        {isLoading && (
                             <div
-                                className="reviews-section__slider"
-                                ref={sliderRef}
-                                onScroll={updateSliderButtons}
+                                className="reviews-section__slider-wrapper"
+                                style={sliderStyle}
+                                role="status"
+                                aria-label={t('loading')}
                             >
-                                {REVIEWS_MOCK.map((review) => (
-                                    <div
-                                        className="reviews-section__slide"
-                                        key={review.id}
-                                        role="group"
-                                    >
-                                        <ReviewCard
-                                            age={review.age}
-                                            avatar={review.avatar_url}
-                                            date={review.created_at}
-                                            name={review.author}
-                                            rating={review.rating}
-                                            text={review.text}
-                                        />
-                                    </div>
-                                ))}
+                                <div className="reviews-section__slider">
+                                    {Array.from({ length: visibleCards }).map((_, index) => (
+                                        <div className="reviews-section__slide" key={index}>
+                                            <Skeleton width="100%" height={220} radius={24} />
+                                        </div>
+                                    ))}
+                                </div>
                             </div>
-                        </div>
+                        )}
 
-                        <div className="reviews-section__controls">
-                            <ArrowButton
-                                direction="left"
-                                ariaLabel={t('previousReview')}
-                                onClick={handlePrevious}
-                                disabled={isAtStart}
-                            />
+                        {isError && !isLoading && (
+                            <div className="reviews-section__state" role="alert">
+                                <p>{t('loadError')}</p>
+                                <button type="button" onClick={() => void refetch()}>
+                                    {t('retry')}
+                                </button>
+                            </div>
+                        )}
 
-                            <ArrowButton
-                                direction="right"
-                                ariaLabel={t('nextReview')}
-                                onClick={handleNext}
-                                disabled={isAtEnd}
-                            />
-                        </div>
+                        {!isLoading && !isError && items.length === 0 && (
+                            <p className="reviews-section__state" role="status">
+                                {t('empty')}
+                            </p>
+                        )}
+
+                        {!isLoading && !isError && items.length > 0 && (
+                            <>
+                                <div
+                                    className="reviews-section__slider-wrapper"
+                                    style={sliderStyle}
+                                >
+                                    <div
+                                        className="reviews-section__slider"
+                                        ref={sliderRef}
+                                        onScroll={updateSliderButtons}
+                                    >
+                                        {items.map((review, index) => (
+                                            <div
+                                                className="reviews-section__slide"
+                                                key={`${review.psychologist_id}-${index}`}
+                                                role="group"
+                                            >
+                                                <ReviewCard
+                                                    avatar={review.avatar_url_client}
+                                                    name={review.client_name}
+                                                    rating={review.rating}
+                                                    text={review.review_text}
+                                                />
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <div className="reviews-section__controls">
+                                    <ArrowButton
+                                        direction="left"
+                                        ariaLabel={t('previousReview')}
+                                        onClick={handlePrevious}
+                                        disabled={isAtStart}
+                                    />
+                                    <ArrowButton
+                                        direction="right"
+                                        ariaLabel={t('nextReview')}
+                                        onClick={handleNext}
+                                        disabled={isAtEnd}
+                                    />
+                                </div>
+                            </>
+                        )}
                     </div>
                 </div>
             </Container>
