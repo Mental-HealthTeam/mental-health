@@ -6,14 +6,14 @@ import type { SymptomCode } from '../types/psychologist'
 
 type UpdateProfileBody = {
     name: string
-    telegram: string | null
-    topics: SymptomCode[]
+    telegram?: string | null
+    topics?: SymptomCode[]
 }
 
 export const authApi = createApi({
     reducerPath: 'authApi',
     baseQuery: baseQueryWithReauth,
-    tagTypes: ['Me'],
+    tagTypes: ['Me', 'SpecialistMe'],
 
     endpoints: (builder) => ({
         me: builder.query<UserPublic, void>({
