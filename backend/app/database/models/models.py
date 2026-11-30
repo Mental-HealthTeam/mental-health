@@ -99,7 +99,7 @@ class User(Base):
         server_default=func.gen_random_uuid()
     )
     name: Mapped[str | None] = mapped_column(
-        String(255),
+        String(100),
         nullable=True
     )
     avatar_url: Mapped[str | None] = mapped_column(

@@ -16,10 +16,17 @@ class UserProfileResponse(UserPublic):
 class UserProfileUpdate(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    name: str | None = Field(default=None, max_length=255)
+    name: str | None = Field(default=None, max_length=100)
     telegram: str | None = Field(default=None, max_length=255)
     topics: list[SymptomCode] | None = None
     allow_notifications: bool | None = None
+
+    @field_validator("name")
+    @classmethod
+    def validate_name(cls, value: str | None):
+        if value is not None:
+            value = value.strip() or None
+        return value
 
     @field_validator("telegram")
     @classmethod

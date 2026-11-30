@@ -35,8 +35,10 @@ def _apply_profile(user, identity):
             include={"name", "avatar_url"},
             exclude_none=True
     ).items():
-        if field == "avatar_url" and user.avatar_url:
+        if getattr(user, field):
             continue
+        if field == "name":
+            value = value[:100]
         setattr(user, field, value)
     user.last_login_at = datetime.now(timezone.utc)
 
