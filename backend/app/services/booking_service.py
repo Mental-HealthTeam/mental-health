@@ -19,7 +19,8 @@ from database.models.models import (
     PsychologistStatus,
     User,
     UserRole,
-    Language
+    Language,
+    UserSymptomCode
 )
 from payment_provider.payment_types import (
     PaymentProviderName,
@@ -122,14 +123,30 @@ async def create_booking(
             select(AI_Session).where(
                 AI_Session.ai_session_id == data.ai_session_id,
                 AI_Session.user_id == client.id,
+            ).options(
+                selectinload(AI_Session.ai_session_symptom_codes)
             )
         )
-        if result.scalar_one_or_none() is None:
+        ai_session = result.scalar_one_or_none()
+        if ai_session is None:
             raise AppError(
                 status.HTTP_422_UNPROCESSABLE_ENTITY,
                 "AI_SESSION_NOT_FOUND",
                 "AI session not found for this user.",
             )
+        saved_codes = {
+            item.symptom_code
+            for item in client.user_symptom_codes
+        }
+
+        for ai_session_symptom_code in ai_session.ai_session_symptom_codes:
+            if ai_session_symptom_code.symptom_code not in saved_codes:
+                client.user_symptom_codes.append(
+                    UserSymptomCode(
+                        user_id=client.id,
+                        symptom_code=ai_session_symptom_code.symptom_code
+                    )
+                )
 
     booking = Booking(
         client_id=client.id,
@@ -161,6 +178,17 @@ async def create_booking(
             "SLOT_ALREADY_BOOKED",
             "The time slot is already taken.",
             nearest_available_slot=nearest_available_slot,
+        ) from exc
+    except SQLAlchemyError as exc:
+        await db.rollback()
+        logger.exception(
+            "Failed to create booking (psychologist_id=%s)",
+            data.psychologist_id,
+        )
+        raise AppError(
+            status.HTTP_500_INTERNAL_SERVER_ERROR,
+            "BOOKING_DATABASE_ERROR",
+            "Database error while creating the booking.",
         ) from exc
 
     result = await db.execute(
