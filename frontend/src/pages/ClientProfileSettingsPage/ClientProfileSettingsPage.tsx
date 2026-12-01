@@ -22,6 +22,7 @@ import { useClientProfileQuery } from '../../services/clientCabinetApi'
 import type { UserProfile } from '../../types/auth'
 
 import './ClientProfileSettingsPage.scss'
+import { cabinetClientNavigationItems } from '../../constants/navigation'
 
 type ProfileEditorProps = {
     user: UserProfile
@@ -117,7 +118,7 @@ export const ClientProfileSettingsPage = () => {
 
     return (
         <div className="client-profile-settings-page">
-            <Header variant="page" />
+            <Header variant="page" navigationItems={cabinetClientNavigationItems} />
 
             <main className="client-profile-settings-page__main" aria-busy={isProfileLoading}>
                 <Container className="client-profile-settings-page__container">

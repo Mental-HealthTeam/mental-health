@@ -15,6 +15,7 @@ import './CatalogPage.scss'
 import { Header } from '../../components/Header'
 import { Footer } from '../../components/Footer'
 import { useLocation } from 'react-router-dom'
+import { catalogNavigationItems } from '../../constants/navigation'
 
 const createEmptyFilters = (): CatalogFilterValues => ({
     topics: [],
@@ -65,12 +66,13 @@ export const CatalogPage = () => {
 
     return (
         <div className="catalog-page">
-            <Header variant="page" />
+            <Header variant="page" navigationItems={catalogNavigationItems} />
+
             <main className="catalog-page__main">
                 <Container className="catalog-page__container">
                     <BackButton className="catalog-page__back" />
 
-                    <div className="catalog-page__search">
+                    <div className="catalog-page__search" id="search">
                         <p className="catalog-page__hint">{t('searchHint')}</p>
 
                         <Search
@@ -81,7 +83,7 @@ export const CatalogPage = () => {
                         />
                     </div>
 
-                    <section aria-labelledby={titleId}>
+                    <section aria-labelledby={titleId} id="catalog">
                         <CatalogFilterPanel titleId={titleId} onApply={handleApply} />
 
                         <CatalogResults params={params} />

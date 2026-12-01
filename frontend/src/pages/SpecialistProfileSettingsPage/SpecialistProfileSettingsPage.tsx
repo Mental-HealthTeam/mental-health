@@ -24,6 +24,7 @@ import {
     useUpdateSpecialistProfileMutation,
 } from '../../services/specialistProfileApi'
 import { PageLoadingOverlay } from '../../components/UI/PageLoadingOverlay'
+import { cabinetSpecialistNavigationItems } from '../../constants/navigation'
 
 type ProfileEditorProps = {
     specialist: SpecialistProfile
@@ -165,7 +166,7 @@ export const SpecialistProfileSettingsPage = () => {
 
     return (
         <div className="specialist-profile-settings">
-            <Header variant="page" />
+            <Header variant="page" navigationItems={cabinetSpecialistNavigationItems} />
 
             <main className="specialist-profile-settings__content">
                 <Container className="specialist-profile-settings__container">
