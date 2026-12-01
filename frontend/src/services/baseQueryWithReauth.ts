@@ -5,49 +5,59 @@ import type {
     FetchArgs,
     FetchBaseQueryError,
 } from '@reduxjs/toolkit/query/react'
-import { sessionExpired } from '../app/store/slices/authSlice'
+
+import { sessionExpired, sessionRestored } from '../app/store/slices/authSlice'
 
 const baseQuery = fetchBaseQuery({
     baseUrl: '/api',
     credentials: 'include',
 })
 
-let refreshPromise: Promise<boolean> | null = null
+let refreshPromise: ReturnType<typeof refreshSession> | null = null
 
-const refreshSession = async (api: BaseQueryApi, extraOptions: object): Promise<boolean> => {
+const refreshSession = async (api: BaseQueryApi, extraOptions: object) => {
     try {
-        const response = await baseQuery({ url: '/auth/refresh', method: 'POST' }, api, extraOptions)
-
-        return !response.error
+        return await baseQuery({ url: '/auth/refresh', method: 'POST' }, api, extraOptions)
     } finally {
         refreshPromise = null
     }
 }
 
-export const baseQueryWithReauth: BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError> =
-    async (args, api, extraOptions) => {
+export const baseQueryWithReauth: BaseQueryFn<
+    string | FetchArgs,
+    unknown,
+    FetchBaseQueryError
+> = async (args, api, extraOptions) => {
+    const url = typeof args === 'string' ? args : args.url
+    const result = await baseQuery(args, api, extraOptions)
 
-      const result = await baseQuery(args, api, extraOptions)
+    if (!result.error && url === '/auth/me') {
+        api.dispatch(sessionRestored())
+    }
 
-        if (result.error?.status !== 401) {
-            return result
-        }
+    if (result.error?.status !== 401 || url === '/auth/google' || url === '/auth/refresh') {
+        return result
+    }
 
-        const url = typeof args === 'string' ? args : args.url
-        if (url === '/auth/google' || url === '/auth/refresh') {
-            return result
-        }
+    refreshPromise ??= refreshSession(api, extraOptions)
+    const refresh = await refreshPromise
 
-        if (!refreshPromise) {
-            refreshPromise = refreshSession(api, extraOptions)
-        }
-
-        const isRefreshed = await refreshPromise
-
-        if (!isRefreshed) {
+    if (refresh.error) {
+        if (refresh.error.status === 401 || refresh.error.status === 403) {
             api.dispatch(sessionExpired())
             return result
         }
 
-        return baseQuery(args, api, extraOptions)
+        return refresh
     }
+
+    const retry = await baseQuery(args, api, extraOptions)
+
+    if (retry.error?.status === 401) {
+        api.dispatch(sessionExpired())
+    } else if (!retry.error && url === '/auth/me') {
+        api.dispatch(sessionRestored())
+    }
+
+    return retry
+}

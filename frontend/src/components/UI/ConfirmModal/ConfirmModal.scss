@@ -1,0 +1,33 @@
+@use '../../../styles/abstracts' as a;
+
+.confirm-modal.modal {
+  width: min(360px, calc(100vw - 32px));
+}
+
+.confirm-modal {
+  .modal__title {
+    padding-inline: 28px;
+    text-align: center;
+  }
+
+  &__content {
+    display: grid;
+    gap: 8px;
+    padding: 16px 24px 24px;
+  }
+
+  &__body {
+    margin-bottom: 8px;
+    font-size: 14px;
+    text-align: center;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__confirm--destructive.outline-button {
+    border-color: a.$color-error;
+    color: a.$color-error;
+  }
+}
