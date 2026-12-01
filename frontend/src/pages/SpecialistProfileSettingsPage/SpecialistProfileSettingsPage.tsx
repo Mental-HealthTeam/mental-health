@@ -24,6 +24,7 @@ import {
     useUpdateSpecialistProfileMutation,
 } from '../../services/specialistProfileApi'
 import { PageLoadingOverlay } from '../../components/UI/PageLoadingOverlay'
+import { ConfirmModal } from '../../components/UI/ConfirmModal'
 
 type ProfileEditorProps = {
     specialist: SpecialistProfile
@@ -47,7 +48,6 @@ const ProfileEditor = ({ specialist }: ProfileEditorProps) => {
     const [isDirty, setIsDirty] = useState(false)
 
     const allowLeaveRef = useRef(false)
-    const confirmationShownRef = useRef(false)
 
     const [updateSpecialistProfile] = useUpdateSpecialistProfileMutation()
     const [uploadAvatar] = useUploadAvatarMutation()
@@ -56,39 +56,16 @@ const ProfileEditor = ({ specialist }: ProfileEditorProps) => {
     const blocker = useBlocker(() => isDirty && !allowLeaveRef.current)
 
     useEffect(() => {
-        if (blocker.state === 'unblocked') {
-            confirmationShownRef.current = false
-            return
-        }
-
-        if (blocker.state !== 'blocked' || confirmationShownRef.current) {
-            return
-        }
-
-        confirmationShownRef.current = true
-
-        if (window.confirm(t('unsavedChangesConfirm'))) {
-            blocker.proceed()
-        } else {
-            blocker.reset()
-        }
-    }, [blocker, t])
-
-    useEffect(() => {
         if (!isDirty) return
 
         const handleBeforeUnload = (event: BeforeUnloadEvent) => {
             if (allowLeaveRef.current) return
-
             event.preventDefault()
             event.returnValue = ''
         }
 
         window.addEventListener('beforeunload', handleBeforeUnload)
-
-        return () => {
-            window.removeEventListener('beforeunload', handleBeforeUnload)
-        }
+        return () => window.removeEventListener('beforeunload', handleBeforeUnload)
     }, [isDirty])
 
     const [updateMe] = useUpdateProfileMutation()
@@ -132,6 +109,17 @@ const ProfileEditor = ({ specialist }: ProfileEditorProps) => {
                 avatarUrl={initialProfile.avatar_url}
                 onDirtyChange={setIsDirty}
                 onSubmit={handleSubmit}
+            />
+
+            <ConfirmModal
+                open={blocker.state === 'blocked'}
+                title={t('unsavedChangesConfirm')}
+                closeLabel={t('stayOnPage')}
+                cancelLabel={t('stayOnPage')}
+                confirmLabel={t('leaveWithoutSaving')}
+                destructive
+                onClose={() => blocker.reset?.()}
+                onConfirm={() => blocker.proceed?.()}
             />
         </>
     )
@@ -183,7 +171,7 @@ export const SpecialistProfileSettingsPage = () => {
 
             <Footer variant="page" />
 
-             <PageLoadingOverlay open={isProfileLoading} message={t('loading')} />
+            <PageLoadingOverlay open={isProfileLoading} message={t('loading')} />
         </div>
     )
 }

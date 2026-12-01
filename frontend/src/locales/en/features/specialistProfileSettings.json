@@ -10,6 +10,9 @@
     "changePhoto": "Change",
     "deletePhoto": "Delete",
 
+    "stayOnPage": "Stay",
+    "leaveWithoutSaving": "Leave without saving",
+
     "fields": {
         "name": {
             "label": "Enter your first and last name",
