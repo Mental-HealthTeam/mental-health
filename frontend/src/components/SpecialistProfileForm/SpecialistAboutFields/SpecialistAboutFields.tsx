@@ -1,7 +1,11 @@
 import { useTranslation } from 'react-i18next'
 import { FormField } from '../../UI/Form/FormField'
 import { CloseIcon } from '../../UI/Icons'
-import type { SpecialistProfileErrors } from '../specialistProfile.schema'
+import {
+    ABOUT_MAX_LENGTH,
+    EDUCATION_MAX_LENGTH,
+    type SpecialistProfileErrors,
+} from '../specialistProfile.schema'
 
 import './SpecialistAboutFields.scss'
 
@@ -12,8 +16,6 @@ type Props = {
     onAboutChange: (value: string) => void
     onCertificatesChange: (value: string[]) => void
 }
-
-const MAX_LENGHT = 510
 
 export const SpecialistAboutFields = ({
     about,
@@ -46,7 +48,7 @@ export const SpecialistAboutFields = ({
                 label={t(`about.label`)}
                 placeholder={t(`about.placeholder`)}
                 inputMode="text"
-                maxLength={MAX_LENGHT}
+                maxLength={ABOUT_MAX_LENGTH + 10}
                 autoComplete="off"
                 value={about}
                 error={errors.about}
@@ -62,7 +64,7 @@ export const SpecialistAboutFields = ({
                             label={t(`education.label`)}
                             placeholder={t(`education.placeholder`)}
                             inputMode="text"
-                            maxLength={MAX_LENGHT}
+                            maxLength={EDUCATION_MAX_LENGTH}
                             autoComplete="off"
                             value={item}
                             error={errors.certificates}
