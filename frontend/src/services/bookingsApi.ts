@@ -22,6 +22,7 @@ type BookingsResponse = {
 
 type CancelBookingRequest = {
     bookingId: string
+    lang: 'uk' | 'en'
     confirmNoRefund?: boolean
 }
 
@@ -41,9 +42,10 @@ export const bookingsApi = createApi({
         }),
 
         cancelBooking: builder.mutation<Booking, CancelBookingRequest>({
-            query: ({ bookingId, confirmNoRefund = false }) => ({
+            query: ({ bookingId, lang, confirmNoRefund = false }) => ({
                 url: `/bookings/${bookingId}/cancel`,
                 method: 'POST',
+                params: { lang },
                 body: {
                     confirm_no_refund: confirmNoRefund,
                 },

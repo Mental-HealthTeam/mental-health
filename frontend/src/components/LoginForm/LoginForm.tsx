@@ -1,22 +1,29 @@
+import { GoogleLogin } from '@react-oauth/google'
+import type { CredentialResponse } from '@react-oauth/google'
 import classNames from 'classnames'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { GoogleLogin } from '@react-oauth/google'
-import type { CredentialResponse } from '@react-oauth/google'
 
-import './LoginForm.scss'
-import { OutlineButton } from '../UI/Buttons'
 import { useGoogleLoginMutation } from '../../services/authApi'
 import type { UserPublic } from '../../types/auth'
+import { OutlineButton } from '../UI/Buttons'
 import { GoogleIcon, LogoIcon } from '../UI/Icons'
+
+import './LoginForm.scss'
 
 type Props = {
     className?: string
+    showSessionExpired?: boolean
     onSuccess: (user: UserPublic) => void
     onRegisterClick: () => void
 }
 
-export const LoginForm = ({ className, onSuccess, onRegisterClick }: Props) => {
+export const LoginForm = ({
+    className,
+    showSessionExpired = false,
+    onSuccess,
+    onRegisterClick,
+}: Props) => {
     const { t } = useTranslation('login')
     const [googleLogin] = useGoogleLoginMutation()
     const [error, setError] = useState<string | null>(null)
@@ -55,6 +62,12 @@ export const LoginForm = ({ className, onSuccess, onRegisterClick }: Props) => {
                 >
                     {hasError ? t('errorTitle') : t('cardTitle')}
                 </h2>
+
+                {showSessionExpired && (
+                    <p className="login-form__session-notice" role="status">
+                        {t('sessionExpired')}
+                    </p>
+                )}
 
                 <div className="login-form__google">
                     <OutlineButton

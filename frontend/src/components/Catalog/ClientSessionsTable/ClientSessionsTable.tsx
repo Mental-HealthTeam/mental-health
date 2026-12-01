@@ -54,7 +54,10 @@ export const ClientSessionsTable = ({ onJoinSession, isLoading }: Props) => {
     const [confirmNoRefund, setConfirmNoRefund] = useState(false)
     const [cancelError, setCancelError] = useState<CancellationError | null>(null)
 
-    const { currentData, isFetching, isError, refetch } = useClientSessionsQuery(activeFilter)
+    const { currentData, isFetching, isError, refetch } = useClientSessionsQuery({
+        filter: activeFilter,
+        lang: language,
+    })
     const [cancelBooking, { isLoading: isCancelling }] = useCancelBookingMutation()
     const [
         setSessionSaved,
@@ -186,6 +189,7 @@ export const ClientSessionsTable = ({ onJoinSession, isLoading }: Props) => {
         try {
             await cancelBooking({
                 bookingId: selectedSession.booking_id,
+                lang: language,
                 confirmNoRefund,
             }).unwrap()
 
