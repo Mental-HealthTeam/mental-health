@@ -4,7 +4,6 @@ import type { Booking } from '../types/booking'
 import type { GetPsychologistsParams, Psychologist, SymptomCode } from '../types/psychologist'
 import type { SpecialistMeResponse, SpecialistProfile } from '../types/specialist'
 import { baseQueryWithReauth } from './baseQueryWithReauth'
-import type { SessionBooking, SessionsResponse } from '../types/session'
 import { normalizeCertificates } from '../utils/normalizeCertificates'
 
 export const psychologistsApi = createApi({
@@ -75,16 +74,6 @@ export const psychologistsApi = createApi({
                 params: { lang },
             }),
         }),
-
-        getPsychologistSessions: builder.query<SessionBooking[], { lang?: string }>({
-            query: ({ lang = 'uk' }) => ({
-                url: '/psychologist/sessions',
-                method: 'GET',
-                params: { lang },
-            }),
-            transformResponse: (response: SessionsResponse) => response.items,
-            providesTags: ['Sessions'],
-        }),
     }),
 })
 
@@ -94,5 +83,4 @@ export const {
     useGetBookingByIdQuery,
     useGetSymptomCodesQuery,
     useGetPsychologistByIdQuery,
-    useGetPsychologistSessionsQuery,
 } = psychologistsApi

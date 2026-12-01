@@ -13,7 +13,7 @@ type UpdateProfileBody = {
 export const authApi = createApi({
     reducerPath: 'authApi',
     baseQuery: baseQueryWithReauth,
-    tagTypes: ['Me', 'SpecialistMe'],
+    tagTypes: ['Me', 'SpecialistMe', 'Sessions'],
 
     endpoints: (builder) => ({
         me: builder.query<UserPublic, void>({

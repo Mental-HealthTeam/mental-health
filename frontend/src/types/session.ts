@@ -37,6 +37,16 @@ export type SessionsResponse = {
     total: number
 }
 
+export type RawFreeSlot = {
+    time: string
+}
+
+export type PsychologistSessionsResponse = {
+    booked_items: SessionBooking[]
+    free_slots: RawFreeSlot[]
+    total: number
+}
+
 export type AvailableSlot = {
     slot_id: string
     selected_time: string
