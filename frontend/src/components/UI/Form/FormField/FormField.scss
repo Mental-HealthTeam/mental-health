@@ -61,6 +61,27 @@
 
             box-sizing: border-box;
             line-height: 22px;
+
+            scrollbar-width: thin;
+            scrollbar-color: a.$color-gray-40 transparent;
+
+            &::-webkit-scrollbar {
+                width: 8px;
+            }
+
+            &::-webkit-scrollbar-track {
+                background: transparent;
+                margin-block: 12px;
+            }
+
+            &::-webkit-scrollbar-thumb {
+                background-color: a.$color-gray-40;
+                border-radius: 4px;
+            }
+
+            &::-webkit-scrollbar-button {
+                display: none;
+            }
         }
     }
 
