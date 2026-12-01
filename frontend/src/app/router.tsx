@@ -22,17 +22,17 @@ export const router = createBrowserRouter([
         element: <RootLayout />,
         children: [
             { path: '/', element: <Home /> },
-            { path: '/specialist/cabinet', element: <SpecialistCabinet /> },
-            {
-                path: '/specialist/settings/profile',
-                element: <SpecialistProfileSettingsPage />,
-            },
             { path: '/psychologist-profile/:id', element: <PsychologistProfile /> },
             {
                 element: <RequireAuth />,
                 children: [
                     { path: '/cabinet', element: <ClientCabinetPage /> },
                     { path: '/cabinet/settings', element: <ClientProfileSettingsPage /> },
+                    { path: '/specialist/cabinet', element: <SpecialistCabinet /> },
+                    {
+                        path: '/specialist/settings/profile',
+                        element: <SpecialistProfileSettingsPage />,
+                    },
                 ],
             },
             { path: '/catalog', element: <CatalogPage /> },

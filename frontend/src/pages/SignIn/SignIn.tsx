@@ -61,13 +61,9 @@ export const SignIn = () => {
                         className="sign-in__login-form"
                         showSessionExpired={state?.reason === 'session-expired'}
                         onSuccess={(signedInUser) =>
-                            navigate(
-                                returnPath ??
-                                    (signedInUser.role === 'psychologist'
-                                        ? '/specialist/cabinet'
-                                        : '/'),
-                                { replace: true },
-                            )
+                            navigate(returnPath ?? getHomePath(signedInUser.role), {
+                                replace: true,
+                            })
                         }
                         onRegisterClick={() =>
                             navigate('/sign-up', {
