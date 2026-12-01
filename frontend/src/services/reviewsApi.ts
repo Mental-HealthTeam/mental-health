@@ -1,8 +1,13 @@
 import { createApi } from '@reduxjs/toolkit/query/react'
 import { baseQueryWithReauth } from './baseQueryWithReauth'
-import type { FeaturedReview } from '../types/review'
+import type {
+    FeaturedReview,
+    GetPsychologistReviewsParams,
+    PsychologistReviewsResponse,
+} from '../types/review'
 
 export const FEATURED_REVIEWS_LIMIT = 10
+export const PSYCHOLOGIST_REVIEWS_LIMIT = 10
 
 type GetFeaturedReviewsParams = {
     lang: 'uk' | 'en'
@@ -20,7 +25,17 @@ export const reviewsApi = createApi({
                 params: { lang, limit },
             }),
         }),
+        getPsychologistReviews: builder.query<
+            PsychologistReviewsResponse,
+            GetPsychologistReviewsParams
+        >({
+            query: ({ id, lang, limit = PSYCHOLOGIST_REVIEWS_LIMIT, offset = 0 }) => ({
+                url: `/psychologists/${id}/reviews`,
+                method: 'GET',
+                params: { lang, limit, offset },
+            }),
+        }),
     }),
 })
 
-export const { useGetFeaturedReviewsQuery } = reviewsApi
+export const { useGetFeaturedReviewsQuery, useGetPsychologistReviewsQuery } = reviewsApi

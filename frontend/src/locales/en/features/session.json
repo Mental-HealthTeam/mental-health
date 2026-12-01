@@ -21,5 +21,7 @@
     "join": "Go to session",
     "showMore": "Show more",
     "loading": "Loading sessions...",
-    "loadError": "Could not load sessions. Please try refreshing the page"
+    "loadError": "Could not load sessions. Please try refreshing the page",
+    "retry": "Спробувати ще раз",
+    "listLabel": "Список сесій"
 }

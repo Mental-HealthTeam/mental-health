@@ -10,5 +10,6 @@
     "loading": "Loading reviews…",
     "loadError": "Failed to load reviews.",
     "retry": "Try again",
-    "empty": "No reviews yet."
+    "empty": "No reviews yet.",
+    "anonymous": "Anonymous client"
 }

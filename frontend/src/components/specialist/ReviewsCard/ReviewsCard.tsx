@@ -1,39 +1,40 @@
 import classNames from 'classnames'
-import './ReviewsCard.scss'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowButton } from '../../UI/ArrowButton'
-import { SpecialistReviewCard } from '../../../pages/PsychologistProfile/components/SpecialistReviewCard'
-import type { SymptomCode } from '../../../types/psychologist'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { SpecialistReview } from '../../../types/specialist'
+
+import { SpecialistReviewCard } from '../../../pages/PsychologistProfile/components/SpecialistReviewCard'
+import type { PsychologistReview } from '../../../types/review'
+import { ArrowButton } from '../../UI/ArrowButton'
+import { Skeleton } from '../../UI/Skeleton'
+
+import './ReviewsCard.scss'
 
 type Props = {
     className?: string
-    reviews?: SpecialistReview[]
+    reviews?: PsychologistReview[]
+    isLoading?: boolean
+    isError?: boolean
+    onRetry?: () => void
 }
 
-export const ReviewsCard = ({ className, reviews }: Props) => {
+export const ReviewsCard = ({
+    className,
+    reviews = [],
+    isLoading = false,
+    isError = false,
+    onRetry,
+}: Props) => {
     const [index, setIndex] = useState(0)
-    const [selectedCategory, setSelectedCategory] = useState<SymptomCode | null>(null)
-
     const trackRef = useRef<HTMLDivElement>(null)
 
-    const { t } = useTranslation(['symptoms', 'specialistProfile'])
-
-    const reviewCategories = useMemo(
-        () => [...new Set((reviews ?? []).map(({ topic_id }) => topic_id))],
-        [reviews],
-    )
-
-    const category = selectedCategory ?? reviewCategories[0] ?? null
+    const { t } = useTranslation('specialistProfile')
+    const { t: tReviews } = useTranslation('reviews')
 
     const scrollToIndex = (i: number) => {
         const element = trackRef.current
-
         if (!element) return
 
         const slide = element.children[i] as HTMLElement | undefined
-
         if (!slide) return
 
         const left =
@@ -41,70 +42,68 @@ export const ReviewsCard = ({ className, reviews }: Props) => {
             element.getBoundingClientRect().left +
             element.scrollLeft
 
-        element.scrollTo({
-            left,
-            behavior: 'smooth',
-        })
+        element.scrollTo({ left, behavior: 'smooth' })
     }
 
     const handleScroll = () => {
         const element = trackRef.current
-
-        if (!element) return
+        if (!element || !element.clientWidth) return
 
         setIndex(Math.round(element.scrollLeft / element.clientWidth))
     }
 
-    const filteredReviews = useMemo(() => {
-        return reviews?.filter((review) => review.topic_id === category)
-    }, [category, reviews])
-
-    useEffect(() => {
-        trackRef.current?.scrollTo({ left: 0 })
-    }, [category])
-
-    if (!filteredReviews || !reviews || reviews.length === 0) {
+    if (isLoading) {
         return (
-            <section className="reviews-card">
-                <p className="reviews-card__text-no-reviews">
-                    {t('specialistProfile:reviews.empty')}
-                </p>
+            <section
+                className={classNames('reviews-card', className)}
+                role="status"
+                aria-label={tReviews('loading')}
+            >
+                <Skeleton width="100%" height={220} radius={24} />
+            </section>
+        )
+    }
+
+    if (isError) {
+        return (
+            <section className={classNames('reviews-card', className)}>
+                <div className="reviews-card__state" role="alert">
+                    <p className="reviews-card__text-no-reviews">{tReviews('loadError')}</p>
+                    {onRetry && (
+                        <button type="button" onClick={onRetry}>
+                            {tReviews('retry')}
+                        </button>
+                    )}
+                </div>
+            </section>
+        )
+    }
+
+    if (reviews.length === 0) {
+        return (
+            <section className={classNames('reviews-card', className)}>
+                <p className="reviews-card__text-no-reviews">{t('reviews.empty')}</p>
             </section>
         )
     }
 
     return (
         <section className={classNames('reviews-card', className)}>
-            <div
-                className="reviews-card__tabs"
-                role="tablist"
-                aria-label={t('specialistProfile:reviews.categoriesAriaLabel')}
-            >
-                {reviewCategories.map((symptom) => (
-                    <button
-                        className={classNames('reviews-card__tab', {
-                            'reviews-card__tab--is-active': category === symptom,
-                        })}
-                        onClick={() => setSelectedCategory(symptom)}
-                        key={symptom}
-                    >
-                        {t(`symptoms:${symptom}.title`)}
-                    </button>
-                ))}
-            </div>
-
-            <div className="reviews-card__panel" role="tabpanel">
+            <div className="reviews-card__panel">
                 <div className="reviews-card__slider-wrapper">
                     <div className="reviews-card__slider" ref={trackRef} onScroll={handleScroll}>
-                        {filteredReviews.map((review) => (
-                            <div className="reviews-card__slide" key={review.id} role="group">
+                        {reviews.map((review, i) => (
+                            <div
+                                className="reviews-card__slide"
+                                key={`${review.created_at}-${i}`}
+                                role="group"
+                            >
                                 <SpecialistReviewCard
-                                    age={review.age}
-                                    avatar={review.avatar_url}
+                                    avatar={review.client.avatar_url}
                                     date={review.created_at}
-                                    name={review.author}
+                                    name={review.client.name ?? tReviews('anonymous')}
                                     rating={review.rating}
-                                    text={review.text}
+                                    text={review.review_text}
                                 />
                             </div>
                         ))}
@@ -114,15 +113,15 @@ export const ReviewsCard = ({ className, reviews }: Props) => {
                 <div className="reviews-card__controls">
                     <ArrowButton
                         direction="left"
-                        ariaLabel={t('specialistProfile:reviews.previousAriaLabel')}
+                        ariaLabel={t('reviews.previousAriaLabel')}
                         disabled={index === 0}
                         onClick={() => scrollToIndex(index - 1)}
                     />
 
                     <ArrowButton
                         direction="right"
-                        ariaLabel={t('specialistProfile:reviews.nextAriaLabel')}
-                        disabled={index === filteredReviews.length - 1}
+                        ariaLabel={t('reviews.nextAriaLabel')}
+                        disabled={index >= reviews.length - 1}
                         onClick={() => scrollToIndex(index + 1)}
                     />
                 </div>

@@ -9,3 +9,23 @@ export type FeaturedReview = {
     review_text: string
     rating: Rating
 }
+
+export type PsychologistReview = {
+    client: { name: string | null; avatar_url: string | null }
+    psychologist_id: string
+    review_text: string
+    rating: number
+    created_at: string
+}
+
+export type PsychologistReviewsResponse = {
+    items: PsychologistReview[]
+    total: number
+}
+
+export type GetPsychologistReviewsParams = {
+    id: string
+    lang: 'uk' | 'en'
+    limit?: number
+    offset?: number
+}
