@@ -10,6 +10,16 @@
     max-width: c.$login-form-max-width;
     margin-inline: auto;
 
+    &__session-notice {
+        width: 100%;
+        margin: 0;
+        padding: 12px 16px;
+        border-radius: 12px;
+        background-color: a.$color-gray-0;
+        color: a.$color-primary;
+        text-align: center;
+    }
+
     &__title {
         color: a.$color-primary;
         font-size: a.$font-size-h4;

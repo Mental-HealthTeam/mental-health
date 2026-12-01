@@ -29,8 +29,14 @@ export const clientCabinetApi = authApi
                 query: () => '/users/me',
                 providesTags: ['Me'],
             }),
-            clientSessions: builder.query<SessionsResponse, ClientSessionsFilter | void>({
-                query: (filter) => sessionUrls[filter ?? 'all'],
+            clientSessions: builder.query<
+                SessionsResponse,
+                { filter: ClientSessionsFilter; lang: 'uk' | 'en' }
+            >({
+                query: ({ filter, lang }) => ({
+                    url: sessionUrls[filter],
+                    params: { lang },
+                }),
                 providesTags: ['ClientSessions'],
             }),
             setSessionSaved: builder.mutation<SetSessionSavedResponse, SetSessionSavedRequest>({

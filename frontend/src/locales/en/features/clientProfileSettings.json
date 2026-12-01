@@ -26,6 +26,8 @@
     "saveSuccess": "Your profile has been saved successfully.",
     "unsavedChangesConfirm": "You have unsaved changes. Leave without saving?",
     "emailReadOnlyHint": "Changing your email address is currently under development.",
+    "stayOnPage": "Stay",
+    "leaveWithoutSaving": "Leave without saving",
     "errors": {
         "name": "Enter your name using up to 255 characters.",
         "email": "Enter a valid email address.",

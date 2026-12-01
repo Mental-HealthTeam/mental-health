@@ -1,0 +1,24 @@
+@use '../../../../styles/abstracts' as a;
+
+.outline-button.error-button {
+  border-color: a.$color-error;
+  color: a.$color-error;
+  background: transparent;
+
+  &:hover:not(:disabled) {
+    border-color: a.$color-error;
+    color: a.$color-error;
+    background: rgba(a.$color-error, 0.08);
+  }
+
+  &:active:not(:disabled) {
+    border-color: a.$color-error;
+    color: a.$color-gray-0;
+    background: a.$color-error;
+  }
+
+  &:focus-visible {
+    outline: 2px solid a.$color-error;
+    outline-offset: 3px;
+  }
+}

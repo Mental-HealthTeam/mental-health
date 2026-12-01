@@ -11,12 +11,12 @@ import { Container } from '../../components/Container'
 import { Footer } from '../../components/Footer'
 import { Header } from '../../components/Header'
 import { BackButton } from '../../components/UI/Buttons'
+import { ConfirmModal } from '../../components/UI/ConfirmModal'
 import { PageLoadingOverlay } from '../../components/UI/PageLoadingOverlay'
-
 import {
+    useDeleteAvatarMutation,
     useUpdateProfileMutation,
     useUploadAvatarMutation,
-    useDeleteAvatarMutation,
 } from '../../services/authApi'
 import { useClientProfileQuery } from '../../services/clientCabinetApi'
 import type { UserProfile } from '../../types/auth'
@@ -32,7 +32,7 @@ const getInitialValues = (user: UserProfile): ClientProfileValues => ({
     email: user.email,
     telegram: user.telegram ?? '',
     topics: user.topics ?? [],
-    notifications: false,
+    notifications: user.allow_notifications ?? false,
 })
 
 const ProfileEditor = ({ user }: ProfileEditorProps) => {
@@ -41,34 +41,13 @@ const ProfileEditor = ({ user }: ProfileEditorProps) => {
 
     const [initialProfile] = useState(user)
     const [isDirty, setIsDirty] = useState(false)
-
     const allowLeaveRef = useRef(false)
-    const confirmationShownRef = useRef(false)
 
     const [updateProfile] = useUpdateProfileMutation()
     const [uploadAvatar] = useUploadAvatarMutation()
     const [deleteAvatar] = useDeleteAvatarMutation()
 
     const blocker = useBlocker(() => isDirty && !allowLeaveRef.current)
-
-    useEffect(() => {
-        if (blocker.state === 'unblocked') {
-            confirmationShownRef.current = false
-            return
-        }
-
-        if (blocker.state !== 'blocked' || confirmationShownRef.current) {
-            return
-        }
-
-        confirmationShownRef.current = true
-
-        if (window.confirm(t('unsavedChangesConfirm'))) {
-            blocker.proceed()
-        } else {
-            blocker.reset()
-        }
-    }, [blocker, t])
 
     useEffect(() => {
         if (!isDirty) return
@@ -92,6 +71,7 @@ const ProfileEditor = ({ user }: ProfileEditorProps) => {
             name: values.name,
             telegram: values.telegram.trim() || null,
             topics: values.topics,
+            allow_notifications: values.notifications,
         }).unwrap()
 
         if (values.avatarFile) {
@@ -107,12 +87,25 @@ const ProfileEditor = ({ user }: ProfileEditorProps) => {
     }
 
     return (
-        <ClientProfileForm
-            initialValues={getInitialValues(initialProfile)}
-            avatarUrl={initialProfile.avatar_url}
-            onDirtyChange={setIsDirty}
-            onSubmit={handleSubmit}
-        />
+        <>
+            <ClientProfileForm
+                initialValues={getInitialValues(initialProfile)}
+                avatarUrl={initialProfile.avatar_url}
+                onDirtyChange={setIsDirty}
+                onSubmit={handleSubmit}
+            />
+
+            <ConfirmModal
+                open={blocker.state === 'blocked'}
+                title={t('unsavedChangesConfirm')}
+                closeLabel={t('stayOnPage')}
+                cancelLabel={t('stayOnPage')}
+                confirmLabel={t('leaveWithoutSaving')}
+                destructive
+                onClose={() => blocker.reset?.()}
+                onConfirm={() => blocker.proceed?.()}
+            />
+        </>
     )
 }
 
