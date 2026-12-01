@@ -143,17 +143,22 @@ export const Footer = ({ variant = 'default' }: Props) => {
 
                 <div className="footer__bottom">
                     {!isPage && (
-                        <p className="footer__warning">
-                            <strong className="footer__warning-title">
-                                <span aria-hidden="true">⚕ </span>
-                                {tFooter('warning.title')}
-                            </strong>{' '}
-                            {tFooter('warning.text')}{' '}
-                            <span className="footer__warning-phone">
-                                {tFooter('warning.phone')}
-                            </span>{' '}
-                            {tFooter('warning.afterPhone')}
-                        </p>
+                        <aside className="footer__warning" aria-labelledby="footer-warning-title">
+                            <h2 className="footer__warning-title" id="footer-warning-title">
+                                <span aria-hidden="true">⚕</span>
+                                {tFooter('warning.title').replace(/:$/, '')}
+                            </h2>
+
+                            <p className="footer__warning-text">{tFooter('warning.text')}</p>
+
+                            <p className="footer__warning-text">
+                                {tFooter('warning.emergencyIntro')}{' '}
+                                <span className="footer__warning-phone">
+                                    {tFooter('warning.phone')}
+                                </span>{' '}
+                                {tFooter('warning.afterPhone')}
+                            </p>
+                        </aside>
                     )}
 
                     <p className="footer__copyright">
