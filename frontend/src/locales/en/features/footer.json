@@ -1,4 +1,20 @@
 {
+    "legalDocuments": {
+        "close": "Close",
+        "understood": "Got it",
+        "privacy": {
+            "title": "Privacy Policy",
+            "body": "Welcome to the Mental Health Platform website. This Privacy Policy applies to your use of this website and the services offered through it. It explains how personal data is collected when you visit our website. By using this website and signing in, you agree to the processing of your personal data in accordance with this Privacy Policy.\n\nYour personal data is collected and processed in accordance with applicable data protection legislation, including the Law of Ukraine on Personal Data Protection and GDPR standards. In all other respects, Mental Health Platform disclaims liability arising from the use of this website.\n\nThe Platform’s services are intended for adults aged 18 and over. Anyone under 18 may use the service only with the written consent of a parent or legal guardian. (Note: this project was created for educational and demonstration purposes.)"
+        },
+        "cookiePolicy": {
+            "title": "Cookie Policy",
+            "body": "The Platform may use cookies on its website. Cookies contain a cookie ID, a unique identifier that allows websites and servers to recognise a particular web browser. The website currently uses a technical cookie called language to store your chosen interface language for one year, as well as technical session cookies for authentication.\n\nIf analytics tools are used, information about your use of this website, including your IP address, may be transferred to and stored on servers abroad. By using our website and giving consent in the cookie settings, you agree to this processing."
+        },
+        "userAgreement": {
+            "title": "User Agreement",
+            "body": "This User Agreement (the “Agreement”) sets out the terms and conditions for using the website and services of Mental Health Platform (the “Platform”), which lets users find mental health professionals and attend online consultations.\n\nUsing the Platform, creating an account by signing in through Google OAuth, or paying for services constitutes full and unconditional acceptance of this Agreement.\n\nOnline consultations are booked and paid for through the Platform using the secure WayForPay payment system.\n\nA standard session lasts 50 minutes. Sessions can be booked up to 30 days in advance.\n\nOnce the User selects a time slot, it is temporarily reserved for 20 minutes. If payment is not received within that period, the booking is automatically cancelled and the time slot is released.\n\nThe Platform charges a 35% service commission. Payments are received in the Platform’s account and paid out in a monthly batch to psychologists registered as sole proprietors (FOPs).\n\nCancellation more than 24 hours before the session starts: the system displays a warning and asks for confirmation before cancelling. Once confirmed, 100% of the payment is refunded to the client’s card through WayForPay. The time it takes for the refund to appear depends on the bank.\n\nCancellation less than 24 hours before the session starts: the system displays a warning and asks for confirmation before cancelling. Once confirmed, the session is recorded as held. The payment is not refunded and is payable to the specialist because the time slot was reserved for the client.\n\nCancellation by the specialist or the Platform administration: a full refund is guaranteed if the session is cancelled at any time before it starts.\n\nSession completion and no-shows: the system does not automatically reschedule appointments. Once the time slot ends, a background task automatically updates the session status to COMPLETED. If the client does not attend, the service is considered delivered."
+        }
+    },
     "description": {
         "first": "Professional psychological support online.",
         "second": "Find your specialist and take a step towards better mental health."
