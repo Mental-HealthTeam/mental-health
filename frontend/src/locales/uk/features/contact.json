@@ -35,22 +35,25 @@
             "placeholder": "Олександр"
         },
         "contact": {
-            "label": "Telegram / Email",
-            "placeholder": "Введи Telegram або Email"
+            "label": "Telegram / Gmail",
+            "placeholder": "Ім’я користувача Telegram або адреса Gmail"
         },
         "message": {
             "label": "Твоє запитання",
-            "placeholder": "Опиши ситуацію.."
+            "placeholder": "Опиши ситуацію…"
         },
         "submit": "Надіслати запитання",
+        "submitting": "Надсилаємо…",
+        "submitSuccess": "Твоє звернення прийнято.",
+        "submitError": "Не вдалося надіслати звернення. Спробуй ще раз.",
         "privacy": "Надсилаючи форму, ти погоджуєшся на обробку персональних даних.",
         "errors": {
             "nameRequired": "Вкажи своє ім’я",
-            "nameInvalid": "Ім’я має містити щонайменше 2 символи",
-            "contactRequired": "Вкажи Telegram або Email",
-            "contactInvalid": "Вкажи коректний Telegram або Email",
+            "nameInvalid": "Введи ім’я одним рядком, від 2 до 100 символів",
+            "contactRequired": "Вкажи ім’я користувача Telegram або адресу Gmail",
+            "contactInvalid": "Вкажи коректне ім’я користувача Telegram або адресу Gmail",
             "messageRequired": "Напиши своє запитання",
-            "messageInvalid": "Запитання має містити щонайменше 10 символів"
+            "messageInvalid": "Запитання має містити від 10 до 5000 символів"
         }
     }
 }
