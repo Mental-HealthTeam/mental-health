@@ -13,7 +13,6 @@ from exceptions.base import AppError
 from schemas.reviews import ReviewCreate, ReviewResponse, UserReview, ReviewViewResponse, ReviewListResponse, \
     FeaturedReviewResponse
 from services.localization import pick
-from services.psychologist_service import _contains_latin, _contains_cyrillic
 
 
 async def create_comment_service(
@@ -153,7 +152,8 @@ async def get_featured_reviews_service(
     db: AsyncSession,
     settings: BaseAppSettings,
     lang: Language,
-    limit: int
+    limit: int,
+    offset: int
 ):
     slot = int(time.time()) // settings.FEATURED_ROTATION_PERIOD_SECONDS
     if lang == Language.UKRAINIAN:
@@ -194,7 +194,7 @@ async def get_featured_reviews_service(
         ranked.c.position == 1,
     ).order_by(
         func.md5(cast(Review.psychologist_id, String) + f":{slot}")
-    ).limit(limit)
+    ).limit(limit).offset(offset)
 
     result = await db.execute(stmt)
     reviews = result.scalars().all()
