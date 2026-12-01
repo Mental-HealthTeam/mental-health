@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 
 import { InfoTile } from '../../../InfoTile'
 import { Avatar } from '../../../UI/Avatar'
-import { OutlineButton, PrimaryButton } from '../../../UI/Buttons'
+import { ErrorButton, PrimaryButton } from '../../../UI/Buttons'
 import { CalendarIcon, ClockCardIcon } from '../../../UI/Icons'
 import { Modal } from '../../../UI/Modal'
 import { VerifiedBadge } from '../../../UI/VerifiedBadge'
@@ -76,13 +76,9 @@ export const SessionDetailsModal = ({
                     {t('modal.join')}
                 </PrimaryButton>
 
-                <OutlineButton
-                    variant="secondary"
-                    className="session-details-modal__cancel"
-                    onClick={onCancel}
-                >
+                <ErrorButton className="session-details-modal__cancel" onClick={onCancel}>
                     {t('modal.cancel')}
-                </OutlineButton>
+                </ErrorButton>
             </div>
         </Modal>
     )

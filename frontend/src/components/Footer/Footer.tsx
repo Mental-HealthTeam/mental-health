@@ -1,19 +1,34 @@
+import classNames from 'classnames'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import classNames from 'classnames'
 
-import { footerNavigationItems } from '../../constants/navigation'
-import { clientLinks, legalLinks, specialistLinks } from '../../constants/footerLinks'
 import { FOOTER_CONTACTS } from '../../constants/footerContacts'
+import {
+    clientLinks,
+    legalLinks,
+    specialistLinks,
+    type LegalLinkKey,
+} from '../../constants/footerLinks'
+import { footerNavigationItems } from '../../constants/navigation'
 
 import { Container } from '../Container'
 import { LogoIcon } from '../UI/Icons'
+import { LegalDocumentModal, type LegalDocumentKey } from './LegalDocumentModal'
 
 import './Footer.scss'
 
 type Props = {
     variant?: 'default' | 'page'
 }
+
+type LegalDocumentState = {
+    key: LegalDocumentKey
+    open: boolean
+}
+
+const isLegalDocumentKey = (key: LegalLinkKey): key is LegalDocumentKey =>
+    key === 'privacy' || key === 'cookiePolicy' || key === 'userAgreement'
 
 export const Footer = ({ variant = 'default' }: Props) => {
     const currentYear = new Date().getFullYear()
@@ -23,11 +38,15 @@ export const Footer = ({ variant = 'default' }: Props) => {
     const { t: tNavigation } = useTranslation('navigation')
     const { t: tFooter } = useTranslation('footer')
 
+    const [legalDocument, setLegalDocument] = useState<LegalDocumentState | null>(null)
+
+    const closeLegalDocument = () => {
+        setLegalDocument((current) => (current ? { ...current, open: false } : null))
+    }
+
     return (
         <footer
-            className={classNames('footer', {
-                'footer--page': isPage,
-            })}
+            className={classNames('footer', { 'footer--page': isPage })}
             aria-label={tAccessibility('footer')}
         >
             <Container className="footer__container">
@@ -132,7 +151,20 @@ export const Footer = ({ variant = 'default' }: Props) => {
                                 <ul className="footer__legal-links">
                                     {legalLinks.map(({ key, href }) => (
                                         <li className="footer__legal-item" key={href}>
-                                            <a href={href}>{tFooter(`legal.${key}`)}</a>
+                                            {isLegalDocumentKey(key) ? (
+                                                <button
+                                                    type="button"
+                                                    className="footer__legal-trigger"
+                                                    aria-haspopup="dialog"
+                                                    onClick={() =>
+                                                        setLegalDocument({ key, open: true })
+                                                    }
+                                                >
+                                                    {tFooter(`legal.${key}`)}
+                                                </button>
+                                            ) : (
+                                                <a href={href}>{tFooter(`legal.${key}`)}</a>
+                                            )}
                                         </li>
                                     ))}
                                 </ul>
@@ -143,17 +175,22 @@ export const Footer = ({ variant = 'default' }: Props) => {
 
                 <div className="footer__bottom">
                     {!isPage && (
-                        <p className="footer__warning">
-                            <strong className="footer__warning-title">
-                                <span aria-hidden="true">⚕ </span>
-                                {tFooter('warning.title')}
-                            </strong>{' '}
-                            {tFooter('warning.text')}{' '}
-                            <span className="footer__warning-phone">
-                                {tFooter('warning.phone')}
-                            </span>{' '}
-                            {tFooter('warning.afterPhone')}
-                        </p>
+                        <aside className="footer__warning" aria-labelledby="footer-warning-title">
+                            <h2 className="footer__warning-title" id="footer-warning-title">
+                                <span aria-hidden="true">⚕</span>
+                                {tFooter('warning.title').replace(/:$/, '')}
+                            </h2>
+
+                            <p className="footer__warning-text">{tFooter('warning.text')}</p>
+
+                            <p className="footer__warning-text">
+                                {tFooter('warning.emergencyIntro')}{' '}
+                                <span className="footer__warning-phone">
+                                    {tFooter('warning.phone')}
+                                </span>{' '}
+                                {tFooter('warning.afterPhone')}
+                            </p>
+                        </aside>
                     )}
 
                     <p className="footer__copyright">
@@ -161,6 +198,15 @@ export const Footer = ({ variant = 'default' }: Props) => {
                     </p>
                 </div>
             </Container>
+
+            {legalDocument && (
+                <LegalDocumentModal
+                    documentKey={legalDocument.key}
+                    open={legalDocument.open}
+                    onClose={closeLegalDocument}
+                    onExited={() => setLegalDocument(null)}
+                />
+            )}
         </footer>
     )
 }

@@ -8,5 +8,6 @@
     "errorEmail": "Please check that your email address is correct",
     "errorGoogle": "Could not get data from Google. Please try again",
     "errorOrigin": "Sign-in from this address is not allowed. Please contact the developers",
-    "google": "Continue with Google"
+    "google": "Continue with Google",
+    "sessionExpired": "Your session has expired. Sign in again to return to your dashboard."
 }

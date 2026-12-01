@@ -8,6 +8,7 @@ type UpdateProfileBody = {
     name: string
     telegram?: string | null
     topics?: SymptomCode[]
+    allow_notifications?: boolean
 }
 
 export const authApi = createApi({

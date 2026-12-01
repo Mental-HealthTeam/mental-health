@@ -10,6 +10,7 @@ import './ReviewsSection.scss'
 import { useTranslation } from 'react-i18next'
 import { useGetFeaturedReviewsQuery } from '../../services/reviewsApi'
 import { Skeleton } from '../UI/Skeleton'
+import classNames from 'classnames'
 
 const SLIDER_GAP = 16
 
@@ -19,7 +20,7 @@ export const ReviewsSection = () => {
     const [isAtStart, setIsAtStart] = useState(true)
     const [isAtEnd, setIsAtEnd] = useState(false)
     const lang: 'uk' | 'en' = i18n.resolvedLanguage?.startsWith('en') ? 'en' : 'uk'
-    const { data: reviews, isLoading, isError, refetch } = useGetFeaturedReviewsQuery({ lang })
+    const { data: reviews, isLoading, isError } = useGetFeaturedReviewsQuery({ lang })
 
     const { visibleCards } = useScreenLayout()
 
@@ -28,6 +29,9 @@ export const ReviewsSection = () => {
     } as CSSProperties
 
     const items = reviews ?? []
+
+    const hasReviews = !isLoading && !isError && items.length > 0
+    const showMedia = isLoading || hasReviews
 
     const handlePrevious = () => {
         const slider = sliderRef.current
@@ -99,19 +103,23 @@ export const ReviewsSection = () => {
                 </div>
 
                 <div
-                    className="reviews-section__content"
+                    className={classNames('reviews-section__content', {
+                        'reviews-section__content--no-media': !showMedia,
+                    })}
                     role="region"
                     aria-roledescription="carousel"
                     aria-label={t('contentLabel')}
                 >
-                    <div className="reviews-section__media">
-                        <img
-                            className="reviews-section__image"
-                            src={reviewsImage}
-                            alt=""
-                            loading="lazy"
-                        />
-                    </div>
+                    {showMedia && (
+                        <div className="reviews-section__media">
+                            <img
+                                className="reviews-section__image"
+                                src={reviewsImage}
+                                alt=""
+                                loading="lazy"
+                            />
+                        </div>
+                    )}
 
                     <div className="reviews-section__region-reviews">
                         {isLoading && (
@@ -134,9 +142,6 @@ export const ReviewsSection = () => {
                         {isError && !isLoading && (
                             <div className="reviews-section__state" role="alert">
                                 <p>{t('loadError')}</p>
-                                <button type="button" onClick={() => void refetch()}>
-                                    {t('retry')}
-                                </button>
                             </div>
                         )}
 
