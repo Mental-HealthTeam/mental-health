@@ -31,6 +31,7 @@ export const SpecialistProfileCard = ({ className, specialist, actions, isLoadin
         <section
             className={classNames('profile-card', className)}
             aria-labelledby="profile-card-name"
+            id="profile"
         >
             <div className="profile-card__region-photo">
                 <Avatar
