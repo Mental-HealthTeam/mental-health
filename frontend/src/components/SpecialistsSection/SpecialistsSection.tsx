@@ -1,4 +1,4 @@
-import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react'
+import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
@@ -44,6 +44,9 @@ export const SpecialistsSection = () => {
     const [offset, setOffset] = useState(0)
     const [hasMore, setHasMore] = useState(true)
     const [isInitialLoading, setIsInitialLoading] = useState(true)
+
+    const [isAtStart, setIsAtStart] = useState(true)
+    const [isAtEnd, setIsAtEnd] = useState(false)
 
     const {
         data: symptomCodes = [],
@@ -161,6 +164,19 @@ export const SpecialistsSection = () => {
         setActiveFilter(filter)
     }
 
+    const updateSliderButtons = useCallback(() => {
+        const slider = sliderRef.current
+
+        if (!slider) {
+            return
+        }
+
+        const maxScrollLeft = slider.scrollWidth - slider.clientWidth
+
+        setIsAtStart(slider.scrollLeft <= 1)
+        setIsAtEnd(slider.scrollLeft >= maxScrollLeft - 1)
+    }, [])
+
     const handlePrevious = () => {
         const slider = sliderRef.current
         const slideStep = getSlideStep()
@@ -203,6 +219,24 @@ export const SpecialistsSection = () => {
             behavior: 'smooth',
         })
     }
+
+    useEffect(() => {
+        const slider = sliderRef.current
+        if (!slider) return
+
+        updateSliderButtons()
+
+        const observer = new ResizeObserver(updateSliderButtons)
+        observer.observe(slider)
+        Array.from(slider.children).forEach((child) => observer.observe(child))
+
+        window.addEventListener('resize', updateSliderButtons)
+
+        return () => {
+            observer.disconnect()
+            window.removeEventListener('resize', updateSliderButtons)
+        }
+    }, [updateSliderButtons, specialists.length, visibleCards])
 
     return (
         <section className="specialists-section">
@@ -287,6 +321,7 @@ export const SpecialistsSection = () => {
                                     direction="left"
                                     ariaLabel={t('accessibility:previousSpecialist')}
                                     onClick={handlePrevious}
+                                    disabled={isAtStart}
                                 />
                             </div>
 
@@ -294,7 +329,7 @@ export const SpecialistsSection = () => {
                                 className="specialists-section__slider-wrapper"
                                 style={sliderStyle}
                             >
-                                <div className="specialists-section__slider" ref={sliderRef}>
+                                <div className="specialists-section__slider" ref={sliderRef} onScroll={updateSliderButtons}>
                                     {slides.map((specialist, index) => (
                                         <div className="specialists-section__slide" key={index}>
                                             <AnimatePresence mode="wait">
@@ -358,6 +393,7 @@ export const SpecialistsSection = () => {
                                     direction="right"
                                     ariaLabel={t('accessibility:nextSpecialist')}
                                     onClick={handleNext}
+                                    disabled={isAtEnd}
                                 />
                             </div>
                         </div>
@@ -376,12 +412,14 @@ export const SpecialistsSection = () => {
                                 direction="left"
                                 ariaLabel={t('accessibility:previousSpecialist')}
                                 onClick={handlePrevious}
+                                disabled={isAtStart}
                             />
 
                             <ArrowButton
                                 direction="right"
                                 ariaLabel={t('accessibility:nextSpecialist')}
                                 onClick={handleNext}
+                                disabled={isAtEnd}
                             />
                         </div>
                     </>

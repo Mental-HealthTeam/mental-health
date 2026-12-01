@@ -103,7 +103,12 @@ export const ClientProfileCard = ({
                 </div>
 
                 <div className="client-profile-card__actions">
-                    <OutlineButton type="button" variant="secondary" onClick={onEditProfile}>
+                    <OutlineButton
+                        className="client-profile-card__button"
+                        type="button"
+                        variant="secondary"
+                        onClick={onEditProfile}
+                    >
                         {t('clientCabinet:profile.edit')}
                     </OutlineButton>
                 </div>
