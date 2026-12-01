@@ -189,6 +189,7 @@ export const ClientSessionsTable = ({ onJoinSession, isLoading }: Props) => {
         try {
             await cancelBooking({
                 bookingId: selectedSession.booking_id,
+                lang: language,
                 confirmNoRefund,
             }).unwrap()
 

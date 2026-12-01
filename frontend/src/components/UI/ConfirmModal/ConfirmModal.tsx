@@ -1,7 +1,6 @@
-import classNames from 'classnames'
 import type { ReactNode } from 'react'
 
-import { OutlineButton } from '../Buttons'
+import { ErrorButton, OutlineButton } from '../Buttons'
 import { Modal } from '../Modal'
 
 import './ConfirmModal.scss'
@@ -36,6 +35,11 @@ export const ConfirmModal = ({
     onExited,
 }: Props) => {
     const actionsDisabled = !open || isPending
+    const confirmButtonProps = {
+        disabled: actionsDisabled || confirmDisabled,
+        'aria-busy': isPending,
+        onClick: onConfirm,
+    }
 
     return (
         <Modal
@@ -50,27 +54,17 @@ export const ConfirmModal = ({
             <div className="confirm-modal__content">
                 {children && <div className="confirm-modal__body">{children}</div>}
 
-                <OutlineButton
-                    type="button"
-                    variant="secondary"
-                    disabled={actionsDisabled}
-                    onClick={onClose}
-                >
+                <OutlineButton variant="secondary" disabled={actionsDisabled} onClick={onClose}>
                     {cancelLabel}
                 </OutlineButton>
 
-                <OutlineButton
-                    type="button"
-                    variant="secondary"
-                    className={classNames({
-                        'confirm-modal__confirm--destructive': destructive,
-                    })}
-                    disabled={actionsDisabled || confirmDisabled}
-                    aria-busy={isPending}
-                    onClick={onConfirm}
-                >
-                    {confirmLabel}
-                </OutlineButton>
+                {destructive ? (
+                    <ErrorButton {...confirmButtonProps}>{confirmLabel}</ErrorButton>
+                ) : (
+                    <OutlineButton variant="secondary" {...confirmButtonProps}>
+                        {confirmLabel}
+                    </OutlineButton>
+                )}
             </div>
         </Modal>
     )
