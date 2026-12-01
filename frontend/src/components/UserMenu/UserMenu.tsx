@@ -103,6 +103,7 @@ export const UserMenu = ({ user, className, variant = 'full', noBackground = fal
                     alt=""
                     size="small"
                     className="user-menu__avatar"
+                    variant='header'
                 />
 
                 <span className="user-menu__name">{user.name ?? user.email}</span>

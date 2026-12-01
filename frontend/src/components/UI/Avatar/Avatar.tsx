@@ -8,6 +8,7 @@ import './Avatar.scss'
 
 export type AvatarSize = 'small' | 'medium' | 'large'
 export type AvatarShape = 'rounded' | 'circle' | 'rectangle'
+export type AvatarVariant = 'default' | 'header'
 
 type Props = {
     src?: string | null
@@ -15,6 +16,7 @@ type Props = {
     isLoading?: boolean
     size?: AvatarSize
     shape?: AvatarShape
+    variant?: AvatarVariant
     fluid?: boolean
     className?: string
 }
@@ -25,6 +27,7 @@ const AvatarContent = ({
     isLoading = false,
     size = 'medium',
     shape = 'rounded',
+    variant = 'default',
     fluid = false,
     className,
 }: Props) => {
@@ -38,6 +41,7 @@ const AvatarContent = ({
             className={classNames(
                 'avatar',
                 `avatar--${shape}`,
+                `avatar--${variant}`,
                 {
                     [`avatar--${size}`]: !fluid,
                     'avatar--fluid': fluid,
