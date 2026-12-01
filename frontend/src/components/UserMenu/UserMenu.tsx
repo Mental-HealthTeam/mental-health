@@ -1,16 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useDispatch } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import classNames from 'classnames'
-
-import { authApi, useLogoutMutation } from '../../services/authApi'
 import type { UserPublic } from '../../types/auth'
 
 import { Avatar } from '../UI/Avatar'
 
 import './UserMenu.scss'
+import { useLogout } from '../../hooks/useLogout'
 
 type Props = {
     className?: string
@@ -21,10 +19,8 @@ type Props = {
 
 export const UserMenu = ({ user, className, variant = 'full', noBackground = false }: Props) => {
     const { t } = useTranslation('actions')
-    const dispatch = useDispatch()
     const navigate = useNavigate()
-
-    const [logout] = useLogoutMutation()
+    const { handleLogout, isLoggingOut } = useLogout()
     const [isOpen, setIsOpen] = useState(false)
 
     const ref = useRef<HTMLDivElement>(null)
@@ -50,16 +46,6 @@ export const UserMenu = ({ user, className, variant = 'full', noBackground = fal
             document.removeEventListener('keydown', handleEscape)
         }
     }, [])
-
-    const handleLogout = async () => {
-        try {
-            await logout().unwrap()
-        } finally {
-            dispatch(authApi.util.resetApiState())
-            setIsOpen(false)
-            navigate('/', { replace: true })
-        }
-    }
 
     const handleCabinet = () => {
         setIsOpen(false)
@@ -103,7 +89,7 @@ export const UserMenu = ({ user, className, variant = 'full', noBackground = fal
                     alt=""
                     size="small"
                     className="user-menu__avatar"
-                    variant='header'
+                    variant="header"
                 />
 
                 <span className="user-menu__name">{user.name ?? user.email}</span>
@@ -153,6 +139,8 @@ export const UserMenu = ({ user, className, variant = 'full', noBackground = fal
                             type="button"
                             role="menuitem"
                             onClick={handleLogout}
+                            disabled={isLoggingOut}
+                            aria-busy={isLoggingOut}
                         >
                             {t('logout')}
                         </button>

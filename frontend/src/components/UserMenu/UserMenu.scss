@@ -103,6 +103,10 @@
         }
     }
 
+    &__item:disabled {
+        opacity: 0.6;
+    }
+
     &__divider {
         flex-shrink: 0;
 
