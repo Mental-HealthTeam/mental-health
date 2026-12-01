@@ -141,9 +141,10 @@
     &__state {
         display: flex;
         flex-direction: column;
-        align-items: flex-start;
+        align-items: center;
         gap: 12px;
         margin: 0;
+        text-align: center;
         color: a.$color-text-secondary;
     }
 }
@@ -195,5 +196,18 @@
             grid-template-columns: c.$reviews-section-grid-columns-wide;
             align-items: center;
         }
+    }
+}
+
+.reviews-section {
+    &__content--no-media {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    &__content--no-media &__region-reviews {
+        margin: 0;
+        padding: 0;
     }
 }

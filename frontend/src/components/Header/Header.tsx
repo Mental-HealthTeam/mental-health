@@ -19,8 +19,9 @@ import {
 } from '../../constants/navigation'
 
 import './Header.scss'
-import { useLogoutMutation, useMeQuery, authApi } from '../../services/authApi'
+import { useMeQuery } from '../../services/authApi'
 import { UserMenu } from '../UserMenu'
+import { useLogout } from '../../hooks/useLogout'
 
 type Props = {
     variant?: 'landing' | 'page'
@@ -50,7 +51,7 @@ export const Header = ({
     const { t: tAccessibility } = useTranslation('accessibility')
     const { t: tNavigation } = useTranslation('navigation')
 
-    const [logout] = useLogoutMutation()
+    const { handleLogout, isLoggingOut } = useLogout()
 
     const currentYear = new Date().getFullYear()
 
@@ -62,15 +63,6 @@ export const Header = ({
 
     const toggleMenu = () => {
         setIsMenuOpen((currentValue) => !currentValue)
-    }
-
-    const handleLogout = async () => {
-        try {
-            await logout().unwrap()
-        } finally {
-            dispatch(authApi.util.resetApiState())
-            navigate('/', { replace: true })
-        }
     }
 
     const handleNavigation = (href: string) => {
@@ -276,6 +268,8 @@ export const Header = ({
                                     <OutlineButton
                                         className="header__logout-button"
                                         variant="tertiary"
+                                        disabled={isLoggingOut}
+                                        aria-busy={isLoggingOut}
                                         onClick={handleLogout}
                                     >
                                         {tActions('logout')}
