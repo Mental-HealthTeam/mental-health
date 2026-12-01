@@ -13,6 +13,7 @@ from exceptions.base import AppError
 from schemas.reviews import ReviewCreate, ReviewResponse, UserReview, ReviewViewResponse, ReviewListResponse, \
     FeaturedReviewResponse
 from services.localization import pick
+from services.psychologist_service import _contains_latin, _contains_cyrillic
 
 
 async def create_comment_service(
@@ -157,8 +158,10 @@ async def get_featured_reviews_service(
     slot = int(time.time()) // settings.FEATURED_ROTATION_PERIOD_SECONDS
     if lang == Language.UKRAINIAN:
         name_attr, review_text_attr = "full_name", "review_text"
+        name_pattern = "[\u0400-\u04FF]"
     else:
         name_attr, review_text_attr = "full_name_eng", "review_text_eng"
+        name_pattern = "[A-Za-z]"
 
     ranked = select(
         Review.booking_id,
@@ -174,8 +177,12 @@ async def get_featured_reviews_service(
         getattr(Psychologist, name_attr).is_not(None),
         Psychologist.user.has(User.avatar_url.is_not(None)),
         Review.client.has(
-            and_(User.name.is_not(None), User.avatar_url.is_not(None))
-        )
+            and_(
+                User.name.regexp_match(name_pattern),
+                User.avatar_url.is_not(None)
+            )
+        ),
+
     ).subquery()
 
     stmt = select(Review).join(
