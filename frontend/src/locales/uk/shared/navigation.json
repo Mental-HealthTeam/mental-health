@@ -6,5 +6,11 @@
     "howItWorks": "Як це працює?",
     "reviews": "Відгуки",
     "contact": "Контакти",
-    "languageLabel": "Мова:"
+    "languageLabel": "Мова:",
+    "allSpecialists": "Всі фахівці",
+    "editProfile": "Редагувати профіль",
+    "specialistProfile": "Про фахівця",
+    "specialistInfo": "Деталі",
+    "catalogSearch": "Підбір",
+    "catalogList": "Каталог"
 }

@@ -12,6 +12,7 @@ import { BackButton } from '../../components/UI/Buttons'
 import { useClientProfileQuery } from '../../services/clientCabinetApi'
 
 import './ClientCabinetPage.scss'
+import { cabinetClientNavigationItems } from '../../constants/navigation'
 
 export const ClientCabinetPage = () => {
     const { t } = useTranslation('clientCabinet')
@@ -26,7 +27,7 @@ export const ClientCabinetPage = () => {
 
     return (
         <div className="client-cabinet-page">
-            <Header variant="page" />
+            <Header variant="page" navigationItems={cabinetClientNavigationItems} />
 
             <main className="client-cabinet-page__main">
                 <Container className="client-cabinet-page__container">

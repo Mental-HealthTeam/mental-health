@@ -22,6 +22,7 @@ import { Skeleton } from '../../components/UI/Skeleton'
 import { useGetPsychologistByIdQuery } from '../../services/psychologistsApi'
 
 import './PsychologistProfile.scss'
+import { specialistNavigationItems } from '../../constants/navigation'
 
 export const PsychologistProfile = () => {
     const { t, i18n } = useTranslation(['specialistProfile', 'common', 'errors'])
@@ -113,7 +114,11 @@ export const PsychologistProfile = () => {
 
     return (
         <div className="psychologist-profile">
-            <Header variant="page" />
+            <Header
+                key={profile ? 'loaded' : 'loading'}
+                variant="page"
+                navigationItems={specialistNavigationItems}
+            />
 
             <main className="psychologist-profile__content">
                 <Container className="psychologist-profile__container">

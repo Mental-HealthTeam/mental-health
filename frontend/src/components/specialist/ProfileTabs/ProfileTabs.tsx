@@ -43,7 +43,7 @@ export const ProfileTabs = ({ specialist, showReviews = false, className }: Prop
         )
 
     return (
-        <div className={classNames('profile-tabs', className)}>
+        <div className={classNames('profile-tabs', className)} id="info">
             <div className="profile-tabs__switch" role="tablist">
                 <Tab
                     isActive={currentSection === 'basicInf'}
