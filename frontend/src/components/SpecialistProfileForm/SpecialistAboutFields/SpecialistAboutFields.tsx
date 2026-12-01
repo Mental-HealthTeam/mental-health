@@ -13,7 +13,7 @@ type Props = {
     onCertificatesChange: (value: string[]) => void
 }
 
-const MAX_LENGHT = 255
+const MAX_LENGHT = 510
 
 export const SpecialistAboutFields = ({
     about,

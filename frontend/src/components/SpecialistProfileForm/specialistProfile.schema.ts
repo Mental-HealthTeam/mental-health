@@ -50,3 +50,5 @@ export const getInvalidFields = (error: z.ZodError): SpecialistProfileField[] =>
 
     return [...fields]
 }
+
+export const ABOUT_MAX_LENGTH = 500

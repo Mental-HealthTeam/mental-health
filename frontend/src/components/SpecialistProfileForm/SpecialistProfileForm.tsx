@@ -16,6 +16,7 @@ import { useAvatar } from '../../hooks'
 import { PrimaryButton } from '../UI/Buttons'
 import { SpecialistAboutFields } from './SpecialistAboutFields'
 import { SpecialistPersonalFields } from './SpecialistPersonalFields'
+import { ABOUT_MAX_LENGTH } from './specialistProfile.schema'
 
 import './SpecialistProfileForm.scss'
 
@@ -76,7 +77,17 @@ export const SpecialistProfileForm = ({
         value: SpecialistProfileValues[K],
     ) => {
         setValues((previous) => ({ ...previous, [field]: value }))
-        setInvalidFields((previous) => previous.filter((item) => item !== field))
+
+        setInvalidFields((previous) => {
+            const withoutField = previous.filter((item) => item !== field)
+
+            if (field === 'about' && typeof value === 'string' && value.length > ABOUT_MAX_LENGTH) {
+                return [...withoutField, 'about']
+            }
+
+            return withoutField
+        })
+
         setHasSubmitError(false)
     }
 
