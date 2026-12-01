@@ -1,4 +1,20 @@
 {
+    "legalDocuments": {
+        "close": "Close",
+        "understood": "Got it",
+        "privacy": {
+            "title": "Privacy Policy",
+            "body": ""
+        },
+        "cookiePolicy": {
+            "title": "Cookie Policy",
+            "body": ""
+        },
+        "userAgreement": {
+            "title": "User Agreement",
+            "body": ""
+        }
+    },
     "description": {
         "first": "Professional psychological support online.",
         "second": "Find your specialist and take a step towards better mental health."

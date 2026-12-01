@@ -1,4 +1,20 @@
 {
+    "legalDocuments": {
+        "close": "Закрити",
+        "understood": "Зрозуміло",
+        "privacy": {
+            "title": "Політика конфіденційності",
+            "body": ""
+        },
+        "cookiePolicy": {
+            "title": "Файли Cookie",
+            "body": ""
+        },
+        "userAgreement": {
+            "title": "Угода користувача",
+            "body": ""
+        }
+    },
     "description": {
         "first": "Професійна психологічна підтримка онлайн.",
         "second": "Знайди свого фахівця та зроби крок до ментального здоров’я."
