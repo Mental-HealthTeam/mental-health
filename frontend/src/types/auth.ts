@@ -14,4 +14,5 @@ export type UserProfile = UserPublic & {
     meet_link: string | null
     telegram: string | null
     topics: SymptomCode[] | null
+    allow_notifications: boolean
 }

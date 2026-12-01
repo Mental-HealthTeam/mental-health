@@ -9,6 +9,13 @@
   color: a.$color-primary;
   background-color: a.$color-gray-0;
 
+  &__confirm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
   &__main {
     flex: 1 0 auto;
     min-width: 0;
