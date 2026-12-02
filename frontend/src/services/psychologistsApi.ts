@@ -1,7 +1,12 @@
 import { createApi } from '@reduxjs/toolkit/query/react'
 
 import type { Booking } from '../types/booking'
-import type { GetPsychologistsParams, Psychologist, SymptomCode } from '../types/psychologist'
+import type {
+    FeaturedPsychologist,
+    GetPsychologistsParams,
+    Psychologist,
+    SymptomCode,
+} from '../types/psychologist'
 import type { SpecialistMeResponse, SpecialistProfile } from '../types/specialist'
 import { baseQueryWithReauth } from './baseQueryWithReauth'
 import { normalizeCertificates } from '../utils/normalizeCertificates'
@@ -74,6 +79,13 @@ export const psychologistsApi = createApi({
                 params: { lang },
             }),
         }),
+
+        getFeaturedPsychologist: builder.query<FeaturedPsychologist, 'uk' | 'en'>({
+            query: (lang) => ({
+                url: '/psychologists/featured',
+                params: { lang },
+            }),
+        }),
     }),
 })
 
@@ -83,4 +95,5 @@ export const {
     useGetBookingByIdQuery,
     useGetSymptomCodesQuery,
     useGetPsychologistByIdQuery,
+    useGetFeaturedPsychologistQuery,
 } = psychologistsApi

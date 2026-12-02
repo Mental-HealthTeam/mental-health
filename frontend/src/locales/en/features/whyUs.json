@@ -29,7 +29,9 @@
         "text": "Book a specific session for your needs directly, without overpaying"
     },
     "specialist": {
-        "imageAlt": "Psychotherapist"
+        "imageAlt": "Specialist photo",
+        "loading": "Loading profile…",
+        "unavailable": "The featured specialist is currently unavailable"
     },
     "cta": "Choose your specialist"
 }

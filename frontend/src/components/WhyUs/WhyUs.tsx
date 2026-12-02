@@ -1,27 +1,32 @@
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 
-import specialistImage from '../../assets/images/photo-card.png'
-
+import { useAppDispatch } from '../../app/hooks'
+import { openAiChat } from '../../app/store/slices/aiChatSlice'
 import { whyUsCards } from '../../constants/whyUs'
+import { useGetFeaturedPsychologistQuery } from '../../services/psychologistsApi'
+
+import featuredFemaleImage from '../../assets/images/featured-female.png'
+import featuredMaleImage from '../../assets/images/featured-male.png'
 
 import { Container } from '../Container'
+import { Avatar } from '../UI/Avatar'
 import { PrimaryButton } from '../UI/Buttons'
 import { ArrowIcon } from '../UI/Icons'
 import { SectionIndex } from '../UI/SectionIndex'
 
 import './WhyUs.scss'
-import { useAppDispatch } from '../../app/hooks'
-import { openAiChat } from '../../app/store/slices/aiChatSlice'
-
-const FEATURED_SPECIALIST = {
-    image: specialistImage,
-    name: 'Олена',
-    specialization: 'гештальт-терапевт',
-}
 
 export const WhyUs = () => {
     const dispatch = useAppDispatch()
-    const { t } = useTranslation('whyUs')
+    const { t, i18n } = useTranslation('whyUs')
+    const lang = (i18n.resolvedLanguage ?? i18n.language).split('-')[0] === 'en' ? 'en' : 'uk'
+
+    const { currentData: specialist, isFetching } = useGetFeaturedPsychologistQuery(lang)
+    const isSpecialistLoading = isFetching && !specialist
+    const specialistImage = specialist?.gender === 'male' ? featuredMaleImage : featuredFemaleImage
+    const specialistBio = specialist?.short_bio.trim()
+    const specialistCaption = [specialist?.full_name, specialistBio].filter(Boolean).join(', ')
 
     const handleOpenChat = () => {
         dispatch(openAiChat())
@@ -44,7 +49,6 @@ export const WhyUs = () => {
                             return (
                                 <article className={className} key={card.id}>
                                     <strong className="why-us__value">{t(card.valueKey)}</strong>
-
                                     <p className="why-us__small-text">{t(card.textKey)}</p>
                                 </article>
                             )
@@ -56,7 +60,6 @@ export const WhyUs = () => {
                                     <strong className="why-us__matching-value">
                                         {t(card.valueKey)}
                                     </strong>
-
                                     <p className="why-us__matching-text">{t(card.textKey)}</p>
                                 </article>
                             )
@@ -65,27 +68,45 @@ export const WhyUs = () => {
                         return (
                             <article className={className} key={card.id}>
                                 <span className="why-us__label">{t(card.labelKey)}</span>
-
                                 <p className="why-us__caption">{t(card.captionKey)}</p>
-
                                 <p className="why-us__text">{t(card.textKey)}</p>
                             </article>
                         )
                     })}
 
-                    <article className="why-us__specialist">
-                        <img
+                    <article className="why-us__specialist" aria-busy={isSpecialistLoading}>
+                        <Avatar
                             className="why-us__specialist-image"
-                            src={FEATURED_SPECIALIST.image}
-                            alt={t('specialist.imageAlt')}
+                            src={isSpecialistLoading ? undefined : specialistImage}
+                            alt={specialist?.avatar_url?.trim() ? t('specialist.imageAlt') : ''}
+                            shape="rectangle"
+                            isLoading={isSpecialistLoading}
+                            fluid
                         />
 
                         <div className="why-us__specialist-info">
-                            <span className="why-us__specialist-dot" aria-hidden="true" />
+                            {specialist && (
+                                <span className="why-us__specialist-dot" aria-hidden="true" />
+                            )}
 
-                            <span className="why-us__specialist-text">
-                                {FEATURED_SPECIALIST.name}, {FEATURED_SPECIALIST.specialization}
-                            </span>
+                            {specialist ? (
+                                <Link
+                                    className="why-us__specialist-text"
+                                    to={`/psychologist-profile/${specialist.psychologist_id}`}
+                                    title={specialistCaption}
+                                >
+                                    <strong>{specialist.full_name}</strong>
+                                    {specialistBio && `, ${specialistBio}`}
+                                </Link>
+                            ) : (
+                                <span className="why-us__specialist-status" role="status">
+                                    {t(
+                                        isSpecialistLoading
+                                            ? 'specialist.loading'
+                                            : 'specialist.unavailable',
+                                    )}
+                                </span>
+                            )}
                         </div>
                     </article>
                 </div>
