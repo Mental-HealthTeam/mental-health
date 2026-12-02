@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useBlocker, useNavigate } from 'react-router-dom'
 
@@ -13,6 +13,7 @@ import { Header } from '../../components/Header'
 import { BackButton } from '../../components/UI/Buttons'
 import { ConfirmModal } from '../../components/UI/ConfirmModal'
 import { PageLoadingOverlay } from '../../components/UI/PageLoadingOverlay'
+import { cabinetClientNavigationItems } from '../../constants/navigation'
 import {
     useDeleteAvatarMutation,
     useUpdateProfileMutation,
@@ -20,9 +21,9 @@ import {
 } from '../../services/authApi'
 import { useClientProfileQuery } from '../../services/clientCabinetApi'
 import type { UserProfile } from '../../types/auth'
+import { trackEvent } from '../../utils/analytics'
 
 import './ClientProfileSettingsPage.scss'
-import { cabinetClientNavigationItems } from '../../constants/navigation'
 
 type ProfileEditorProps = {
     user: UserProfile
@@ -77,9 +78,13 @@ const ProfileEditor = ({ user }: ProfileEditorProps) => {
 
         if (values.avatarFile) {
             await uploadAvatar(values.avatarFile).unwrap()
+            trackEvent({ event: 'client_avatar_changed', action: 'upload' })
         } else if (values.removeAvatar) {
             await deleteAvatar().unwrap()
+            trackEvent({ event: 'client_avatar_changed', action: 'remove' })
         }
+
+        trackEvent({ event: 'client_profile_saved' })
 
         allowLeaveRef.current = true
         setIsDirty(false)
@@ -113,8 +118,22 @@ const ProfileEditor = ({ user }: ProfileEditorProps) => {
 export const ClientProfileSettingsPage = () => {
     const { t } = useTranslation('clientProfileSettings')
     const { data: user, isLoading, isError } = useClientProfileQuery()
+    const hasTrackedSettingsView = useRef(false)
 
     const isProfileLoading = isLoading && !user
+
+    useLayoutEffect(() => {
+        window.scrollTo({ top: 0, behavior: 'instant' })
+    }, [])
+
+    useEffect(() => {
+        if (hasTrackedSettingsView.current) {
+            return
+        }
+
+        hasTrackedSettingsView.current = true
+        trackEvent({ event: 'client_profile_settings_opened' })
+    }, [])
 
     return (
         <div className="client-profile-settings-page">

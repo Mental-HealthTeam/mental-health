@@ -272,6 +272,7 @@ export const BookingModalProvider = ({ children }: Props) => {
                     timeZone={activeRequest.timeZone}
                     initialSelectedTime={activeRequest.initialSelectedTime}
                     aiSessionId={activeRequest.aiSessionId}
+                    selectionSource={activeRequest.selectionSource}
                     onClose={closeBookingModal}
                     onCheckoutReady={handleCheckoutReady}
                 />

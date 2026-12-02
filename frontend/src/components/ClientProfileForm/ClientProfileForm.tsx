@@ -1,24 +1,24 @@
-import { useEffect, useId, useRef, useState } from 'react'
-import type { FormEvent } from 'react'
+import type { FetchBaseQueryError } from '@reduxjs/toolkit/query'
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+
+import { useAvatar } from '../../hooks'
+import { trackEvent } from '../../utils/analytics'
 
 import { PrimaryButton } from '../UI/Buttons'
 
+import { ClientAvatarField } from './ClientAvatarField'
+import { ClientPersonalFields } from './ClientPersonalFields'
+import { ClientTopicsField } from './ClientTopicsField'
 import { clientProfileSchema } from './clientProfile.schema'
-
 import type {
     ClientProfileErrors,
     ClientProfileSubmit,
     ClientProfileValues,
     ClientTextField,
 } from './clientProfile.types'
-import type { FetchBaseQueryError } from '@reduxjs/toolkit/query'
 
 import './ClientProfileForm.scss'
-import { useAvatar } from '../../hooks'
-import { ClientPersonalFields } from './ClientPersonalFields'
-import { ClientAvatarField } from './ClientAvatarField'
-import { ClientTopicsField } from './ClientTopicsField'
 
 export type { ClientProfileSubmit, ClientProfileValues } from './clientProfile.types'
 
@@ -112,8 +112,17 @@ export const ClientProfileForm = ({
             for (const issue of result.error.issues) {
                 const field = issue.path[0]
 
-                if (field === 'name' || field === 'email' || field === 'telegram') {
+                if (
+                    (field === 'name' || field === 'email' || field === 'telegram') &&
+                    !nextErrors[field]
+                ) {
                     nextErrors[field] = t(`errors.${field}`)
+
+                    trackEvent({
+                        event: 'client_profile_validation_failed',
+                        field,
+                        error_code: issue.code,
+                    })
                 }
             }
 
