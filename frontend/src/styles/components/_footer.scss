@@ -1,0 +1,124 @@
+@use '../abstracts' as a;
+
+// ======================================================
+// Footer colors
+// ======================================================
+
+$color-footer-background: a.$color-optional;
+$color-footer-text: a.$color-gray-0;
+
+$color-footer-text-muted: rgb(242 247 238 / 70%);
+$color-footer-text-secondary: rgb(242 247 238 / 85%);
+$color-footer-copyright: rgb(242 247 238 / 55%);
+
+$color-footer-border: rgb(242 247 238 / 16%);
+$color-footer-separator: rgb(242 247 238 / 55%);
+
+// ======================================================
+// Footer outer layout
+// ======================================================
+
+$footer-padding-desktop: 0 30px 30px;
+$footer-padding-tablet-inline: 20px;
+
+// ======================================================
+// Footer container
+// ======================================================
+
+$footer-container-padding-desktop: 28px 92px 14px;
+$footer-container-padding-laptop-inline: 48px;
+$footer-container-padding-tablet-inline: 32px;
+$footer-container-padding-mobile: 28px 18px 24px;
+
+// ======================================================
+// Footer top grid
+// ======================================================
+
+$footer-information-min-width: 280px;
+$footer-information-max-width: 430px;
+
+$footer-navigation-min-width: 120px;
+$footer-clients-min-width: 140px;
+$footer-specialists-min-width: 140px;
+
+$footer-columns-gap-desktop: 72px;
+$footer-columns-gap-laptop: 36px;
+
+$footer-columns-gap-tablet-horizontal: 48px;
+$footer-columns-gap-tablet-vertical: 32px;
+
+$footer-columns-gap-mobile-horizontal: 28px;
+$footer-columns-gap-mobile-vertical: 28px;
+
+// ======================================================
+// Footer logo
+// ======================================================
+
+$footer-logo-width-desktop: 72px;
+$footer-logo-width-mobile: 76px;
+
+$footer-logo-margin-bottom-desktop: 22px;
+$footer-logo-margin-bottom-mobile: 24px;
+
+// ======================================================
+// Footer description
+// ======================================================
+
+$footer-description-max-width: 420px;
+$footer-description-max-width-tablet: 520px;
+
+$footer-description-margin-bottom: 20px;
+
+// ======================================================
+// Footer contacts
+// ======================================================
+
+$footer-contacts-gap: 10px;
+
+$footer-contact-gap: 10px;
+$footer-contact-icon-size: 16px;
+
+// ======================================================
+// Footer navigation
+// ======================================================
+
+$footer-title-margin-bottom-desktop: 18px;
+$footer-title-margin-bottom-mobile: 16px;
+
+$footer-links-gap-desktop: 12px;
+$footer-links-gap-mobile: 14px;
+
+$footer-link-hover-opacity: 0.75;
+
+// ======================================================
+// Footer legal
+// ======================================================
+
+$footer-legal-margin-top: 26px;
+$footer-legal-padding-block: 13px;
+
+$footer-legal-row-gap: 10px;
+$footer-legal-column-gap: 22px;
+
+$footer-border-width: 1px;
+
+// ======================================================
+// Footer bottom
+// ======================================================
+
+$footer-bottom-padding-top: 14px;
+$footer-bottom-gap: 14px;
+
+$footer-bottom-tablet-margin-top: 28px;
+$footer-bottom-tablet-padding-top: 24px;
+
+$footer-bottom-mobile-margin-top: 26px;
+$footer-bottom-mobile-padding-top: 24px;
+
+// ======================================================
+// Footer breakpoints
+// ======================================================
+
+$footer-laptop-breakpoint: 1199px;
+$footer-tablet-breakpoint: 1023px;
+$footer-mobile-breakpoint: 767px;

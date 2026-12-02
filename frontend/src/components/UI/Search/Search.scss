@@ -1,0 +1,128 @@
+@use '../../../styles/abstracts' as a;
+@use '../../../styles/components' as c;
+
+.search {
+    display: flex;
+    align-items: center;
+    gap: c.$search-gap;
+
+    padding: c.$search-padding;
+
+    border: c.$search-border-width solid a.$color-gray-40;
+    border-radius: c.$search-border-radius;
+
+    background-color: transparent;
+
+    transition: border-color a.$transition-default;
+
+    &--small {
+        gap: c.$search-gap-small;
+        padding: c.$search-padding-small;
+    }
+
+    &--medium {
+        gap: c.$search-gap-medium;
+        padding: c.$search-padding-medium;
+    }
+
+    &--full-width {
+        width: 100%;
+    }
+
+    &__field {
+        display: flex;
+        flex: 1;
+        min-width: 0;
+        align-items: center;
+        gap: c.$search-field-gap;
+
+        padding-left: c.$search-field-padding-left;
+
+        cursor: text;
+    }
+
+    &__icon {
+        flex-shrink: 0;
+
+        color: a.$color-gray-60;
+
+        transition: color a.$transition-default;
+    }
+
+    &__input {
+        flex: 1;
+        min-width: 0;
+
+        border: 0;
+        outline: 0;
+
+        background-color: transparent;
+
+        color: a.$color-text-primary;
+
+        font: inherit;
+
+        text-overflow: ellipsis;
+
+        &::placeholder {
+            color: a.$color-gray-60;
+            opacity: 1;
+
+            transition: color a.$transition-default;
+        }
+
+        &::-webkit-search-cancel-button,
+        &::-webkit-search-decoration {
+            -webkit-appearance: none;
+            appearance: none;
+        }
+    }
+
+    &:hover:not(.search--disabled) {
+        border-color: a.$color-gray-60;
+
+        .search__icon {
+            color: a.$color-gray-80;
+        }
+
+        .search__input::placeholder {
+            color: a.$color-gray-80;
+        }
+    }
+
+    &:focus-within:not(.search--disabled) {
+        border-color: a.$color-optional;
+
+        .search__icon {
+            color: a.$color-text-primary;
+        }
+
+        .search__input {
+            color: a.$color-text-primary;
+
+            &::placeholder {
+                color: a.$color-gray-60;
+            }
+        }
+    }
+
+    &--disabled {
+        border-color: a.$color-gray-20;
+
+        opacity: c.$search-disabled-opacity;
+
+        cursor: not-allowed;
+
+        .search__field {
+            cursor: not-allowed;
+        }
+
+        .search__input {
+            cursor: not-allowed;
+        }
+
+        .search__icon {
+            color: a.$color-gray-40;
+        }
+    }
+}

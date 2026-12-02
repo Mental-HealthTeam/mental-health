@@ -1,0 +1,50 @@
+@use '../../../styles/abstracts' as a;
+
+.modal.legal-document-modal {
+  width: min(480px, calc(100vw - 32px));
+  overflow: hidden;
+
+  &[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+}
+
+.legal-document-modal {
+  &__body {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 12px 20px 16px;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    line-height: 1.5;
+
+    &:focus-visible {
+      outline: 2px solid a.$color-optional;
+      outline-offset: -2px;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    p + p {
+      margin-top: 12px;
+    }
+  }
+
+  &__list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding-inline-start: 24px;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: center;
+    padding: 12px 20px 16px;
+    border-top: 1px solid a.$color-gray-10;
+  }
+}

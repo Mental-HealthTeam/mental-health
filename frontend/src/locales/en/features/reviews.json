@@ -1,0 +1,15 @@
+{
+    "title": "What People Say About Us",
+    "subtitle": "Stories of people who took a step toward better mental health and changed their lives.",
+    "age_one": "{{count}} year old",
+    "age_other": "{{count}} years old",
+    "ratingLabel": "Rating {{rating}} out of 5",
+    "contentLabel": "Client reviews",
+    "previousReview": "Previous review",
+    "nextReview": "Next review",
+    "loading": "Loading reviews…",
+    "loadError": "Failed to load reviews.",
+    "retry": "Try again",
+    "empty": "No reviews yet.",
+    "anonymous": "Anonymous client"
+}

@@ -1,0 +1,95 @@
+// ======================================================
+// Font family
+// ======================================================
+
+$font-family-primary: 'Manrope', Arial, sans-serif;
+
+// ======================================================
+// Font weights
+// ======================================================
+
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+$font-weight-extrabold: 800;
+
+// ======================================================
+// Headings
+// ======================================================
+
+$font-size-h1: 75px;
+$line-height-h1: 1.4;
+$letter-spacing-h1: -0.04em;
+$font-weight-h1: $font-weight-semibold;
+
+$font-size-h2: 55px;
+$line-height-h2: 1.05;
+$letter-spacing-h2: -0.04em;
+$font-weight-h2: $font-weight-semibold;
+
+$font-size-h3: 46px;
+$line-height-h3: 1.05;
+$letter-spacing-h3: -0.04em;
+$font-weight-h3: $font-weight-semibold;
+
+$font-size-h4: 24px;
+$line-height-h4: 1.2;
+$letter-spacing-h4: -0.02em;
+$font-weight-h4: $font-weight-extrabold;
+
+$font-size-h5: 20px;
+$line-height-h5: 1.2;
+$letter-spacing-h5: -0.02em;
+$font-weight-h5: $font-weight-extrabold;
+
+// ======================================================
+// Body
+// ======================================================
+
+$font-size-body: 16px;
+$line-height-body: 1.35;
+$letter-spacing-body: -0.02em;
+
+$font-weight-body-semibold: $font-weight-semibold;
+$font-weight-body-extrabold: $font-weight-extrabold;
+
+// Backward-compatible body default
+$font-weight-body: $font-weight-semibold;
+
+// ======================================================
+// Captions
+// ======================================================
+
+$font-size-caption-primary: 14px;
+$line-height-caption-primary: 1.2;
+$letter-spacing-caption-primary: 0;
+$font-weight-caption-primary: $font-weight-bold;
+
+$font-size-caption-secondary: 14px;
+$line-height-caption-secondary: 1.2;
+$letter-spacing-caption-secondary: 0;
+$font-weight-caption-secondary: $font-weight-medium;
+
+$font-size-caption-third: 12px;
+$line-height-caption-third: 1.15;
+$letter-spacing-caption-third: 0;
+$font-weight-caption-third: $font-weight-medium;
+
+// ======================================================
+// Buttons
+// ======================================================
+
+$font-size-button-large: 16px;
+$line-height-button-large: 1.4;
+$letter-spacing-button-large: 0;
+$font-weight-button-large: $font-weight-bold;
+
+$font-size-button-medium: 14px;
+$line-height-button-medium: 1.35;
+$letter-spacing-button-medium: 0;
+$font-weight-button-medium: $font-weight-bold;
+
+$font-size-button-small: 13px;
+$line-height-button-small: 1.15;
+$letter-spacing-button-small: 0;
+$font-weight-button-small: $font-weight-bold;

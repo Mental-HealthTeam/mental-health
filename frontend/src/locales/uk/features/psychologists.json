@@ -1,0 +1,29 @@
+{
+    "section": {
+        "title": "Наші фахівці",
+        "all": "ВСІ",
+        "emergency": "ЕКСТРЕНИЙ ЗАПИС",
+        "loading": "Завантаження...",
+        "filtersError": "Не вдалося завантажити фільтри",
+        "specialistsError": "Не вдалося завантажити фахівців",
+        "viewAll": "Переглянути всіх",
+        "empty": "Фахівців за цим фільтром не знайдено"
+    },
+    "card": {
+        "verified": "Перевірено",
+        "experience": "Досвід",
+        "experienceYears_one": "{{count}} рік",
+        "experienceYears_few": "{{count}} роки",
+        "experienceYears_many": "{{count}} років",
+        "experienceYears_other": "{{count}} років",
+        "sessionDuration": "Вартість {{minutes}} хв",
+        "price": "{{price}} ₴",
+        "therapeuticApproach": "Терапевтичний підхід",
+        "worksWith": "Працює з темами:",
+        "bookSession": "Забронювати сесію",
+        "availableTime": "Вільний час",
+        "viewProfile": "Перейти до профілю",
+        "today": "Сьогодні",
+        "tomorrow": "Завтра"
+    }
+}

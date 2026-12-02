@@ -1,0 +1,110 @@
+// ======================================================
+// Header layout
+// ======================================================
+
+$header-height: 70px;
+$header-height-mobile: 66px;
+
+$header-padding-top: 8px;
+$header-padding-bottom: 40px;
+
+$header-padding-inline: 12px;
+$header-padding-inline-mobile: 18px;
+
+$header-container-padding-inline: 16px;
+$header-container-padding-desktop: 16px;
+$header-container-padding-mobile: 12px;
+
+$header-navigation-actions-gap: 24px;
+$header-navigation-actions-gap-desktop: 16px;
+
+$header-actions-gap: 12px;
+$header-actions-gap-desktop: 10px;
+$header-actions-gap-mobile: 8px;
+
+$header-auth-gap: 8px;
+$header-auth-gap-mobile: 8px;
+
+$header-ai-button-breakpoint: 767px;
+
+// ======================================================
+// Header border
+// ======================================================
+
+$header-border-width: 1px;
+$header-border-radius: 20px;
+
+// ======================================================
+// Header logo
+// ======================================================
+
+$header-logo-width-desktop: 44px;
+$header-logo-width-mobile: 40px;
+
+// ======================================================
+// Header navigation
+// ======================================================
+
+$header-navigation-gap: 4px;
+$header-navigation-gap-tablet: 2px;
+
+$header-navigation-link-height: 40px;
+$header-navigation-link-padding-inline: 16px;
+$header-navigation-link-padding-tablet: 10px;
+$header-navigation-link-border-radius: 12px;
+
+$header-navigation-hover-background: #f2f6ee;
+$header-navigation-active-background: #e2eadb;
+
+// ======================================================
+// Header divider
+// ======================================================
+
+$header-divider-width: 1px;
+$header-divider-height: 28px;
+
+// ======================================================
+// Header language switcher
+// ======================================================
+
+$header-language-switcher-right: 10px;
+$header-language-switcher-bottom: -38px;
+
+// ======================================================
+// Header auth buttons
+// ======================================================
+
+$header-login-button-min-width: 64px;
+$header-register-button-min-width: 126px;
+
+// ======================================================
+// Header mobile controls
+// ======================================================
+
+$header-mobile-ai-button-size: 40px;
+$header-mobile-ai-button-radius: 12px;
+
+$header-mobile-control-height: 40px;
+
+$header-login-button-padding-mobile: 14px;
+
+$header-menu-button-size: 40px;
+$header-menu-icon-size: 24px;
+
+$header-menu-button-border-width: 1px;
+$header-menu-button-border-radius: 12px;
+
+// ======================================================
+// Header mobile menu
+// ======================================================
+
+$header-mobile-menu-offset: 10px;
+$header-mobile-menu-padding: 16px;
+$header-mobile-menu-gap: 12px;
+$header-mobile-menu-translate-y: -8px;
+
+// ======================================================
+// Header shadows
+// ======================================================
+
+$header-shadow-menu: 0 12px 28px rgb(8 8 8 / 12%);

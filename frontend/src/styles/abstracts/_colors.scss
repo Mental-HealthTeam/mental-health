@@ -1,0 +1,62 @@
+// ======================================================
+// Brand colors
+// ======================================================
+
+$color-background: #fcfcfc;
+
+$color-primary: #202120;
+
+$color-secondary-start: #a9db87;
+$color-secondary-end: #47996d;
+
+$color-secondary-gradient: linear-gradient(135deg, $color-secondary-start, $color-secondary-end);
+
+$color-tertiary-start: #91c178;
+$color-tertiary-end: #4e9265;
+
+$color-tertiary-gradient: linear-gradient(135deg, $color-tertiary-start, $color-tertiary-end);
+
+$color-optional: #3a5b4a;
+
+// ======================================================
+// Gray scale
+// ======================================================
+
+$color-gray-100: #181e18;
+$color-gray-80: #3d483e;
+$color-gray-60: #686f61;
+$color-gray-40: #909988;
+$color-gray-20: #bbc4b3;
+$color-gray-10: #e3ecd8;
+$color-gray-0: #f2f7ee;
+
+// ======================================================
+// Status colors
+// ======================================================
+
+$color-error: #f03434;
+$color-process: #2a6da7;
+$color-warning: #e9de39;
+$color-success: #2aa767;
+
+// ======================================================
+// Semantic colors
+// ======================================================
+
+$color-text-primary: $color-primary;
+$color-text-secondary: $color-gray-60;
+$color-text-muted: $color-gray-40;
+
+$color-border: $color-gray-20;
+$color-divider: $color-gray-20;
+
+$color-surface: $color-background;
+$color-surface-muted: $color-gray-0;
+
+$color-white: #ffffff;
+
+// ======================================================
+// Backward-compatible aliases
+// ======================================================
+
+$color-text: $color-text-primary;

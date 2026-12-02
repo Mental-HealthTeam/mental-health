@@ -1,0 +1,35 @@
+{
+    "notFound": "We couldn't find what you're looking for.",
+    "network": "Can't reach the server. Check your connection and try again.",
+    "server": "Something went wrong on our side. Try again later.",
+    "unknown": "Something went wrong. Try again.",
+    "loadError": "Could not load the cabinet. Please try refreshing the page",
+    "notFoundPage": {
+        "title": "Page not found",
+        "description": "Don’t worry, we’ll help you get back to the right section.",
+        "specialistsLink": "View all specialists",
+        "homeLink": "Back to home",
+        "copyright": "© {{year}} Mental Health Platform. All rights reserved."
+    },
+    "slotUnavailablePage": {
+        "title": "This time slot was just booked",
+        "description": "Looks like someone got there first and booked this slot.",
+        "suggestion": "Please choose another convenient time in the specialist’s calendar or use AI matching.",
+        "nearestSlot": "This specialist’s next available slot:",
+        "chooseAnotherTime": "Choose another time",
+        "todayAt": "Today {{time}}",
+        "tomorrowAt": "Tomorrow {{time}}",
+        "copyright": "© {{year}} Mental Health Platform. All rights reserved.",
+        "noAvailableSlots": "No time slots are currently available"
+    },
+    "message": {
+        "timeout": "Anna is taking too long to reply. Please try again.",
+        "empty": "Anna didn't send a response. Please try again.",
+        "unknown": "We couldn't generate a response. Please try again."
+    },
+    "search": {
+        "timeout": "The search is taking too long. Please try again.",
+        "noResults": "We couldn't find suitable psychologists for your request. Try changing your answers and try again.",
+        "unknown": "We couldn't search for psychologists right now. Please try again."
+    }
+}

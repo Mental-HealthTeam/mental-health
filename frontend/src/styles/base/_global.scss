@@ -1,0 +1,51 @@
+@use './reset';
+@use '../abstracts/fonts';
+@use '../abstracts' as a;
+
+:root {
+    color: a.$color-text;
+    font-family: a.$font-family-primary;
+    font-weight: a.$font-weight-body;
+    line-height: a.$line-height-body;
+    background-color: a.$color-background;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    --header-offset: 70px;
+}
+
+@media (max-width: 767px) {
+    :root {
+        --header-offset: 66px;
+    }
+}
+
+html {
+    scroll-padding-top: var(--header-offset);
+}
+
+html,
+body,
+#root {
+    min-height: 100%;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+
+    color: a.$color-text;
+    background-color: a.$color-background;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}

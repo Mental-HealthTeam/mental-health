@@ -1,0 +1,82 @@
+{
+    "title": "My Account",
+    "profile": {
+        "defaultName": "Client",
+        "requests": "My concerns:",
+        "noRequests": "No concerns added yet",
+        "edit": "Edit profile",
+        "loading": "Loading profile...",
+        "loadError": "Could not load your profile.",
+        "retry": "Try again"
+    },
+    "sessions": {
+        "title": "My sessions",
+        "empty": "No upcoming sessions",
+        "aiSearch": "Find a specialist with AI",
+        "catalog": "Browse specialists"
+    },
+    "sessionsTable": {
+        "title": "My sessions",
+        "filtersLabel": "Session filters",
+        "listLabel": "Session list",
+        "saveError": "Could not update the bookmark. Please try again.",
+        "modal": {
+            "title": "Session details",
+            "close": "Close",
+            "join": "Join Google Meet",
+            "cancel": "Cancel session",
+            "cancelTitle": "Cancel this session?",
+            "cancelMessage": "Are you sure you want to cancel your session on {{date}} at {{time}}?",
+            "keep": "Keep session",
+            "noRefundMessage": "You will not receive a refund. Are you sure you want to cancel this session?",
+            "cancelWithoutRefund": "Cancel without a refund",
+            "cancelling": "Cancelling…",
+            "alreadyStarted": "This session has already started and cannot be cancelled.",
+            "cancelError": "Could not cancel the session. Please try again.",
+            "bookingNotFound": "This booking is no longer available.",
+            "bookingCannotBeCancelled": "This booking cannot be cancelled in its current state.",
+            "paymentInProgress": "Payment is in progress. If you do not complete it, the booking will be cancelled automatically when the reservation expires.",
+            "refundNotAutomatic": "This booking cannot be cancelled automatically. Please contact support.",
+            "refundFailed": "The payment provider could not process the refund. Please contact support.",
+            "paymentProviderUnavailable": "The payment service is temporarily unavailable. Please try again later."
+        },
+        "filters": {
+            "all": "All sessions",
+            "scheduled": "Scheduled sessions",
+            "completed": "Completed sessions",
+            "saved": "Saved sessions"
+        },
+        "columns": {
+            "status": "Session status",
+            "specialist": "Specialist details",
+            "date": "Date",
+            "time": "Time",
+            "actions": "Actions",
+            "save": "Save session"
+        },
+        "statuses": {
+            "scheduled": "Scheduled",
+            "completed": "Completed",
+            "pending": "Pending confirmation",
+            "declined": "Declined",
+            "cancelled": "Cancelled",
+            "disputed": "Disputed"
+        },
+        "join": "Join session",
+        "joinHint": "*Available 10 minutes before the start",
+        "completed": "Session completed",
+        "save": "Save session: {{name}}, {{date}}",
+        "unsave": "Remove from saved sessions: {{name}}, {{date}}",
+        "empty": "There are no sessions in this category yet",
+        "shown": "Showing {{visible}} of {{total}}",
+        "showMore": "Show more"
+    },
+    "apiState": {
+        "loading": "Loading...",
+        "profileError": "Could not load your profile.",
+        "sessionsError": "Could not load your sessions.",
+        "retry": "Try again",
+        "clientOnly": "This cabinet is available to clients only.",
+        "noMeetingLink": "The session link is not available yet."
+    }
+}

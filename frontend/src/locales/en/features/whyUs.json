@@ -1,0 +1,37 @@
+{
+    "title": "Why",
+    "titleAccent": "Us?",
+    "ai": {
+        "label": "AI matching",
+        "caption": "Instead of tedious 20-question forms",
+        "text": "An empathetic conversation and a personalized list of specialists who match your needs"
+    },
+    "specialists": {
+        "value": "50+",
+        "text": "Verified psychotherapists in our database"
+    },
+    "availability": {
+        "value": "24/7",
+        "text": "Book a session at any time"
+    },
+    "speed": {
+        "label": "Speed",
+        "caption": "Instead of waiting hours for a response",
+        "text": "Instantly book an available calendar slot in one click"
+    },
+    "matching": {
+        "value": "1–2 minutes",
+        "text": "An intelligent AI conversation for accurate psychologist matching"
+    },
+    "flexibility": {
+        "label": "Flexibility",
+        "caption": "Instead of mandatory monthly packages",
+        "text": "Book a specific session for your needs directly, without overpaying"
+    },
+    "specialist": {
+        "imageAlt": "Specialist photo",
+        "loading": "Loading profile…",
+        "unavailable": "The featured specialist is currently unavailable"
+    },
+    "cta": "Choose your specialist"
+}

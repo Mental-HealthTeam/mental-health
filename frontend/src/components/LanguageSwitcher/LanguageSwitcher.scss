@@ -1,0 +1,57 @@
+@use '../../styles/abstracts' as a;
+
+.language-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    &__button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        min-width: 41px;
+        height: 28px;
+
+        padding: 0 8px;
+
+        border: 1px solid a.$color-optional;
+        border-radius: 8px;
+
+        background-color: transparent;
+        color: a.$color-optional;
+
+        font-family: a.$font-family-primary;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1;
+
+        cursor: pointer;
+
+        transition:
+                background-color a.$transition-default,
+                color a.$transition-default,
+                border-color a.$transition-default;
+
+        &:hover {
+            background-color: rgba(58, 91, 74, 0.08);
+        }
+
+        &:focus-visible {
+            outline: 2px solid a.$color-process;
+            outline-offset: 2px;
+        }
+
+        &--active {
+            border-color: a.$color-optional;
+            background-color: a.$color-optional;
+            color: a.$color-gray-0;
+
+            cursor: default;
+
+            &:hover {
+                background-color: a.$color-optional;
+            }
+        }
+    }
+}

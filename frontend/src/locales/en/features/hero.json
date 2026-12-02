@@ -1,0 +1,15 @@
+{
+    "title": "Psychotherapy",
+    "titleAccent": "tailored to your needs",
+    "subtitle": "AI assistant matches you with the right specialist — no forms or subscriptions",
+    "search": {
+        "placeholder": "Describe your concern",
+        "button": "Find a match"
+    },
+    "imageAlt": "Smiling woman outdoors",
+    "stats": {
+        "users": "Users have already joined the platform",
+        "specialistsMobile": "50+ specialists supporting mental health",
+        "specialistsDesktop": "More than 50 specialists supporting your mental health"
+    }
+}

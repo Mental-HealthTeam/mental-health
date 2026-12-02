@@ -1,0 +1,27 @@
+{
+    "title": "My sessions",
+    "filters": {
+        "all": "All sessions",
+        "available": "Available sessions",
+        "completed": "Completed sessions"
+    },
+    "tableHead": {
+        "status": "Session status",
+        "time": "Time",
+        "client": "Client information",
+        "actions": "Main actions"
+    },
+    "sessionStatus": {
+        "scheduled": "Scheduled",
+        "completed": "Completed",
+        "available": "Available"
+    },
+    "today": "Today {{date}}",
+    "noSessions": "No sessions",
+    "join": "Go to session",
+    "showMore": "Show more",
+    "loading": "Loading sessions...",
+    "loadError": "Could not load sessions. Please try refreshing the page",
+    "retry": "Try again",
+    "listLabel": "Sessions list"
+}

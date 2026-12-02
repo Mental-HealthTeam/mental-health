@@ -1,0 +1,44 @@
+@use '../../styles/abstracts' as a;
+@use '../../styles/components' as c;
+
+.specialist-cabinet {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: a.$color-gray-0;
+
+    &__content {
+        flex: 1;
+    }
+
+    &__container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: c.$sc-page-container-gap;
+        width: 100%;
+        max-width: c.$sc-page-container-max-width;
+        margin-inline: auto;
+        margin-bottom: c.$sc-page-container-margin-bottom;
+        padding-inline: c.$sc-page-container-padding-inline;
+        padding-top: 13px;
+    }
+
+    &__title {
+        color: a.$color-primary;
+        font-size: a.$font-size-h4;
+        line-height: a.$line-height-h4;
+        letter-spacing: a.$letter-spacing-h4;
+        font-weight: a.$font-weight-h4;
+        text-align: left;
+    }
+
+    &__button {
+        color: a.$color-gray-60;
+        border: c.$sc-page-button-border-width solid a.$color-gray-60;
+        font-size: a.$font-size-body;
+        line-height: a.$line-height-body;
+        letter-spacing: a.$letter-spacing-body;
+        font-weight: a.$font-weight-body-extrabold;
+    }
+}
