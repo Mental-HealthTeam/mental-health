@@ -1,42 +1,66 @@
+import classNames from 'classnames'
 import { useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
+
+import { useAppDispatch, useAppSelector } from '../../../app/hooks'
 import {
     GREETING_ID,
     searchPsychologists,
     sendUserMessage,
 } from '../../../app/store/slices/aiChatSlice'
-import classNames from 'classnames'
-import { ChatMessage } from '../ChatMessage/ChatMessage'
+import { useGetPsychologistByIdQuery } from '../../../services/psychologistsApi'
+import type { Psychologist } from '../../../types/psychologist'
+import { formatChatDate } from '../../../utils/date'
 
-import './MessageList.scss'
-import { TypingIndicator } from '../TypingIndicator/TypingIndicator'
-import { Button } from '../../UI/Button'
-import { useAppDispatch, useAppSelector } from '../../../app/hooks'
-import { useTranslation } from 'react-i18next'
 import { SpecialistCard } from '../../SpecialistCard'
+import { Button } from '../../UI/Button'
 import { PrimaryButton } from '../../UI/Buttons'
 import { ArrowIcon, SparkIcon } from '../../UI/Icons'
-import { formatChatDate } from '../../../utils/date'
+import { ChatMessage } from '../ChatMessage/ChatMessage'
+import { TypingIndicator } from '../TypingIndicator/TypingIndicator'
+
+import './MessageList.scss'
 
 type Props = {
     className?: string
+}
+
+type RecommendedSpecialistCardProps = {
+    specialist: Psychologist
+    lang: 'uk' | 'en'
+}
+
+const RecommendedSpecialistCard = ({ specialist, lang }: RecommendedSpecialistCardProps) => {
+    const { currentData: profile } = useGetPsychologistByIdQuery({
+        id: specialist.psychologist_id,
+        lang,
+    })
+
+    return (
+        <SpecialistCard
+            {...specialist}
+            full_name={profile?.full_name ?? specialist.full_name}
+            variant="compact"
+            selectionSource="ai"
+        />
+    )
 }
 
 export const MessageList = ({ className }: Props) => {
     const { t, i18n } = useTranslation(['aiChat', 'errors'])
     const lang: 'uk' | 'en' = i18n.resolvedLanguage?.startsWith('en') ? 'en' : 'uk'
 
-    const messages = useAppSelector((s) => s.aiChat.messages)
-    const status = useAppSelector((s) => s.aiChat.status)
-    const error = useAppSelector((s) => s.aiChat.error)
-    const errorSource = useAppSelector((s) => s.aiChat.errorSource)
-    const lastUserText = useAppSelector((s) => s.aiChat.lastUserText)
-    const readyForSearch = useAppSelector((s) => s.aiChat.matchData?.ready_for_search)
+    const messages = useAppSelector((state) => state.aiChat.messages)
+    const status = useAppSelector((state) => state.aiChat.status)
+    const error = useAppSelector((state) => state.aiChat.error)
+    const errorSource = useAppSelector((state) => state.aiChat.errorSource)
+    const lastUserText = useAppSelector((state) => state.aiChat.lastUserText)
+    const readyForSearch = useAppSelector((state) => state.aiChat.matchData?.ready_for_search)
 
     const dispatch = useAppDispatch()
     const endRef = useRef<HTMLDivElement>(null)
 
     const firstCreatedAt = messages[0].createdAt
-
     const isAnswering = status === 'waiting' || status === 'streaming'
 
     const lastMessage = messages[messages.length - 1]
@@ -75,8 +99,12 @@ export const MessageList = ({ className }: Props) => {
                 {messages.map((item) =>
                     item.kind === 'psychologists' ? (
                         <div className="message-list__specialists" key={item.id}>
-                            {item.psychologists?.map((s) => (
-                                <SpecialistCard key={s.psychologist_id} {...s} variant="compact" />
+                            {item.psychologists?.map((specialist) => (
+                                <RecommendedSpecialistCard
+                                    key={specialist.psychologist_id}
+                                    specialist={specialist}
+                                    lang={lang}
+                                />
                             ))}
                         </div>
                     ) : (

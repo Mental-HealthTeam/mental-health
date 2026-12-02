@@ -2,6 +2,7 @@ import { createContext } from 'react'
 
 import type { Booking } from '../../types/booking'
 import type { Slot, SpecialistProfile } from '../../types/specialist'
+import type { SelectionSource } from '../../utils/analytics'
 
 export type BookingSpecialist = Pick<
     SpecialistProfile,
@@ -17,6 +18,7 @@ export type OpenBookingModalOptions = {
     specialist: BookingSpecialist
     slots: Slot[]
     timeZone?: string
+    selectionSource?: SelectionSource
 }
 
 type BookingModalContextValue = {

@@ -1,4 +1,5 @@
 import type { Slot, SpecialistProfile } from '../../../types/specialist'
+import type { SelectionSource } from '../../../utils/analytics'
 
 export type BookingSpecialistData = Pick<
     SpecialistProfile,
@@ -15,6 +16,7 @@ export type BookingSlotsModalProps = {
     onContinue?: (selectedTime: string) => void
     timeZone?: string
     aiSessionId?: string
+    selectionSource?: SelectionSource
 }
 
 export type SlotGroup = {
