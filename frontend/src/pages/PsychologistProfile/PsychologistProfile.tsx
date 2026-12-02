@@ -23,21 +23,31 @@ import { useGetPsychologistByIdQuery } from '../../services/psychologistsApi'
 
 import './PsychologistProfile.scss'
 import { specialistNavigationItems } from '../../constants/navigation'
+import { useGetPsychologistReviewsQuery } from '../../services/reviewsApi'
 
 export const PsychologistProfile = () => {
     const { t, i18n } = useTranslation(['specialistProfile', 'common', 'errors'])
     const { id } = useParams()
     const dispatch = useAppDispatch()
     const prefersReducedMotion = useReducedMotion()
+    const lang: 'uk' | 'en' = i18n.resolvedLanguage?.startsWith('en') ? 'en' : 'uk'
 
-    const { currentData, data, isFetching } = useGetPsychologistByIdQuery(
-        id ? { id, lang: i18n.language } : skipToken,
-        {
-            refetchOnMountOrArgChange: true,
-            refetchOnFocus: true,
-            refetchOnReconnect: true,
-        },
-    )
+    const profileArgs = id ? { id, lang } : skipToken
+
+    const { currentData, data, isFetching } = useGetPsychologistByIdQuery(profileArgs, {
+        refetchOnMountOrArgChange: true,
+        refetchOnFocus: true,
+        refetchOnReconnect: true,
+    })
+
+    const {
+        currentData: reviewsData,
+        isFetching: reviewsFetching,
+        isError: reviewsError,
+        refetch,
+    } = useGetPsychologistReviewsQuery(id ? { id, lang } : skipToken)
+
+    const reviewsLoading = reviewsFetching && !reviewsData
 
     const latestProfile = currentData ?? data
     const profile = latestProfile?.psychologist_id === id ? latestProfile : undefined
@@ -104,8 +114,12 @@ export const PsychologistProfile = () => {
                     />
 
                     <ProfileTabs
-                        className="psychologist-profile__profile-tabs"
                         specialist={profile}
+                        showReviews
+                        reviews={reviewsData?.items}
+                        reviewsLoading={reviewsLoading}
+                        reviewsError={reviewsError && !reviewsData}
+                        onReviewsRetry={() => void refetch()}
                     />
                 </motion.div>
             </>

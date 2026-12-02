@@ -1,6 +1,7 @@
 import classNames from 'classnames'
-import { useMemo, useState } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useReducedMotion } from 'framer-motion'
 
 import './MySessions.scss'
 import type { SessionItem } from '../../../../types/session'
@@ -10,6 +11,7 @@ import { getSessionKey, getSessionStatus, isVisibleSession } from '../../../../u
 import { formatDate } from '../../../../utils/date'
 import { OutlineButton } from '../../../../components/UI/Buttons'
 import { useGetPsychologistSessionsQuery } from '../../../../services/specialistProfileApi'
+import { MySessionsSkeleton } from './MySessionsSkeleton/MySessionsSkeleton'
 
 type Props = {
     className?: string
@@ -26,8 +28,8 @@ const FILTERS: ShowSessions[] = ['all', 'available', 'completed']
 
 const DAYS_STEP = 4
 
-const getDayKey = (iso: string): string => {
-    const date = new Date(iso)
+const getDayKey = (value: string | Date): string => {
+    const date = typeof value === 'string' ? new Date(value) : value
     const year = date.getFullYear()
     const month = String(date.getMonth() + 1).padStart(2, '0')
     const day = String(date.getDate()).padStart(2, '0')
@@ -37,7 +39,7 @@ const getDayKey = (iso: string): string => {
 
 const getTime = (item: SessionItem): number => new Date(item.selected_time).getTime()
 
-const groupSessionsByDate = (sessions: SessionItem[]): GroupSessions[] => {
+const groupSessionsByDate = (sessions: SessionItem[], ascending: boolean): GroupSessions[] => {
     const groupedSessions: GroupSessions[] = []
 
     sessions.forEach((session) => {
@@ -47,7 +49,7 @@ const groupSessionsByDate = (sessions: SessionItem[]): GroupSessions[] => {
         if (group) {
             group.sessions.push(session)
         } else {
-            groupedSessions.push({ dayKey: dayKey, sessions: [session] })
+            groupedSessions.push({ dayKey, sessions: [session] })
         }
     })
 
@@ -55,47 +57,86 @@ const groupSessionsByDate = (sessions: SessionItem[]): GroupSessions[] => {
         group.sessions.sort((a, b) => getTime(a) - getTime(b))
     })
 
-    return groupedSessions.sort((a, b) => b.dayKey.localeCompare(a.dayKey))
+    return groupedSessions.sort((a, b) =>
+        ascending ? a.dayKey.localeCompare(b.dayKey) : b.dayKey.localeCompare(a.dayKey),
+    )
 }
 
 export const MySessions = ({ className }: Props) => {
     const { t, i18n } = useTranslation('session')
+    const reduceMotion = Boolean(useReducedMotion())
     const [showSessions, setShowSessions] = useState<ShowSessions>('all')
     const [visibleDays, setVisibleDays] = useState(DAYS_STEP)
 
-    const {
-        data: sessions,
-        isError: isErrorSessions,
-        isLoading: isLoadingSessions,
-    } = useGetPsychologistSessionsQuery({ lang: i18n.language })
+    const scrollRef = useRef<HTMLDivElement>(null)
+    const nextDayIndexRef = useRef<number | null>(null)
 
-    const showContent = !isLoadingSessions && !isErrorSessions
+    const lang: 'uk' | 'en' = i18n.resolvedLanguage?.startsWith('en') ? 'en' : 'uk'
+
+    const {
+        currentData: sessions,
+        isFetching,
+        isError,
+        refetch,
+    } = useGetPsychologistSessionsQuery({ lang })
+
+    const isLoadingSessions = isFetching && !sessions
+    const isErrorSessions = isError && !sessions && !isFetching
+    const showContent = Boolean(sessions)
 
     const handleFilterChange = (filter: ShowSessions) => {
+        if (filter === showSessions) return
+
+        nextDayIndexRef.current = null
         setShowSessions(filter)
         setVisibleDays(DAYS_STEP)
     }
 
     const filteredSessions = useMemo(() => {
-        if (sessions) {
-            const visible = sessions.filter(isVisibleSession)
-
-            if (showSessions === 'all') {
-                return visible
-            }
-
-            return visible.filter((session) => getSessionStatus(session) === showSessions)
-        } else {
+        if (!sessions) {
             return []
         }
+
+        const visible = sessions.filter(isVisibleSession)
+
+        if (showSessions === 'all') {
+            return visible
+        }
+
+        return visible.filter((session) => getSessionStatus(session) === showSessions)
     }, [showSessions, sessions])
 
-    const todayKey = getDayKey(new Date().toISOString())
+    const todayKey = getDayKey(new Date())
 
-    const groupedSessions = useMemo(() => groupSessionsByDate(filteredSessions), [filteredSessions])
+    const groupedSessions = useMemo(
+        () => groupSessionsByDate(filteredSessions, showSessions === 'available'),
+        [filteredSessions, showSessions],
+    )
 
     const shownGroups = groupedSessions.slice(0, visibleDays)
     const hasMore = groupedSessions.length > visibleDays
+
+    const handleShowMore = () => {
+        nextDayIndexRef.current = shownGroups.length
+        setVisibleDays((prev) => prev + DAYS_STEP)
+    }
+
+    useLayoutEffect(() => {
+        const container = scrollRef.current
+        const dayIndex = nextDayIndexRef.current
+        nextDayIndexRef.current = null
+
+        if (!container || dayIndex === null) return
+
+        const day = container.querySelectorAll<HTMLElement>('.my-sessions__day')[dayIndex]
+        if (!day) return
+
+        day.scrollIntoView({
+            behavior: reduceMotion ? 'instant' : 'smooth',
+            block: 'nearest',
+            inline: 'nearest',
+        })
+    }, [reduceMotion, visibleDays])
 
     return (
         <div className={classNames('my-sessions', className)}>
@@ -116,21 +157,27 @@ export const MySessions = ({ className }: Props) => {
                 ))}
             </div>
 
-            {isLoadingSessions && (
-                <span className="my-sessions__status" role="status" aria-live="polite">
-                    {t('loading')}
-                </span>
-            )}
+            {isLoadingSessions && <MySessionsSkeleton />}
 
             {isErrorSessions && (
-                <span className="my-sessions__status my-sessions__status--error" role="alert">
-                    {t('loadError')}
-                </span>
+                <div className="my-sessions__status my-sessions__status--error" role="alert">
+                    <p>{t('loadError')}</p>
+                    <OutlineButton type="button" variant="secondary" onClick={() => void refetch()}>
+                        {t('retry')}
+                    </OutlineButton>
+                </div>
             )}
 
             {showContent && shownGroups.length !== 0 && (
                 <>
-                    <div className="my-sessions__scroll">
+                    <div
+                        ref={scrollRef}
+                        className="my-sessions__scroll"
+                        role="region"
+                        aria-label={t('listLabel')}
+                        aria-busy={isFetching}
+                        tabIndex={0}
+                    >
                         <div className="my-sessions__days">
                             {shownGroups.map((group) => {
                                 const isToday = group.dayKey === todayKey
@@ -170,11 +217,12 @@ export const MySessions = ({ className }: Props) => {
                             })}
                         </div>
                     </div>
+
                     {hasMore && (
                         <OutlineButton
                             className="my-sessions__more"
                             variant="secondary"
-                            onClick={() => setVisibleDays((prev) => prev + DAYS_STEP)}
+                            onClick={handleShowMore}
                         >
                             {t('showMore')}
                         </OutlineButton>

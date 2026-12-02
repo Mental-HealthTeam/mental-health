@@ -7,6 +7,7 @@ import { SpecializationsCard } from '../SpecializationsCard'
 import { ReviewsCard } from '../ReviewsCard'
 import { Tab } from '../../UI/Tab'
 import type { SpecialistProfile } from '../../../types/specialist'
+import type { PsychologistReview } from '../../../types/review'
 
 import './ProfileTabs.scss'
 
@@ -15,19 +16,38 @@ type ProfileSection = 'basicInf' | 'reviews'
 type Props = {
     specialist: SpecialistProfile
     showReviews?: boolean
+    reviews?: PsychologistReview[]
+    reviewsLoading?: boolean
+    reviewsError?: boolean
+    onReviewsRetry?: () => void
     className?: string
 }
 
-export const ProfileTabs = ({ specialist, showReviews = false, className }: Props) => {
+export const ProfileTabs = ({
+    specialist,
+    showReviews = false,
+    reviews = [],
+    reviewsLoading = false,
+    reviewsError = false,
+    onReviewsRetry,
+    className,
+}: Props) => {
     const { t } = useTranslation('specialistProfile')
     const [activeSection, setActiveSection] = useState<ProfileSection>('basicInf')
 
-    const hasReviewsTab = showReviews && specialist.reviews !== undefined
+    const hasReviewsTab = showReviews
     const currentSection = hasReviewsTab ? activeSection : 'basicInf'
 
     const content =
-        currentSection === 'reviews' && specialist.reviews ? (
-            <ReviewsCard className="profile-tabs__reviews" reviews={specialist.reviews} />
+        currentSection === 'reviews' ? (
+            <ReviewsCard
+                key={specialist.psychologist_id}
+                className="profile-tabs__reviews"
+                reviews={reviews}
+                isLoading={reviewsLoading}
+                isError={reviewsError}
+                onRetry={onReviewsRetry}
+            />
         ) : (
             <div className="profile-tabs__basic-information">
                 <AboutCard className="profile-tabs__about-card" about={specialist.bio.about} />
