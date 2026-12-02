@@ -85,51 +85,51 @@ jobs:
                 printf '\nIMAGE_TAG=%s\n' "$1" >> .env
               fi
 
-              export IMAGE_TAG="$1"
-              }
+            export IMAGE_TAG="$1"
+            }
 
-              rollback() {
-                trap - ERR
-                set +e
-
-              echo "Deployment failed. Starting rollback..."
-
-              cd /opt/mental-health/mental-health
-
-              git checkout --detach "$PREVIOUS_SHA" &&
-              set_image_tag "$PREVIOUS_IMAGE_TAG" &&
-              docker compose up -d --no-build --wait --wait-timeout 120
-
-              if [ $? -eq 0 ]; then
-                echo "Rollback completed successfully."
-              else
-                echo "CRITICAL: Rollback failed!"
-              fi
-
-              exit 1
-              }
-
-              if [ "$ENVIRONMENT" = "prod" ]; then
-                git fetch origin main
-              else
-                git fetch origin develop
-              fi
-
-              trap rollback ERR
-
-              git checkout --detach "$DEPLOY_SHA"
-
-              set_image_tag "$DEPLOY_SHA"
-
-              echo "Deploying version: $IMAGE_TAG"
-
-              docker compose pull
-
-              docker compose up -d --no-build --wait --wait-timeout 120
-
+            rollback() {
               trap - ERR
+              set +e
 
-              if [ "$ENVIRONMENT" = "prod" ]; then
+            echo "Deployment failed. Starting rollback..."
+
+            cd /opt/mental-health/mental-health
+
+            git checkout --detach "$PREVIOUS_SHA" &&
+            set_image_tag "$PREVIOUS_IMAGE_TAG" &&
+            docker compose up -d --no-build --wait --wait-timeout 120
+
+            if [ $? -eq 0 ]; then
+              echo "Rollback completed successfully."
+            else
+              echo "CRITICAL: Rollback failed!"
+            fi
+
+            exit 1
+            }
+
+            if [ "$ENVIRONMENT" = "prod" ]; then
+              git fetch origin main
+            else
+              git fetch origin develop
+            fi
+
+            trap rollback ERR
+
+            git checkout --detach "$DEPLOY_SHA"
+
+            set_image_tag "$DEPLOY_SHA"
+
+            echo "Deploying version: $IMAGE_TAG"
+
+            docker compose pull
+
+            docker compose up -d --no-build --wait --wait-timeout 120
+
+            trap - ERR
+
+            if [ "$ENVIRONMENT" = "prod" ]; then
 
               cd /opt/mental-health/mental-health/monitoring
 
@@ -139,8 +139,8 @@ jobs:
 
               echo "Monitoring started."
 
-              fi
+            fi
 
-              echo "Deployment completed successfully."
+            echo "Deployment completed successfully."
 
-              DEPLOY
+            DEPLOY
