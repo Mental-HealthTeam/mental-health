@@ -41,6 +41,7 @@ export const ProfileTabs = ({
     const content =
         currentSection === 'reviews' ? (
             <ReviewsCard
+                key={specialist.psychologist_id}
                 className="profile-tabs__reviews"
                 reviews={reviews}
                 isLoading={reviewsLoading}

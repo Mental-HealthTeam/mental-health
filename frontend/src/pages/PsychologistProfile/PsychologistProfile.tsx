@@ -41,11 +41,13 @@ export const PsychologistProfile = () => {
     })
 
     const {
-        data: reviewsData,
-        isLoading: reviewsLoading,
+        currentData: reviewsData,
+        isFetching: reviewsFetching,
         isError: reviewsError,
         refetch,
     } = useGetPsychologistReviewsQuery(id ? { id, lang } : skipToken)
+
+    const reviewsLoading = reviewsFetching && !reviewsData
 
     const latestProfile = currentData ?? data
     const profile = latestProfile?.psychologist_id === id ? latestProfile : undefined
@@ -116,7 +118,7 @@ export const PsychologistProfile = () => {
                         showReviews
                         reviews={reviewsData?.items}
                         reviewsLoading={reviewsLoading}
-                        reviewsError={reviewsError}
+                        reviewsError={reviewsError && !reviewsData}
                         onReviewsRetry={() => void refetch()}
                     />
                 </motion.div>
