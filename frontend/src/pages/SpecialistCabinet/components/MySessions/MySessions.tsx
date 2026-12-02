@@ -9,7 +9,7 @@ import { SessionCard } from '../SessionCard/SessionCard'
 import { getSessionKey, getSessionStatus, isVisibleSession } from '../../../../utils/session'
 import { formatDate } from '../../../../utils/date'
 import { OutlineButton } from '../../../../components/UI/Buttons'
-import { useGetPsychologistSessionsQuery } from '../../../../services/psychologistsApi'
+import { useGetPsychologistSessionsQuery } from '../../../../services/specialistProfileApi'
 
 type Props = {
     className?: string

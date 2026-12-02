@@ -10,6 +10,9 @@
     "changePhoto": "Змінити",
     "deletePhoto": "Видалити",
 
+    "stayOnPage": "Залишитися",
+    "leaveWithoutSaving": "Вийти без збереження",
+
     "fields": {
         "name": {
             "label": "Вкажи своє ім’я та прізвище",
