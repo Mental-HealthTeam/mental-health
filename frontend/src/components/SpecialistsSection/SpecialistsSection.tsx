@@ -393,7 +393,7 @@ export const SpecialistsSection = () => {
                                     direction="right"
                                     ariaLabel={t('accessibility:nextSpecialist')}
                                     onClick={handleNext}
-                                    disabled={isAtEnd}
+                                    disabled={isAtEnd && !hasMore}
                                 />
                             </div>
                         </div>
@@ -419,7 +419,7 @@ export const SpecialistsSection = () => {
                                 direction="right"
                                 ariaLabel={t('accessibility:nextSpecialist')}
                                 onClick={handleNext}
-                                disabled={isAtEnd}
+                                disabled={isAtEnd && !hasMore}
                             />
                         </div>
                     </>
