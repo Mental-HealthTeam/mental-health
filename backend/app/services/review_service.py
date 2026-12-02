@@ -152,13 +152,16 @@ async def get_featured_reviews_service(
     db: AsyncSession,
     settings: BaseAppSettings,
     lang: Language,
-    limit: int
+    limit: int,
+    offset: int
 ):
     slot = int(time.time()) // settings.FEATURED_ROTATION_PERIOD_SECONDS
     if lang == Language.UKRAINIAN:
         name_attr, review_text_attr = "full_name", "review_text"
+        name_pattern = "[\u0400-\u04FF]"
     else:
         name_attr, review_text_attr = "full_name_eng", "review_text_eng"
+        name_pattern = "[A-Za-z]"
 
     ranked = select(
         Review.booking_id,
@@ -174,8 +177,12 @@ async def get_featured_reviews_service(
         getattr(Psychologist, name_attr).is_not(None),
         Psychologist.user.has(User.avatar_url.is_not(None)),
         Review.client.has(
-            and_(User.name.is_not(None), User.avatar_url.is_not(None))
-        )
+            and_(
+                User.name.regexp_match(name_pattern),
+                User.avatar_url.is_not(None)
+            )
+        ),
+
     ).subquery()
 
     stmt = select(Review).join(
@@ -187,7 +194,7 @@ async def get_featured_reviews_service(
         ranked.c.position == 1,
     ).order_by(
         func.md5(cast(Review.psychologist_id, String) + f":{slot}")
-    ).limit(limit)
+    ).limit(limit).offset(offset)
 
     result = await db.execute(stmt)
     reviews = result.scalars().all()
