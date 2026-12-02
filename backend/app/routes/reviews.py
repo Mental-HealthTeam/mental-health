@@ -39,11 +39,13 @@ async def get_featured_reviews(
     db: Annotated[AsyncSession, Depends(get_db)],
     settings: Annotated[BaseAppSettings, Depends(get_settings)],
     lang: Language = Query(default=Language.UKRAINIAN),
-    limit: int = Query(ge=1, le=10, default=3)
+    limit: int = Query(ge=1, le=10, default=3),
+    offset: int = Query(ge=0, default=0)
 ):
     return await get_featured_reviews_service(
         db=db,
         settings=settings,
         lang=lang,
-        limit=limit
+        limit=limit,
+        offset=offset
     )

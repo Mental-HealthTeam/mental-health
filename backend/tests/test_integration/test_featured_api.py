@@ -175,12 +175,12 @@ async def test_featured_reviews_skip_client_with_incomplete_profile(
 
 
 async def test_featured_reviews_in_english_need_english_text(
-    client, reviewer, make_featured_psychologist, make_review
+    client, reviewer_with_eng_name, make_featured_psychologist, make_review
 ):
     translated = await make_featured_psychologist()
     untranslated = await make_featured_psychologist()
-    await make_review(reviewer, translated)
-    await make_review(reviewer, untranslated, review_text_eng=None)
+    await make_review(reviewer_with_eng_name, translated)
+    await make_review(reviewer_with_eng_name, untranslated, review_text_eng=None)
 
     response = await client.get(REVIEWS, params={"lang": "en"})
 

@@ -22,5 +22,17 @@
   {"id": "client-21", "name": "Христина Литвин", "avatar_url": "https://randomuser.me/api/portraits/women/38.jpg", "telegram": "seed_client_21", "allow_notifications": false, "topics": ["relationship", "anxiety"]},
   {"id": "client-22", "name": "Андрій Поліщук", "avatar_url": "https://randomuser.me/api/portraits/men/34.jpg", "telegram": null, "allow_notifications": true, "topics": ["motivation", "work_career"]},
   {"id": "client-23", "name": "Оксана Ковальчук", "avatar_url": "https://randomuser.me/api/portraits/women/39.jpg", "telegram": null, "allow_notifications": false, "topics": ["trauma", "low_mood"]},
-  {"id": "client-24", "name": "Євген Мартинюк", "avatar_url": "https://randomuser.me/api/portraits/men/35.jpg", "telegram": "seed_client_24", "allow_notifications": true, "topics": ["identity", "stress"]}
+  {"id": "client-24", "name": "Євген Мартинюк", "avatar_url": "https://randomuser.me/api/portraits/men/35.jpg", "telegram": "seed_client_24", "allow_notifications": true, "topics": ["identity", "stress"]},
+  {"id": "client-25", "name": "Emily Carter", "avatar_url": "https://randomuser.me/api/portraits/women/40.jpg", "telegram": null, "allow_notifications": true, "topics": ["anxiety", "stress"]},
+  {"id": "client-26", "name": "James Walker", "avatar_url": "https://randomuser.me/api/portraits/men/36.jpg", "telegram": null, "allow_notifications": false, "topics": ["burnout", "work_career"]},
+  {"id": "client-27", "name": "Olivia Bennett", "avatar_url": "https://randomuser.me/api/portraits/women/41.jpg", "telegram": null, "allow_notifications": true, "topics": ["relationship", "self_esteem"]},
+  {"id": "client-28", "name": "Daniel Hughes", "avatar_url": "https://randomuser.me/api/portraits/men/37.jpg", "telegram": null, "allow_notifications": true, "topics": ["sleep", "stress"]},
+  {"id": "client-29", "name": "Sophie Turner", "avatar_url": "https://randomuser.me/api/portraits/women/42.jpg", "telegram": null, "allow_notifications": false, "topics": ["low_mood", "grief"]},
+  {"id": "client-30", "name": "Michael Reed", "avatar_url": "https://randomuser.me/api/portraits/men/38.jpg", "telegram": null, "allow_notifications": true, "topics": ["anger", "family"]},
+  {"id": "client-31", "name": "Grace Mitchell", "avatar_url": "https://randomuser.me/api/portraits/women/43.jpg", "telegram": null, "allow_notifications": true, "topics": ["self_esteem", "loneliness"]},
+  {"id": "client-32", "name": "Oliver Hayes", "avatar_url": "https://randomuser.me/api/portraits/men/39.jpg", "telegram": null, "allow_notifications": false, "topics": ["motivation", "identity"]},
+  {"id": "client-33", "name": "Chloe Morgan", "avatar_url": "https://randomuser.me/api/portraits/women/44.jpg", "telegram": null, "allow_notifications": true, "topics": ["family", "anxiety"]},
+  {"id": "client-34", "name": "Ethan Brooks", "avatar_url": "https://randomuser.me/api/portraits/men/40.jpg", "telegram": null, "allow_notifications": true, "topics": ["trauma", "sleep"]},
+  {"id": "client-35", "name": "Hannah Price", "avatar_url": "https://randomuser.me/api/portraits/women/45.jpg", "telegram": null, "allow_notifications": false, "topics": ["eating", "stress"]},
+  {"id": "client-36", "name": "Lucas Foster", "avatar_url": "https://randomuser.me/api/portraits/men/41.jpg", "telegram": null, "allow_notifications": true, "topics": ["work_career", "burnout"]}
 ]
