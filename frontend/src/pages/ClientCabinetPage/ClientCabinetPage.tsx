@@ -41,11 +41,6 @@ export const ClientCabinetPage = () => {
         trackEvent({ event: 'client_cabinet_viewed' })
     }, [])
 
-    const handleEditProfile = () => {
-        trackEvent({ event: 'client_profile_settings_opened' })
-        navigate('/cabinet/settings')
-    }
-
     const handleJoinSession = () => {
         trackEvent({ event: 'client_session_link_clicked' })
     }
@@ -80,7 +75,7 @@ export const ClientCabinetPage = () => {
                                 telegram={profile.telegram}
                                 avatarUrl={profile.avatar_url}
                                 requests={requests}
-                                onEditProfile={handleEditProfile}
+                                onEditProfile={() => navigate('/cabinet/settings')}
                             />
                         )}
 

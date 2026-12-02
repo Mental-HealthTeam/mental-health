@@ -118,11 +118,21 @@ const ProfileEditor = ({ user }: ProfileEditorProps) => {
 export const ClientProfileSettingsPage = () => {
     const { t } = useTranslation('clientProfileSettings')
     const { data: user, isLoading, isError } = useClientProfileQuery()
+    const hasTrackedSettingsView = useRef(false)
 
     const isProfileLoading = isLoading && !user
 
     useLayoutEffect(() => {
         window.scrollTo({ top: 0, behavior: 'instant' })
+    }, [])
+
+    useEffect(() => {
+        if (hasTrackedSettingsView.current) {
+            return
+        }
+
+        hasTrackedSettingsView.current = true
+        trackEvent({ event: 'client_profile_settings_opened' })
     }, [])
 
     return (
