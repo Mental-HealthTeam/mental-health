@@ -1,40 +1,44 @@
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { LoginForm } from '../../components/LoginForm'
+
+import { useAppSelector } from '../../app/hooks'
 import { Container } from '../../components/Container'
+import { LoginForm } from '../../components/LoginForm'
+import { BackButton } from '../../components/UI/Buttons'
 import { useMeQuery } from '../../services/authApi'
 import type { Role } from '../../types/auth'
-import { BackButton } from '../../components/UI/Buttons'
 
 import './SignIn.scss'
+
+type SignInState = {
+    from?: string
+    reason?: 'session-expired' | 'authentication-required'
+}
 
 const getHomePath = (role: Role) => {
     switch (role) {
         case 'client':
             return '/cabinet'
-
         case 'psychologist':
             return '/specialist/cabinet'
-
-        case 'admin':
-            return '/'
-
         default:
             return '/'
     }
 }
 
 export const SignIn = () => {
-    const { data: user, isLoading } = useMeQuery()
+    const { data: user, isLoading, isError } = useMeQuery()
+    const sessionExpired = useAppSelector((state) => state.auth.sessionExpired)
     const navigate = useNavigate()
     const location = useLocation()
 
-    const state = location.state as { from?: string } | null
+    const state = location.state as SignInState | null
     const from = state?.from
 
     const returnPath =
         typeof from === 'string' &&
         from.startsWith('/') &&
         !from.startsWith('//') &&
+        !from.includes('\\') &&
         from.split(/[?#]/)[0] !== '/sign-in'
             ? from
             : null
@@ -43,7 +47,7 @@ export const SignIn = () => {
         return null
     }
 
-    if (user) {
+    if (user && !sessionExpired && !isError) {
         return <Navigate to={returnPath ?? getHomePath(user.role)} replace />
     }
 
@@ -55,12 +59,11 @@ export const SignIn = () => {
 
                     <LoginForm
                         className="sign-in__login-form"
-                        onSuccess={(user) =>
-                            navigate(
-                                returnPath ??
-                                    (user.role === 'psychologist' ? '/specialist/cabinet' : '/'),
-                                { replace: true },
-                            )
+                        showSessionExpired={state?.reason === 'session-expired'}
+                        onSuccess={(signedInUser) =>
+                            navigate(returnPath ?? getHomePath(signedInUser.role), {
+                                replace: true,
+                            })
                         }
                         onRegisterClick={() =>
                             navigate('/sign-up', {

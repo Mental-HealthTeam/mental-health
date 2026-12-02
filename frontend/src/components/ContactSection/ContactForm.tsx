@@ -1,5 +1,7 @@
-import { useState } from 'react'
+import { type FormEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+
+import { useSendContactRequestMutation } from '../../services/contactApi'
 
 import { PrimaryButton } from '../UI/Buttons'
 import { ArrowIcon } from '../UI/Icons'
@@ -23,9 +25,11 @@ const INITIAL_VALUES: ContactFormValues = {
 
 export const ContactForm = () => {
     const { t } = useTranslation('contact')
+    const [sendContactRequest, { isLoading, isSuccess, isError, reset }] =
+        useSendContactRequestMutation()
+    const submittingRef = useRef(false)
 
     const [values, setValues] = useState<ContactFormValues>(INITIAL_VALUES)
-
     const [errors, setErrors] = useState<ContactFormErrors>({})
 
     const handleFieldChange = (field: ContactFormFieldName, value: string) => {
@@ -38,10 +42,18 @@ export const ContactForm = () => {
             ...currentErrors,
             [field]: undefined,
         }))
+
+        if (isSuccess || isError) {
+            reset()
+        }
     }
 
-    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault()
+
+        if (submittingRef.current) {
+            return
+        }
 
         const validationMessages: ContactFormValidationMessages = {
             nameRequired: t('form.errors.nameRequired'),
@@ -53,11 +65,28 @@ export const ContactForm = () => {
         }
 
         const nextErrors = validateContactForm(values, validationMessages)
-
         setErrors(nextErrors)
 
         if (Object.keys(nextErrors).length > 0) {
             return
+        }
+
+        submittingRef.current = true
+
+        try {
+            const result = await sendContactRequest({
+                name: values.name.trim(),
+                contact: values.contact.trim(),
+                message: values.message.trim(),
+            })
+
+            if ('data' in result) {
+                setValues((currentValues) =>
+                    currentValues === values ? INITIAL_VALUES : currentValues,
+                )
+            }
+        } finally {
+            submittingRef.current = false
         }
     }
 
@@ -85,11 +114,15 @@ export const ContactForm = () => {
                 <PrimaryButton
                     className="contact-section__submit"
                     type="submit"
+                    disabled={isLoading}
                     fullWidth
                     endIcon={<ArrowIcon />}
                 >
-                    {t('form.submit')}
+                    {t(isLoading ? 'form.submitting' : 'form.submit')}
                 </PrimaryButton>
+
+                {isSuccess && <p role="status">{t('form.submitSuccess')}</p>}
+                {isError && <p role="alert">{t('form.submitError')}</p>}
 
                 <p className="contact-section__privacy">{t('form.privacy')}</p>
             </form>

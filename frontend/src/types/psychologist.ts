@@ -42,3 +42,11 @@ export type GetPsychologistsParams = {
     maxPrice?: number
     availableDay?: 'today' | 'tomorrow'
 }
+export type FeaturedPsychologist = {
+    psychologist_id: string
+    full_name: string
+    gender: 'male' | 'female'
+    languages: string[]
+    short_bio: string
+    avatar_url: string | null
+}

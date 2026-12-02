@@ -3,6 +3,7 @@ import './SpecialistReviewCard.scss'
 import { Avatar } from '../../../../components/UI/Avatar'
 import { StarIcon } from '../../../../components/UI/Icons'
 import { useTranslation } from 'react-i18next'
+import { formatDate } from '../../../../utils/date'
 
 type Props = {
     name: string
@@ -25,7 +26,7 @@ export const SpecialistReviewCard = ({
     text,
     className,
 }: Props) => {
-    const { t } = useTranslation('reviews')
+    const { t, i18n } = useTranslation('reviews')
 
     return (
         <article className={classNames('specialist-review-card', className)}>
@@ -60,7 +61,9 @@ export const SpecialistReviewCard = ({
 
             <p className="specialist-review-card__text">{text}</p>
 
-            <time className="specialist-review-card__date">{date}</time>
+            <time className="specialist-review-card__date" dateTime={date}>
+                {formatDate(date, i18n.language)}
+            </time>
         </article>
     )
 }

@@ -1,10 +1,14 @@
 import { createApi } from '@reduxjs/toolkit/query/react'
 
 import type { Booking } from '../types/booking'
-import type { GetPsychologistsParams, Psychologist, SymptomCode } from '../types/psychologist'
+import type {
+    FeaturedPsychologist,
+    GetPsychologistsParams,
+    Psychologist,
+    SymptomCode,
+} from '../types/psychologist'
 import type { SpecialistMeResponse, SpecialistProfile } from '../types/specialist'
 import { baseQueryWithReauth } from './baseQueryWithReauth'
-import type { SessionBooking, SessionsResponse } from '../types/session'
 import { normalizeCertificates } from '../utils/normalizeCertificates'
 
 export const psychologistsApi = createApi({
@@ -76,14 +80,11 @@ export const psychologistsApi = createApi({
             }),
         }),
 
-        getPsychologistSessions: builder.query<SessionBooking[], { lang?: string }>({
-            query: ({ lang = 'uk' }) => ({
-                url: '/psychologist/sessions',
-                method: 'GET',
+        getFeaturedPsychologist: builder.query<FeaturedPsychologist, 'uk' | 'en'>({
+            query: (lang) => ({
+                url: '/psychologists/featured',
                 params: { lang },
             }),
-            transformResponse: (response: SessionsResponse) => response.items,
-            providesTags: ['Sessions'],
         }),
     }),
 })
@@ -94,5 +95,5 @@ export const {
     useGetBookingByIdQuery,
     useGetSymptomCodesQuery,
     useGetPsychologistByIdQuery,
-    useGetPsychologistSessionsQuery,
+    useGetFeaturedPsychologistQuery,
 } = psychologistsApi

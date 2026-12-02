@@ -1,22 +1,18 @@
-import type { AvailableSlot, SessionBooking, SessionItem, SessionStatus } from '../types/session'
+import type {
+    AvailableSlot,
+    SessionBooking,
+    SessionItem,
+    SessionPsychologistBooking,
+    SessionStatus,
+} from '../types/session'
 
 const SESSION_DURATION_MS = 60 * 60 * 1000
 
-export const isBooking = (item: SessionItem): item is SessionBooking => {
-    if ('booking_id' in item) {
-        return true
-    }
+export const isBooking = (
+    item: SessionItem,
+): item is SessionBooking | SessionPsychologistBooking => 'booking_id' in item
 
-    return false
-}
-
-export const isSlot = (item: SessionItem): item is AvailableSlot => {
-    if ('slot_id' in item) {
-        return true
-    }
-
-    return false
-}
+export const isSlot = (item: SessionItem): item is AvailableSlot => 'slot_id' in item
 
 export const getSessionStatus = (item: SessionItem): SessionStatus => {
     if (isSlot(item)) return 'available'
@@ -27,13 +23,13 @@ export const getSessionStatus = (item: SessionItem): SessionStatus => {
     return endsAt < Date.now() ? 'completed' : 'scheduled'
 }
 
-export const isVisibleSession = (item: SessionItem): boolean =>
-    !isBooking(item) || item.status === 'confirmed' || item.status === 'completed'
-
-export const getSessionKey = (item: SessionItem): string => {
-    if (isBooking(item)) {
-        return item.booking_id
+export const isVisibleSession = (item: SessionItem): boolean => {
+    if (isSlot(item)) {
+        return new Date(item.selected_time).getTime() > Date.now()
     }
 
-    return item.slot_id
+    return item.status === 'confirmed' || item.status === 'completed'
 }
+
+export const getSessionKey = (item: SessionItem): string =>
+    isBooking(item) ? item.booking_id : item.slot_id

@@ -1,5 +1,6 @@
 import { authApi } from './authApi'
 import type { SpecialistMe, SpecialistProfile, UpdateProfileBody } from '../types/specialist'
+import type { AvailableSlot, PsychologistSessionsResponse, SessionItem } from '../types/session'
 
 export const specialistProfileApi = authApi.injectEndpoints({
     endpoints: (builder) => ({
@@ -19,7 +20,26 @@ export const specialistProfileApi = authApi.injectEndpoints({
             }),
             invalidatesTags: (_result, error) => (error ? [] : ['SpecialistMe']),
         }),
+        getPsychologistSessions: builder.query<SessionItem[], { lang?: string }>({
+            query: ({ lang = 'uk' }) => ({
+                url: '/psychologist/sessions',
+                method: 'GET',
+                params: { lang },
+            }),
+            transformResponse: (response: PsychologistSessionsResponse): SessionItem[] => [
+                ...(response.booked_items ?? []),
+                ...(response.free_slots ?? []).map((slot): AvailableSlot => ({
+                    slot_id: slot.time,
+                    selected_time: slot.time,
+                })),
+            ],
+            providesTags: ['Sessions'],
+        }),
     }),
 })
 
-export const { useGetSpecialistMeQuery, useUpdateSpecialistProfileMutation } = specialistProfileApi
+export const {
+    useGetSpecialistMeQuery,
+    useUpdateSpecialistProfileMutation,
+    useGetPsychologistSessionsQuery,
+} = specialistProfileApi

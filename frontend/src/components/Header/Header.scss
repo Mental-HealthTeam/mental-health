@@ -35,7 +35,7 @@
         border: c.$header-border-width solid a.$color-gray-20;
         border-radius: c.$header-border-radius;
 
-        background-color: rgb(255 255 255 / 93%);
+        background-color: rgb(255 255 255 / 92%);
         -webkit-backdrop-filter: blur(12px);
         backdrop-filter: blur(12px);
 
@@ -136,7 +136,11 @@
         transition: background-color a.$transition-default;
 
         &--active {
-            background-color: c.$header-navigation-active-background;
+            background-color: a.$color-gray-10;
+        }
+
+        &:hover {
+          background-color: a.$color-gray-0;
         }
 
         &:focus-visible {

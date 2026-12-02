@@ -1,3 +1,5 @@
+import type { SymptomCode } from "./psychologist"
+
 export type BookingStatus =
     'pending' | 'confirmed' | 'declined' | 'cancelled' | 'completed' | 'disputed'
 
@@ -37,9 +39,29 @@ export type SessionsResponse = {
     total: number
 }
 
+export type RawFreeSlot = {
+    time: string
+}
+
 export type AvailableSlot = {
     slot_id: string
     selected_time: string
 }
 
-export type SessionItem = SessionBooking | AvailableSlot
+export type SessionPsychologistInfo = Omit<SessionPsychologist, 'is_verified'> & {
+    specializations: string[]
+}
+
+export type SessionPsychologistBooking = Omit<SessionBooking, 'psychologist' | 'saved'> & {
+    psychologist: SessionPsychologistInfo
+    request: SymptomCode[]
+}
+
+export type PsychologistSessionsResponse = {
+    booked_items: SessionPsychologistBooking[]
+    free_slots: RawFreeSlot[]
+    total: number
+}
+
+export type SessionItem = SessionBooking | SessionPsychologistBooking | AvailableSlot
+
