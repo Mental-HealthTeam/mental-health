@@ -1,5 +1,4 @@
 import re
-from uuid import UUID
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -8,7 +7,6 @@ class ContactRequest(BaseModel):
     name: str = Field(min_length=1, max_length=100)
     contact: str = Field(min_length=3, max_length=254)
     message: str = Field(min_length=1, max_length=5000)
-    user_id: UUID | None = None
 
     @field_validator("contact")
     @classmethod
