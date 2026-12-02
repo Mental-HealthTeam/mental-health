@@ -1,3 +1,4 @@
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 
@@ -9,14 +10,16 @@ import { Container } from '../../components/Container'
 import { Footer } from '../../components/Footer'
 import { Header } from '../../components/Header'
 import { BackButton } from '../../components/UI/Buttons'
+import { cabinetClientNavigationItems } from '../../constants/navigation'
 import { useClientProfileQuery } from '../../services/clientCabinetApi'
+import { trackEvent } from '../../utils/analytics'
 
 import './ClientCabinetPage.scss'
-import { cabinetClientNavigationItems } from '../../constants/navigation'
 
 export const ClientCabinetPage = () => {
     const { t } = useTranslation('clientCabinet')
     const navigate = useNavigate()
+    const hasTrackedView = useRef(false)
 
     const { data: profile, isLoading, isError, refetch } = useClientProfileQuery()
 
@@ -24,6 +27,28 @@ export const ClientCabinetPage = () => {
         code,
         isActive: true,
     }))
+
+    useLayoutEffect(() => {
+        window.scrollTo({ top: 0, behavior: 'instant' })
+    }, [])
+
+    useEffect(() => {
+        if (hasTrackedView.current) {
+            return
+        }
+
+        hasTrackedView.current = true
+        trackEvent({ event: 'client_cabinet_viewed' })
+    }, [])
+
+    const handleEditProfile = () => {
+        trackEvent({ event: 'client_profile_settings_opened' })
+        navigate('/cabinet/settings')
+    }
+
+    const handleJoinSession = () => {
+        trackEvent({ event: 'client_session_link_clicked' })
+    }
 
     return (
         <div className="client-cabinet-page">
@@ -55,11 +80,14 @@ export const ClientCabinetPage = () => {
                                 telegram={profile.telegram}
                                 avatarUrl={profile.avatar_url}
                                 requests={requests}
-                                onEditProfile={() => navigate('/cabinet/settings')}
+                                onEditProfile={handleEditProfile}
                             />
                         )}
 
-                        <ClientSessionsTable isLoading={isLoading} />
+                        <ClientSessionsTable
+                            isLoading={isLoading}
+                            onJoinSession={handleJoinSession}
+                        />
                     </div>
                 </Container>
             </main>
