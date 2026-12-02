@@ -495,6 +495,13 @@ async def reviewer(make_user):
     )
 
 
+@pytest_asyncio.fixture
+async def reviewer_with_eng_name(make_user):
+    return await make_user(
+        name="Anton", avatar_url="https://example.com/client.jpg"
+    )
+
+
 @pytest.fixture
 def make_featured_psychologist(make_psychologist):
     """A psychologist with an avatar, as the featured reviews require."""

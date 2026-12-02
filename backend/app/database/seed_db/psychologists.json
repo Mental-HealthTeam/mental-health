@@ -22,7 +22,9 @@
     "bookings": [
       {"id": "psy-01-b1", "client_id": "client-11", "day_offset": -54, "time": "16:00", "status": "completed", "payment_status": "paid", "selection_source": "manual_filter", "saved": false, "review": null},
       {"id": "psy-01-b2", "client_id": "client-04", "day_offset": -37, "time": "17:00", "status": "completed", "payment_status": "paid", "selection_source": "manual_filter", "saved": false,
-       "review": {"rating": 4, "review_text": "Добра підтримка і спокійний темп. Часом хотілося більше конкретики.", "review_text_eng": "Good support and a calm pace. At times I wanted more specifics."}}
+       "review": {"rating": 4, "review_text": "Добра підтримка і спокійний темп. Часом хотілося більше конкретики.", "review_text_eng": "Good support and a calm pace. At times I wanted more specifics."}},
+      {"id": "psy-01-b3", "client_id": "client-25", "day_offset": -4, "time": "20:00", "status": "completed", "payment_status": "paid", "selection_source": "manual_filter", "saved": false,
+       "review": {"rating": 5, "review_text": null, "review_text_eng": "I finally have simple tools to calm down when anxiety hits. Every session felt safe and focused."}}
     ],
     "base_slots": {"3": ["18:00"], "5": ["14:00"]},
     "meet_link": "https://meet.google.com/psy-01-meet"
@@ -81,7 +83,9 @@
       {"id": "psy-03-b1", "client_id": "client-14", "day_offset": -108, "time": "16:00", "status": "completed", "payment_status": "paid", "selection_source": "ai_recommendation", "saved": false, "review": null},
       {"id": "psy-03-b2", "client_id": "client-23", "day_offset": -22, "time": "13:00", "status": "completed", "payment_status": "paid", "selection_source": "manual_filter", "saved": true,
        "review": {"rating": 5, "review_text": "Вдалося прожити втрату без відчуття самотності. Щиро дякую.", "review_text_eng": null}},
-      {"id": "psy-03-b3", "client_id": "client-07", "day_offset": -69, "time": "12:00", "status": "cancelled", "payment_status": "refunded", "selection_source": "manual_filter", "saved": false, "review": null}
+      {"id": "psy-03-b3", "client_id": "client-07", "day_offset": -69, "time": "12:00", "status": "cancelled", "payment_status": "refunded", "selection_source": "manual_filter", "saved": false, "review": null},
+      {"id": "psy-03-b4", "client_id": "client-26", "day_offset": -6, "time": "20:00", "status": "completed", "payment_status": "paid", "selection_source": "manual_filter", "saved": false,
+       "review": {"rating": 5, "review_text": null, "review_text_eng": "We looked honestly at my workload and found boundaries I can actually keep."}}
     ],
     "base_slots": {"2": ["20:00"], "3": ["11:00"], "4": ["12:00"], "5": ["17:00"]},
     "meet_link": "https://meet.google.com/psy-03-meet"
@@ -138,7 +142,9 @@
     "bookings": [
       {"id": "psy-05-b1", "client_id": "client-15", "day_offset": -22, "time": "10:00", "status": "completed", "payment_status": "paid", "selection_source": "ai_recommendation", "saved": false,
        "review": {"rating": 5, "review_text": null, "review_text_eng": "The help came at the right time. Handling stress at work is much easier now."}},
-      {"id": "psy-05-b2", "client_id": "client-20", "day_offset": -19, "time": "16:00", "status": "cancelled", "payment_status": "refunded", "selection_source": "ai_recommendation", "saved": false, "review": null}
+      {"id": "psy-05-b2", "client_id": "client-20", "day_offset": -19, "time": "16:00", "status": "cancelled", "payment_status": "refunded", "selection_source": "ai_recommendation", "saved": false, "review": null},
+      {"id": "psy-05-b3", "client_id": "client-27", "day_offset": -8, "time": "20:00", "status": "completed", "payment_status": "paid", "selection_source": "manual_filter", "saved": false,
+       "review": {"rating": 4, "review_text": null, "review_text_eng": "Helpful conversations about my relationship. I would have liked a bit more practical homework."}}
     ],
     "base_slots": {"5": ["11:00"], "6": ["13:00"], "7": ["20:00"]},
     "meet_link": "https://meet.google.com/psy-05-meet"
@@ -257,7 +263,9 @@
       {"id": "psy-09-b1", "client_id": "client-16", "day_offset": -77, "time": "10:00", "status": "completed", "payment_status": "paid", "selection_source": "ai_recommendation", "saved": false,
        "review": {"rating": 4, "review_text": "Приємне спілкування і слушні поради. Продовжуватиму роботу.", "review_text_eng": "Pleasant communication and sensible advice. I will continue."}},
       {"id": "psy-09-b2", "client_id": "client-02", "day_offset": -28, "time": "09:00", "status": "completed", "payment_status": "paid", "selection_source": "ai_recommendation", "saved": true, "review": null},
-      {"id": "psy-09-b3", "client_id": "client-10", "day_offset": 3, "time": "18:00", "status": "confirmed", "payment_status": "held", "selection_source": "ai_recommendation", "saved": false, "review": null}
+      {"id": "psy-09-b3", "client_id": "client-10", "day_offset": 3, "time": "18:00", "status": "confirmed", "payment_status": "held", "selection_source": "ai_recommendation", "saved": false, "review": null},
+      {"id": "psy-09-b4", "client_id": "client-36", "day_offset": -22, "time": "20:00", "status": "completed", "payment_status": "paid", "selection_source": "manual_filter", "saved": false,
+       "review": {"rating": 4, "review_text": null, "review_text_eng": "Good insights about why I keep overworking. I plan to continue the sessions."}}
     ],
     "base_slots": {"1": ["11:00"], "5": ["16:00"], "6": ["19:00"], "7": ["10:00"]},
     "meet_link": "https://meet.google.com/psy-09-meet"
@@ -342,7 +350,10 @@
     "bio_eng": {"about": "Good evening. I work with situations that require prompt psychological support and stabilization of your condition.", "approach": "Lesya Ukrainka Volyn National University. Crisis psychology. Education verified.", "scope": "Pressure, many tasks at once, cannot calm down, sleep disorders, waking up at night because of anxiety."},
     "certificates": ["ВНУ ім. Лесі Українки", "Сертифікат з кризового консультування"],
     "certificates_eng": ["Lesya Ukrainka Volyn National University", "Certificate in Crisis Counseling"],
-    "bookings": [],
+    "bookings": [
+      {"id": "psy-12-b1", "client_id": "client-28", "day_offset": -9, "time": "20:00", "status": "completed", "payment_status": "paid", "selection_source": "manual_filter", "saved": false,
+       "review": {"rating": 5, "review_text": null, "review_text_eng": "My sleep is much better after a few weeks. The advice was clear and realistic."}}
+    ],
     "base_slots": {"1": ["16:00"], "2": ["20:00"], "3": ["10:00"], "6": ["10:00"]},
     "meet_link": "https://meet.google.com/psy-12-meet"
   },
@@ -457,7 +468,9 @@
     "certificates_eng": ["Ivan Franko Zhytomyr State University", "CBT Specialist Certificate"],
     "bookings": [
       {"id": "psy-16-b1", "client_id": "client-13", "day_offset": -44, "time": "12:00", "status": "completed", "payment_status": "paid", "selection_source": "manual_filter", "saved": false, "review": null},
-      {"id": "psy-16-b2", "client_id": "client-08", "day_offset": 10, "time": "11:00", "status": "confirmed", "payment_status": "held", "selection_source": "ai_recommendation", "saved": false, "review": null}
+      {"id": "psy-16-b2", "client_id": "client-08", "day_offset": 10, "time": "11:00", "status": "confirmed", "payment_status": "held", "selection_source": "ai_recommendation", "saved": false, "review": null},
+      {"id": "psy-16-b3", "client_id": "client-29", "day_offset": -11, "time": "20:00", "status": "completed", "payment_status": "paid", "selection_source": "manual_filter", "saved": false,
+       "review": {"rating": 5, "review_text": null, "review_text_eng": "A warm and patient specialist who gave me space to talk about a difficult loss."}}
     ],
     "base_slots": {"3": ["10:00"], "7": ["12:00"]},
     "meet_link": "https://meet.google.com/psy-16-meet"
@@ -717,7 +730,10 @@
     "bio_eng": {"about": "Good day. I help you form a healthy attitude toward yourself and learn to choose your own comfort without guilt.", "approach": "Taras Shevchenko National University of Kyiv. Schema therapy. Education verified.", "scope": "I don't love myself, a difficult relationship with food, conflicts with a loved one, trust issues."},
     "certificates": ["КНУ ім. Т. Шевченка", "Сертифікат зі схема-терапії"],
     "certificates_eng": ["Taras Shevchenko National University of Kyiv", "Certificate in Schema Therapy"],
-    "bookings": [],
+    "bookings": [
+      {"id": "psy-25-b1", "client_id": "client-30", "day_offset": -12, "time": "20:00", "status": "completed", "payment_status": "paid", "selection_source": "manual_filter", "saved": false,
+       "review": {"rating": 4, "review_text": null, "review_text_eng": "I understand my reactions better now. Progress is gradual but noticeable."}}
+    ],
     "base_slots": {"3": ["18:00"], "7": ["11:00"]},
     "meet_link": "https://meet.google.com/psy-25-meet"
   },
@@ -772,7 +788,10 @@
     "bio_eng": {"about": "Hello. I specialize in deep work with the feeling of loneliness and in bringing back interest in life after difficult events.", "approach": "Ukrainian Catholic University (Practical Psychology). Gestalt therapy. Education verified.", "scope": "A feeling of loneliness, death of a loved one, grief, low mood, \"I don't see the point\"."},
     "certificates": ["УКУ (Практична психологія)", "Сертифікат гештальт-терапевта"],
     "certificates_eng": ["Ukrainian Catholic University (Practical Psychology)", "Gestalt Therapist Certificate"],
-    "bookings": [],
+    "bookings": [
+      {"id": "psy-27-b1", "client_id": "client-31", "day_offset": -14, "time": "20:00", "status": "completed", "payment_status": "paid", "selection_source": "manual_filter", "saved": false,
+       "review": {"rating": 5, "review_text": null, "review_text_eng": "I felt heard from the very first meeting and started to treat myself more kindly."}}
+    ],
     "base_slots": {"1": ["10:00"], "3": ["19:00"], "4": ["10:00"], "5": ["13:00"]},
     "meet_link": "https://meet.google.com/psy-27-meet"
   },
@@ -827,7 +846,10 @@
     "bio_eng": {"about": "Hello! I help you find a balance between work and personal life and get rid of impostor syndrome.", "approach": "Ivan Franko National University of Lviv. Cognitive approach. Education verified.", "scope": "Doubts about your abilities, professional self-determination, procrastination, laziness."},
     "certificates": ["ЛНУ ім. Івана Франка", "Сертифікат з когнітивного підходу"],
     "certificates_eng": ["Ivan Franko National University of Lviv", "Certificate in Cognitive Approach"],
-    "bookings": [],
+    "bookings": [
+      {"id": "psy-29-b1", "client_id": "client-32", "day_offset": -15, "time": "20:00", "status": "completed", "payment_status": "paid", "selection_source": "manual_filter", "saved": false,
+       "review": {"rating": 5, "review_text": null, "review_text_eng": "The sessions helped me sort out what I really want and take the first step."}}
+    ],
     "base_slots": {"3": ["14:00"], "4": ["20:00"], "7": ["17:00"]},
     "meet_link": "https://meet.google.com/psy-29-meet"
   },
@@ -882,7 +904,10 @@
     "bio_eng": {"about": "Hello. Working with me is aimed at deep and lasting change, restoring meaning and love for yourself.", "approach": "Taras Shevchenko National University of Kyiv. Schema therapy and Gestalt approach. Education verified.", "scope": "A depressed state, a difficult life transition, a search for the meaning of life, a feeling of worthlessness."},
     "certificates": ["КНУ ім. Т. Шевченка", "Сертифікат зі схема-терапії"],
     "certificates_eng": ["Taras Shevchenko National University of Kyiv", "Certificate in Schema Therapy"],
-    "bookings": [],
+    "bookings": [
+      {"id": "psy-31-b1", "client_id": "client-33", "day_offset": -17, "time": "20:00", "status": "completed", "payment_status": "paid", "selection_source": "manual_filter", "saved": false,
+       "review": {"rating": 4, "review_text": null, "review_text_eng": "Calm and structured approach. It made hard family topics easier to discuss."}}
+    ],
     "base_slots": {"2": ["11:00"], "4": ["20:00"]},
     "meet_link": "https://meet.google.com/psy-31-meet"
   },
@@ -1291,7 +1316,10 @@
     "bio_eng": {"about": "Good day. I help you free yourself from excessive self-criticism and restore trust in yourself.", "approach": "V.G. Korolenko Poltava National Pedagogical University. Schema therapy. Education verified.", "scope": "A feeling of worthlessness, \"I don't know who I am\", breakup of a relationship, jealousy."},
     "certificates": ["ПНПУ ім. В.Г. Короленка", "Сертифікат зі схема-терапії"],
     "certificates_eng": ["V.G. Korolenko Poltava National Pedagogical University", "Certificate in Schema Therapy"],
-    "bookings": [],
+    "bookings": [
+      {"id": "psy-45-b1", "client_id": "client-34", "day_offset": -18, "time": "20:00", "status": "completed", "payment_status": "paid", "selection_source": "manual_filter", "saved": false,
+       "review": {"rating": 5, "review_text": null, "review_text_eng": "Very careful and respectful work. I never felt rushed or judged."}}
+    ],
     "base_slots": {"1": ["14:00"], "2": ["20:00"], "3": ["10:00"], "7": ["12:00"]},
     "meet_link": "https://meet.google.com/psy-45-meet"
   },
@@ -1315,7 +1343,10 @@
     "bio_eng": {"about": "Hello! I work on restoring personal resources and overcoming impostor syndrome.", "approach": "Chernihiv National University of Technology. Practical psychology. Education verified.", "scope": "Dissatisfaction with the profession, choosing a career direction, self-criticism, exhaustion."},
     "certificates": ["ЧНТУ", "Диплом практичного психолога"],
     "certificates_eng": ["Chernihiv National University of Technology", "Practical Psychologist Diploma"],
-    "bookings": [],
+    "bookings": [
+      {"id": "psy-46-b1", "client_id": "client-35", "day_offset": -20, "time": "20:00", "status": "completed", "payment_status": "paid", "selection_source": "manual_filter", "saved": false,
+       "review": {"rating": 5, "review_text": null, "review_text_eng": "Practical techniques and genuine support. I notice the difference in everyday life."}}
+    ],
     "base_slots": {"2": ["13:00"], "5": ["12:00"]},
     "meet_link": "https://meet.google.com/psy-46-meet"
   },
