@@ -61,7 +61,7 @@ export const SpecialistCabinet = () => {
 
     return (
         <div className="specialist-cabinet">
-             <Header variant="page" navigationItems={cabinetSpecialistNavigationItems} />
+            <Header variant="page" navigationItems={cabinetSpecialistNavigationItems} />
 
             <main className="specialist-cabinet__content">
                 <Container className="specialist-cabinet__container">
@@ -85,6 +85,7 @@ export const SpecialistCabinet = () => {
                                 specialist={specialist}
                                 actions={
                                     <OutlineButton
+                                        type="button"
                                         className="specialist-cabinet__button"
                                         variant="secondary"
                                         fullWidth

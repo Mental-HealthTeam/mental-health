@@ -35,22 +35,25 @@
             "placeholder": "Alexander"
         },
         "contact": {
-            "label": "Telegram / Email",
-            "placeholder": "Enter Telegram or Email"
+            "label": "Telegram / Gmail",
+            "placeholder": "Telegram username or Gmail address"
         },
         "message": {
             "label": "Your question",
-            "placeholder": "Describe the situation.."
+            "placeholder": "Describe the situation…"
         },
         "submit": "Send your question",
+        "submitting": "Sending…",
+        "submitSuccess": "We received your message.",
+        "submitError": "We couldn’t send your message. Please try again.",
         "privacy": "By submitting the form, you agree to the processing of personal data.",
         "errors": {
             "nameRequired": "Enter your name",
-            "nameInvalid": "Name must be at least 2 characters long",
-            "contactRequired": "Enter your Telegram or Email",
-            "contactInvalid": "Enter a valid Telegram username or Email",
+            "nameInvalid": "Enter your name on one line, using 2 to 100 characters",
+            "contactRequired": "Enter a Telegram username or Gmail address",
+            "contactInvalid": "Enter a valid Telegram username or Gmail address",
             "messageRequired": "Enter your question",
-            "messageInvalid": "Question must be at least 10 characters long"
+            "messageInvalid": "Your question must be between 10 and 5000 characters long"
         }
     }
 }
