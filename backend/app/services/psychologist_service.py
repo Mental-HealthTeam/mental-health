@@ -358,10 +358,8 @@ async def update_my_psychologist_profile(
         if "certificates" in updates and updates["certificates"] is not None:
             certificates = updates.pop("certificates")
             certificates_ukrainian, certificates_english = _split_by_language(certificates)
-            if certificates_ukrainian:
-                psychologist.certificates = certificates_ukrainian
-            if certificates_english:
-                psychologist.certificates_eng = certificates_english
+            psychologist.certificates = certificates_ukrainian
+            psychologist.certificates_eng = certificates_english
 
         if "bio" in updates and updates["bio"] is not None:
             bio = updates.pop("bio")
