@@ -92,7 +92,7 @@ export const SuccessPage = () => {
 
     return (
         <div className="success-page">
-            <Header variant={'page'} />
+            <Header variant="page" />
 
             <main className="success-page__main" aria-busy={isLoading}>
                 <div className="success-page__container">
@@ -132,6 +132,7 @@ export const SuccessPage = () => {
                                     avatar_url={booking.psychologist.avatar_url}
                                     experience_years={psychologist.experience_years}
                                     price_per_hour={booking.price}
+                                    session_minutes={psychologist.session_minutes}
                                     selected_time={booking.selected_time}
                                     is_verified={
                                         'is_verified' in booking.psychologist &&

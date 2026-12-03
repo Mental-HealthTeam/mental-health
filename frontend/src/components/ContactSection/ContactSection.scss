@@ -2,39 +2,31 @@
 
 .contact-section {
   width: 100%;
-
   padding-inline: 30px;
-
   background-color: a.$color-background;
 
   &__container {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(360px, 460px);
-
-    gap: 56px;
-
+    align-items: start;
+    gap: 32px;
     width: 100%;
-
-    padding: 48px 92px 72px;
+    padding: 48px 92px 64px;
   }
 
   &__info {
     display: flex;
     flex-direction: column;
-
     min-width: 0;
-    height: 100%;
   }
 
   &__section-index {
-    margin-bottom: 16px;
+    margin-bottom: 12px;
   }
 
   &__title {
-    margin: 0;
-
+    margin: 0 0 20px;
     color: a.$color-primary;
-
     font-size: a.$font-size-h3;
     line-height: a.$line-height-h3;
     letter-spacing: a.$letter-spacing-h3;
@@ -43,15 +35,8 @@
 
   &__contacts {
     display: flex;
-    flex: 1;
     flex-direction: column;
-    justify-content: space-evenly;
-
-    gap: 28px;
-
-    min-height: 0;
-
-    padding-block: 16px 56px;
+    gap: 16px;
   }
 
   &__contact-group {
@@ -59,10 +44,8 @@
   }
 
   &__group-title {
-    margin: 0 0 10px;
-
+    margin: 0 0 8px;
     color: a.$color-gray-60;
-
     font-size: a.$font-size-body;
     line-height: a.$line-height-body;
     font-weight: a.$font-weight-bold;
@@ -71,11 +54,8 @@
   &__contact-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
     gap: 16px;
-
-    padding: 20px;
-
+    padding: 16px;
     border: 1px solid a.$color-border;
     border-radius: 16px;
   }
@@ -83,21 +63,14 @@
   &__contact-item {
     display: flex;
     align-items: center;
-
     gap: 12px;
-
     min-width: 0;
-
     padding: 12px 16px;
-
     border: 1px solid transparent;
     border-radius: 12px;
-
     color: a.$color-primary;
     background-color: a.$color-gray-0;
-
     text-decoration: none;
-
     transition:
             border-color a.$transition-default,
             background-color a.$transition-default;
@@ -107,16 +80,13 @@
 
       &:hover {
         border-color: a.$color-border;
-
         background-color: a.$color-white;
       }
 
       &:focus-visible {
         border-color: a.$color-optional;
-
         outline: 2px solid a.$color-optional;
         outline-offset: 2px;
-
         background-color: a.$color-white;
       }
     }
@@ -124,7 +94,6 @@
 
   &__contact-icon {
     flex-shrink: 0;
-
     width: 36px;
     height: 36px;
   }
@@ -140,50 +109,37 @@
 
   &__label {
     margin-bottom: 2px;
-
     color: a.$color-gray-60;
-
     font-size: a.$font-size-caption-third;
     line-height: a.$line-height-caption-third;
   }
 
   &__value {
     color: a.$color-primary;
-
     font-size: a.$font-size-caption-primary;
     line-height: a.$line-height-caption-primary;
     font-weight: a.$font-weight-caption-primary;
-
     overflow-wrap: anywhere;
   }
 
   &__specialist-cta {
     position: relative;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
-
-    flex-shrink: 0;
-
-    gap: 24px;
-
-    padding: 22px 24px;
-
+    gap: 16px;
+    margin-top: 34px;
+    padding: 20px 24px;
     border-radius: 16px;
-
     background: a.$color-secondary-gradient;
 
     &::before {
       content: '';
-
       position: absolute;
       right: 0;
-      bottom: calc(100% + 24px);
+      bottom: calc(100% + 16px);
       left: 0;
-
       height: 1px;
-
       background-color: a.$color-divider;
     }
   }
@@ -194,11 +150,8 @@
 
   &__specialist-title {
     display: block;
-
     margin-bottom: 4px;
-
     color: a.$color-primary;
-
     font-size: a.$font-size-body;
     line-height: a.$line-height-body;
     font-weight: a.$font-weight-bold;
@@ -206,124 +159,135 @@
 
   &__specialist-text {
     margin: 0;
-
     color: a.$color-gray-80;
-
     font-size: a.$font-size-caption-secondary;
     line-height: a.$line-height-caption-secondary;
   }
 
-  &__specialist-button {
+  &__specialist-action {
+    position: relative;
     flex-shrink: 0;
-
-    padding: 14px 24px;
-
-    border: 1px solid a.$color-optional;
+    max-width: 100%;
     border-radius: 10px;
-
-    color: a.$color-primary;
-    background: transparent;
-
-    font-family: inherit;
-    font-size: a.$font-size-button-medium;
-    line-height: a.$line-height-button-medium;
-    font-weight: a.$font-weight-button-medium;
-
-    cursor: pointer;
-
-    transition:
-            border-color a.$transition-default,
-            background-color a.$transition-default;
-
-    &:hover {
-      border-color: a.$color-primary;
-
-      background-color: rgba(a.$color-white, 0.12);
-    }
+    cursor: not-allowed;
 
     &:focus-visible {
       outline: 2px solid a.$color-primary;
       outline-offset: 3px;
     }
+
+    &:hover .contact-section__specialist-tooltip,
+    &:focus .contact-section__specialist-tooltip {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+
+  &__specialist-button {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: a.$color-primary;
+    background-color: a.$color-gray-0;
+    font-family: inherit;
+    font-size: a.$font-size-button-medium;
+    line-height: a.$line-height-button-medium;
+    font-weight: a.$font-weight-button-medium;
+    text-align: center;
+    overflow-wrap: anywhere;
+
+    &:disabled {
+      opacity: 1;
+      pointer-events: none;
+    }
+  }
+
+  &__specialist-tooltip {
+    position: absolute;
+    z-index: 1;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+
+    box-sizing: border-box;
+    width: max-content;
+    max-width: 100%;
+    padding: 6px 10px;
+    border-radius: 6px;
+
+    color: a.$color-white;
+    background-color: a.$color-primary;
+    font-size: a.$font-size-caption-third;
+    line-height: a.$line-height-caption-third;
+    text-align: center;
+
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
   }
 
   &__form-wrapper {
     width: 100%;
-    height: 100%;
-
-    padding: 32px 28px;
-
+    min-width: 0;
+    padding: 24px;
     border-radius: 20px;
-
     background-color: a.$color-white;
   }
 
   &__form-title {
     margin: 0;
-
     color: a.$color-primary;
-
     font-size: a.$font-size-h3;
-    line-height: 0.95;
+    line-height: 1.05;
     letter-spacing: a.$letter-spacing-h3;
     font-weight: a.$font-weight-h3;
-
     text-align: center;
   }
 
   &__form-description {
     max-width: 340px;
-
-    margin: 16px auto 28px;
-
+    margin: 12px auto 20px;
     color: a.$color-gray-60;
-
     font-size: a.$font-size-caption-secondary;
     line-height: a.$line-height-caption-secondary;
-
     text-align: center;
   }
 
   &__form {
     display: flex;
     flex-direction: column;
-
-    gap: 10px;
+    gap: 14px;
   }
 
-  &__field {
+  &__field,
+  &__form-footer {
     display: flex;
     flex-direction: column;
-
-    gap: 6px;
   }
 
   &__field-label {
+    margin-bottom: 6px;
     color: a.$color-primary;
-
     font-size: a.$font-size-caption-primary;
     line-height: a.$line-height-caption-primary;
     font-weight: a.$font-weight-caption-primary;
-
     transition: color a.$transition-default;
   }
 
   &__input {
+    box-sizing: border-box;
     width: 100%;
-    min-height: 52px;
-
-    padding: 13px 14px;
-
+    min-height: 48px;
+    padding: 10px 14px;
     border: 1px solid a.$color-gray-60;
     border-radius: 10px;
-
     color: a.$color-primary;
     background-color: a.$color-white;
-
     font: inherit;
-
     outline: none;
-
     transition:
             border-color a.$transition-default,
             box-shadow a.$transition-default;
@@ -334,7 +298,6 @@
 
     &:focus {
       border-color: a.$color-optional;
-
       box-shadow: 0 0 0 1px a.$color-optional;
     }
 
@@ -343,58 +306,45 @@
 
       &:focus {
         border-color: a.$color-error;
-
         box-shadow: 0 0 0 1px a.$color-error;
       }
     }
   }
 
   &__textarea {
-    min-height: 92px;
-
+    min-height: 82px;
     resize: vertical;
   }
 
+  &__error-collapse,
+  &__feedback-collapse {
+    overflow: hidden;
+  }
+
   &__error {
-    display: block;
-
-    min-height: 16px;
-
+    margin: 0;
+    padding-top: 6px;
     color: a.$color-error;
-
     font-size: a.$font-size-caption-third;
     line-height: 16px;
-
-    opacity: 0;
-    visibility: hidden;
-
-    transform: translateY(-4px);
-
-    transition:
-            opacity a.$transition-default,
-            transform a.$transition-default,
-            visibility a.$transition-default;
-
-    &--visible {
-      opacity: 1;
-      visibility: visible;
-
-      transform: translateY(0);
-    }
   }
 
   &__submit {
-    margin-top: 4px;
+    align-self: center;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  &__feedback {
+    margin: 0;
+    padding-top: 14px;
   }
 
   &__privacy {
-    margin: 0;
-
+    margin: 14px 0 0;
     color: a.$color-gray-60;
-
     font-size: a.$font-size-caption-third;
     line-height: a.$line-height-caption-third;
-
     text-align: center;
   }
 }
@@ -405,27 +355,17 @@
 
     &__container {
       grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
-
-      gap: 28px;
-
-      padding: 40px 28px 64px;
-    }
-
-    &__contacts {
-      gap: 22px;
-
-      padding-block: 12px 48px;
+      gap: 24px;
+      padding: 40px 28px 56px;
     }
 
     &__contact-grid {
       gap: 12px;
-
-      padding: 16px;
+      padding: 14px;
     }
 
     &__contact-item {
       gap: 10px;
-
       padding: 10px 12px;
     }
 
@@ -445,17 +385,15 @@
     }
 
     &__specialist-cta {
-      gap: 16px;
-
       padding: 18px 20px;
     }
 
     &__specialist-button {
-      padding: 12px 18px;
+      padding-inline: 16px;
     }
 
     &__form-wrapper {
-      padding: 28px 22px;
+      padding-inline: 20px;
     }
   }
 }
@@ -463,51 +401,34 @@
 @media (max-width: 1023px) {
   .contact-section {
     &__container {
-      grid-template-columns: 1fr;
-
+      grid-template-columns: minmax(0, 1fr);
       max-width: 640px;
-
-      gap: 36px;
-
+      gap: 32px;
       padding: 40px 32px 56px;
-    }
-
-    &__info {
-      height: auto;
     }
 
     &__section-index {
       display: flex;
       justify-content: center;
-
       width: 100%;
-
       margin-bottom: 14px;
     }
 
     &__title {
       margin-bottom: 24px;
-
       font-size: 38px;
-
       text-align: center;
     }
 
     &__contacts {
-      display: flex;
-      flex: initial;
-      flex-direction: column;
-      justify-content: initial;
-
       gap: 0;
-
       padding: 16px;
-
       border: 1px solid a.$color-border;
       border-radius: 18px;
     }
 
-    &__contact-group {
+    &__contact-group,
+    &__contact-grid {
       display: contents;
     }
 
@@ -515,25 +436,17 @@
       display: none;
     }
 
-    &__contact-grid {
-      display: contents;
-    }
-
     &__contact-item {
       gap: 12px;
-
       padding: 6px 0;
-
       border-color: transparent;
       border-radius: 0;
-
       background: transparent;
 
       &--link {
         &:hover,
         &:focus-visible {
           border-color: transparent;
-
           background: transparent;
         }
       }
@@ -555,14 +468,9 @@
     }
 
     &__specialist-cta {
-      display: flex;
       flex-direction: column;
       align-items: stretch;
-
-      gap: 16px;
-
-      margin-top: 28px;
-
+      margin-top: 24px;
       padding: 20px 18px;
 
       &::before {
@@ -571,8 +479,6 @@
     }
 
     &__specialist-content {
-      width: 100%;
-
       text-align: center;
     }
 
@@ -580,32 +486,18 @@
       margin-bottom: 6px;
     }
 
-    &__specialist-button {
+    &__specialist-action,
+    &__submit {
       width: 100%;
-
-      padding: 12px 16px;
     }
 
     &__form-wrapper {
-      height: auto;
-
       padding: 0;
-
       background: transparent;
     }
 
     &__form-title {
       font-size: 38px;
-    }
-
-    &__form-description {
-      max-width: 360px;
-
-      margin-bottom: 28px;
-    }
-
-    &__form {
-      gap: 10px;
     }
   }
 }
@@ -616,7 +508,6 @@
 
     &__container {
       max-width: none;
-
       padding: 32px 18px 48px;
     }
 
@@ -626,7 +517,7 @@
     }
 
     &__contacts {
-      padding: 16px 14px;
+      padding-inline: 14px;
     }
 
     &__contact-icon {
@@ -636,9 +527,6 @@
 
     &__specialist-cta {
       gap: 14px;
-
-      margin-top: 24px;
-
       padding: 18px 16px;
     }
 
@@ -653,25 +541,7 @@
     }
 
     &__specialist-button {
-      width: 100%;
-
-      padding: 12px 14px;
-    }
-
-    &__form-wrapper {
-      width: 100%;
-    }
-
-    &__input {
-      min-height: 48px;
-    }
-
-    &__textarea {
-      min-height: 82px;
-    }
-
-    &__error {
-      min-height: 16px;
+      padding-inline: 14px;
     }
   }
 }

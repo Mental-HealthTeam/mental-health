@@ -25,7 +25,8 @@
     "specialist": {
         "title": "Do you work in mental health?",
         "text": "We are looking for qualified and caring specialists to join our team.",
-        "button": "JOIN AS A SPECIALIST"
+        "button": "JOIN AS A SPECIALIST",
+        "comingSoon": "Coming soon"
     },
     "form": {
         "title": "Quick contact",

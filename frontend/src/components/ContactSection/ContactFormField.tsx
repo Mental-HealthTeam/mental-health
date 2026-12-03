@@ -1,3 +1,5 @@
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+
 import type { ContactFormFieldName } from './types'
 
 type Props = {
@@ -21,12 +23,17 @@ export const ContactFormField = ({
     autoComplete,
     onChange,
 }: Props) => {
+    const prefersReducedMotion = useReducedMotion()
     const fieldId = `contact-${name}`
     const errorId = `${fieldId}-error`
 
-    const fieldClassName = `contact-section__input ${
-        multiline ? 'contact-section__textarea' : ''
-    } ${error ? 'contact-section__input--error' : ''}`
+    const fieldClassName = [
+        'contact-section__input',
+        multiline && 'contact-section__textarea',
+        error && 'contact-section__input--error',
+    ]
+        .filter(Boolean)
+        .join(' ')
 
     return (
         <div className="contact-section__field">
@@ -60,15 +67,25 @@ export const ContactFormField = ({
                 />
             )}
 
-            <span
-                className={`contact-section__error ${
-                    error ? 'contact-section__error--visible' : ''
-                }`}
-                id={errorId}
-                aria-live="polite"
-            >
-                {error ?? ''}
-            </span>
+            <AnimatePresence initial={false}>
+                {error && (
+                    <motion.div
+                        key="field-error"
+                        className="contact-section__error-collapse"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{
+                            duration: prefersReducedMotion ? 0 : 0.18,
+                            ease: 'easeOut',
+                        }}
+                    >
+                        <p id={errorId} className="contact-section__error" role="alert">
+                            {error}
+                        </p>
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </div>
     )
 }
