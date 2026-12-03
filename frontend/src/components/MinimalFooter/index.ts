@@ -1,0 +1,1 @@
+export { MinimalFooter } from './MinimalFooter'

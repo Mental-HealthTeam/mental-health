@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router-dom'
 
 import { BookingSummaryCard } from '../../components/BookingSummaryCard'
-import { Footer } from '../../components/Footer'
 import { Header } from '../../components/Header'
 import { BackButton } from '../../components/UI/Buttons'
 import {
@@ -13,6 +12,7 @@ import {
 } from '../../services/psychologistsApi'
 
 import './SuccessPage.scss'
+import { MinimalFooter } from '../../components/MinimalFooter'
 
 const POLLING_INTERVAL = 3000
 
@@ -163,7 +163,7 @@ export const SuccessPage = () => {
                 </div>
             </main>
 
-            <Footer />
+            <MinimalFooter />
         </div>
     )
 }

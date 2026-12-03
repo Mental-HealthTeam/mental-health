@@ -9,6 +9,7 @@ import { BackButton } from '../../components/UI/Buttons'
 import { TimeSlot } from '../../components/UI/TimeSlot'
 
 import './SlotUnavailablePage.scss'
+import { MinimalFooter } from '../../components/MinimalFooter'
 
 type SlotUnavailableState = {
     psychologistId?: string
@@ -150,15 +151,7 @@ export const SlotUnavailablePage = () => {
                 </Container>
             </main>
 
-            <footer className="slot-unavailable-page__footer">
-                <Container>
-                    <p className="slot-unavailable-page__copyright">
-                        {t('slotUnavailablePage.copyright', {
-                            year: new Date().getFullYear(),
-                        })}
-                    </p>
-                </Container>
-            </footer>
+            <MinimalFooter />
         </div>
     )
 }
