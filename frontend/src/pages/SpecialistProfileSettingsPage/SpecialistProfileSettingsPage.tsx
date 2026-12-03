@@ -37,7 +37,10 @@ const getInitialValues = (specialist: SpecialistProfile): SpecialistProfileValue
     price_per_hour: specialist.price_per_hour?.toString() ?? '',
     approach: specialist.bio.approach ?? '',
     about: specialist.bio.about ?? '',
-    certificates: specialist.certificates ?? [],
+    certificates: [
+        ...(specialist.certificates ?? []),
+        ...(specialist.certificates_eng ?? []),
+    ],
     topics: specialist.topics ?? [],
 })
 
