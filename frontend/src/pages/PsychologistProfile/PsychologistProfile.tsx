@@ -1,12 +1,11 @@
 import { skipToken } from '@reduxjs/toolkit/query'
 import { motion, useReducedMotion } from 'framer-motion'
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useParams } from 'react-router-dom'
+import { useLocation, useParams } from 'react-router-dom'
 
 import { useAppDispatch } from '../../app/hooks'
 import { setSpecialistProfile } from '../../app/store/slices/specialistProfileSlice'
-
 import { AiChat } from '../../components/AiChat'
 import { BookingModalButton } from '../../components/Booking/BookingModalButton'
 import { PendingBookingButton } from '../../components/Booking/PendingBookingButton'
@@ -18,20 +17,24 @@ import { ProfileTabsSkeleton } from '../../components/specialist/ProfileTabs/Pro
 import { SpecialistProfileCard } from '../../components/specialist/SpecialistProfileCard'
 import { BackButton } from '../../components/UI/Buttons'
 import { Skeleton } from '../../components/UI/Skeleton'
-
+import { specialistNavigationItems } from '../../constants/navigation'
 import { useGetPsychologistByIdQuery } from '../../services/psychologistsApi'
+import { useGetPsychologistReviewsQuery } from '../../services/reviewsApi'
+import { trackEvent, type SelectionSource } from '../../utils/analytics'
 
 import './PsychologistProfile.scss'
-import { specialistNavigationItems } from '../../constants/navigation'
-import { useGetPsychologistReviewsQuery } from '../../services/reviewsApi'
 
 export const PsychologistProfile = () => {
     const { t, i18n } = useTranslation(['specialistProfile', 'common', 'errors'])
     const { id } = useParams()
+    const location = useLocation()
     const dispatch = useAppDispatch()
     const prefersReducedMotion = useReducedMotion()
-    const lang: 'uk' | 'en' = i18n.resolvedLanguage?.startsWith('en') ? 'en' : 'uk'
+    const lastTrackedView = useRef<string | null>(null)
 
+    const lang: 'uk' | 'en' = i18n.resolvedLanguage?.startsWith('en') ? 'en' : 'uk'
+    const selectionSource: SelectionSource =
+        location.state?.selectionSource === 'ai' ? 'ai' : 'manual'
     const profileArgs = id ? { id, lang } : skipToken
 
     const { currentData, data, isFetching } = useGetPsychologistByIdQuery(profileArgs, {
@@ -45,12 +48,13 @@ export const PsychologistProfile = () => {
         isFetching: reviewsFetching,
         isError: reviewsError,
         refetch,
-    } = useGetPsychologistReviewsQuery(id ? { id, lang } : skipToken)
+    } = useGetPsychologistReviewsQuery(profileArgs)
 
     const reviewsLoading = reviewsFetching && !reviewsData
 
     const latestProfile = currentData ?? data
     const profile = latestProfile?.psychologist_id === id ? latestProfile : undefined
+    const psychologistId = profile?.psychologist_id
     const isProfileLoading = isFetching && !profile
     const isLanguageLoading = Boolean(profile) && isFetching && !currentData
 
@@ -63,6 +67,26 @@ export const PsychologistProfile = () => {
             dispatch(setSpecialistProfile(profile))
         }
     }, [dispatch, profile])
+
+    useEffect(() => {
+        if (!psychologistId) {
+            return
+        }
+
+        const viewKey = `${location.key}:${psychologistId}`
+
+        if (lastTrackedView.current === viewKey) {
+            return
+        }
+
+        lastTrackedView.current = viewKey
+
+        trackEvent({
+            event: 'psychologist_card_viewed',
+            psychologist_id: psychologistId,
+            selection_source: selectionSource,
+        })
+    }, [location.key, psychologistId, selectionSource])
 
     const renderContent = () => {
         if (isProfileLoading) {
@@ -107,6 +131,7 @@ export const PsychologistProfile = () => {
                                 <BookingModalButton
                                     specialist={profile}
                                     slots={profile.mock_slots}
+                                    selectionSource={selectionSource}
                                 />
                                 <PendingBookingButton psychologistId={profile.psychologist_id} />
                             </>

@@ -4,10 +4,11 @@ import { SectionIndex } from '../UI/SectionIndex'
 
 import { ContactItem } from './ContactItem'
 import { CONTACT_GROUPS } from './contactData'
+import { useId } from 'react'
 
 export const ContactInfo = () => {
     const { t } = useTranslation('contact')
-
+    const specialistHintId = useId()
     return (
         <div className="contact-section__info">
             <SectionIndex index={7} className="contact-section__section-index" />
@@ -44,9 +45,23 @@ export const ContactInfo = () => {
                     <p className="contact-section__specialist-text">{t('specialist.text')}</p>
                 </div>
 
-                <button className="contact-section__specialist-button" type="button">
-                    {t('specialist.button')}
-                </button>
+                <div
+                    className="contact-section__specialist-action"
+                    tabIndex={0}
+                    aria-describedby={specialistHintId}
+                >
+                    <button className="contact-section__specialist-button" type="button" disabled>
+                        {t('specialist.button')}
+                    </button>
+
+                    <span
+                        id={specialistHintId}
+                        className="contact-section__specialist-tooltip"
+                        role="tooltip"
+                    >
+                        {t('specialist.comingSoon')}
+                    </span>
+                </div>
             </div>
         </div>
     )

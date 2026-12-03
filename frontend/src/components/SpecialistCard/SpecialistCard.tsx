@@ -3,16 +3,19 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 
 import type { Psychologist } from '../../types/psychologist'
+import type { SelectionSource } from '../../utils/analytics'
+
 import { BookingModalButton } from '../Booking/BookingModalButton'
+import { InfoTile } from '../InfoTile'
+import { SpecialistIdentity } from '../SpecialistIdentity'
 import { OutlineButton } from '../UI/Buttons'
 import { AwardIcon, MoneyIcon } from '../UI/Icons'
 
 import './SpecialistCard.scss'
-import { InfoTile } from '../InfoTile'
-import { SpecialistIdentity } from '../SpecialistIdentity'
 
 type Props = Omit<Psychologist, 'methods'> & {
     variant?: 'default' | 'compact'
+    selectionSource?: SelectionSource
     className?: string
 }
 
@@ -26,6 +29,7 @@ export const SpecialistCard = ({
     topics,
     mock_slots: timeSlots,
     variant = 'default',
+    selectionSource = 'manual',
     className,
 }: Props) => {
     const { t } = useTranslation(['psychologists', 'symptoms'])
@@ -35,6 +39,12 @@ export const SpecialistCard = ({
     const formattedPrice = new Intl.NumberFormat('uk-UA', {
         maximumFractionDigits: 0,
     }).format(Number(price))
+
+    const handleViewProfile = () => {
+        navigate(`/psychologist-profile/${id}`, {
+            state: { selectionSource },
+        })
+    }
 
     return (
         <article
@@ -91,13 +101,14 @@ export const SpecialistCard = ({
                         session_minutes: sessionMinutes,
                     }}
                     slots={Array.isArray(timeSlots) ? timeSlots : []}
+                    selectionSource={selectionSource}
                 />
 
                 <OutlineButton
                     className="specialist-card__profile-button"
                     variant="secondary"
                     fullWidth
-                    onClick={() => navigate(`/psychologist-profile/${id}`)}
+                    onClick={handleViewProfile}
                 >
                     {t('psychologists:card.viewProfile')}
                 </OutlineButton>

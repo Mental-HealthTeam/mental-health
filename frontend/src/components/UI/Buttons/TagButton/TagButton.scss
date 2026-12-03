@@ -15,7 +15,7 @@
   border: 1px solid var(--tag-color);
 
   color: var(--tag-color);
-  background-color: a.$color-background;
+  background-color: transparent;
 
   font: inherit;
   font-weight: 600;
@@ -84,7 +84,7 @@
 
   &--reverse.tag-button--selected {
     color: var(--tag-color);
-    background-color: a.$color-background;
+    background-color: transparent;
   }
 
   @media (hover: hover) {
@@ -108,7 +108,7 @@
     border-color: var(--tag-color);
 
     color: var(--tag-color);
-    background-color: a.$color-background;
+    background-color: transparent;
   }
 
   &:focus-visible {
@@ -120,7 +120,7 @@
     border-color: a.$color-gray-40;
 
     color: a.$color-gray-40;
-    background-color: a.$color-background;
+    background-color: transparent;
 
     cursor: not-allowed;
   }

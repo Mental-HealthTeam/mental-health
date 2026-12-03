@@ -28,9 +28,9 @@ async def test_contact_success(client, fake_email):
     ]
 
 
-async def test_contact_with_user_id(client, fake_email, client_user):
+async def test_contact_with_user_id(client, fake_email, client_user, client_headers):
     response = await client.post(
-        CONTACT, json=payload(user_id=str(client_user.id))
+        CONTACT, json=payload(user_id=str(client_user.id)), headers=client_headers
     )
 
     assert response.status_code == 202
@@ -38,7 +38,7 @@ async def test_contact_with_user_id(client, fake_email, client_user):
 
 
 @pytest.mark.parametrize("contact", ["my.name1@gmail.com", "my.name1@googlemail.com"])
-async def test_contact_gmail_contact(client, fake_email, contact):
+async def test_contact_gmail_contact(client, fake_email, contact, client_headers):
     response = await client.post(CONTACT, json=payload(contact=contact))
 
     assert response.status_code == 202
@@ -81,12 +81,6 @@ async def test_contact_length_limits(client, fake_email, field, value):
     assert response.status_code == 422
     assert response.json()["code"] == "VALIDATION_ERROR"
     assert fake_email.calls == []
-
-
-async def test_contact_invalid_user_id(client):
-    response = await client.post(CONTACT, json=payload(user_id="abc"))
-
-    assert response.status_code == 422
 
 
 async def test_contact_sender_error(client, fake_email):

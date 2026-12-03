@@ -9,6 +9,7 @@ import { PaymentCancelContent } from '../../components/PaymentCancel'
 import { usePaymentCancel } from './hooks/usePaymentCancel'
 
 import './PaymentCancelPage.scss'
+import { MinimalFooter } from '../../components/MinimalFooter'
 
 export const PaymentCancelPage = () => {
     const { t } = useTranslation('paymentCancel')
@@ -25,7 +26,7 @@ export const PaymentCancelPage = () => {
                     <PaymentCancelContent {...paymentCancel} />
                 </Container>
             </main>
-
+            <MinimalFooter />
             <PageLoadingOverlay
                 open={paymentCancel.isPaymentLoading}
                 message={t('states.redirecting')}

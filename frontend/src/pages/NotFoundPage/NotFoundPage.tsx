@@ -7,6 +7,7 @@ import { Header } from '../../components/Header'
 import { BackButton } from '../../components/UI/Buttons'
 
 import './NotFoundPage.scss'
+import { MinimalFooter } from '../../components/MinimalFooter'
 
 export const NotFoundPage = () => {
     const { t } = useTranslation('errors')
@@ -54,15 +55,7 @@ export const NotFoundPage = () => {
                 </Container>
             </main>
 
-            <footer className="not-found-page__footer">
-                <Container>
-                    <p>
-                        {t('notFoundPage.copyright', {
-                            year: new Date().getFullYear(),
-                        })}
-                    </p>
-                </Container>
-            </footer>
+            <MinimalFooter />
         </div>
     )
 }

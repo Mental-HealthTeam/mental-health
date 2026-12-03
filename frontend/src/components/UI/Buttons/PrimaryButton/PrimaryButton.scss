@@ -14,10 +14,11 @@
 
   background: a.$color-secondary-gradient;
   color: a.$color-text-primary;
-  font-family: a.$font-family-primary;
+  font-family: 'Manrope', Arial, sans-serif;
   font-size: 16px;
-  font-weight: a.$font-weight-extrabold;
+  font-weight: 800;
   line-height: 1.35;
+  letter-spacing: -0.02em;
 
   cursor: pointer;
 

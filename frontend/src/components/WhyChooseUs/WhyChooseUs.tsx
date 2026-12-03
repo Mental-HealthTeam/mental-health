@@ -1,8 +1,5 @@
 import { useTranslation } from 'react-i18next'
 
-import handshakeImage from '../../assets/images/why-choose-us/handshake.png'
-import womanImage from '../../assets/images/why-choose-us/woman.png'
-
 import { whyChooseUs } from '../../constants/whyChooseUs'
 import { useAppDispatch } from '../../app/hooks'
 import { openAiChat } from '../../app/store/slices/aiChatSlice'
@@ -29,35 +26,14 @@ export const WhyChooseUs = () => {
                 <div className="why-choose-platform__content">
                     <div className="why-choose-platform__intro">
                         <h2 className="why-choose-platform__title">
-                            <span className="why-choose-platform__title-row">
-                                <img
-                                    className="why-choose-platform__title-image why-choose-platform__title-image--handshake"
-                                    src={handshakeImage}
-                                    alt=""
-                                    aria-hidden="true"
-                                />
-
-                                <span>{t('titleStart')}</span>
-                            </span>
-
-                            <span className="why-choose-platform__title-row">
-                                {t('titleBrand')}
-                            </span>
-
-                            <span className="why-choose-platform__title-row">
-                                <span>{t('titleHealth')}</span>
-
-                                <img
-                                    className="why-choose-platform__title-image why-choose-platform__title-image--woman"
-                                    src={womanImage}
-                                    alt=""
-                                    aria-hidden="true"
-                                />
-
-                                <span>?</span>
-                            </span>
+                            {t('titleStart')}{' '}
+                            <br className="why-choose-platform__title-break--desktop" />
+                            {t('titleChoose')}{' '}
+                            <br className="why-choose-platform__title-break--stacked" />
+                            {t('titleBrand')}{' '}
+                            <br className="why-choose-platform__title-break--desktop" />
+                            {t('titleHealth')}
                         </h2>
-
                         <p className="why-choose-platform__description">{t('description')}</p>
 
                         <PrimaryButton
