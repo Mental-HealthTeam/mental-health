@@ -1,7 +1,7 @@
+import classNames from 'classnames'
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import classNames from 'classnames'
 
 import type { Psychologist } from '../../types/psychologist'
 
@@ -15,6 +15,7 @@ type Props = Pick<
     Psychologist,
     'psychologist_id' | 'full_name' | 'avatar_url' | 'experience_years' | 'price_per_hour'
 > & {
+    session_minutes?: number
     selected_time: string
     is_verified: boolean
     className?: string
@@ -31,6 +32,7 @@ export const BookingSummaryCard = ({
     avatar_url: avatar,
     experience_years: experience,
     price_per_hour: price,
+    session_minutes: sessionMinutes = 50,
     selected_time: selectedTime,
     is_verified: isVerified,
     className,
@@ -134,7 +136,9 @@ export const BookingSummaryCard = ({
 
                     <div className="booking-summary-card__stat-content">
                         <span className="booking-summary-card__stat-label">
-                            {t('psychologists:card.sessionDuration')}
+                            {t('psychologists:card.sessionDuration', {
+                                minutes: sessionMinutes,
+                            })}
                         </span>
 
                         <strong className="booking-summary-card__stat-value">

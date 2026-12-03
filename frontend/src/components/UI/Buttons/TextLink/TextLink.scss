@@ -1,0 +1,25 @@
+@use '../../../../styles/abstracts' as a;
+
+.text-link {
+  display: inline-block;
+
+  color: a.$color-optional;
+  font-size: a.$font-size-body;
+  line-height: a.$line-height-body;
+  letter-spacing: a.$letter-spacing-body;
+  font-weight: a.$font-weight-body-extrabold;
+  text-decoration: none;
+
+  border-bottom: 2px solid currentColor;
+  cursor: pointer;
+  transition: color a.$transition-default;
+
+  &:hover {
+    color: a.$color-primary;
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}

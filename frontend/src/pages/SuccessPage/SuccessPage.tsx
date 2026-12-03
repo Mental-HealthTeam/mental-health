@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router-dom'
 
 import { BookingSummaryCard } from '../../components/BookingSummaryCard'
-import { Footer } from '../../components/Footer'
 import { Header } from '../../components/Header'
 import { BackButton } from '../../components/UI/Buttons'
 import {
@@ -13,6 +12,7 @@ import {
 } from '../../services/psychologistsApi'
 
 import './SuccessPage.scss'
+import { MinimalFooter } from '../../components/MinimalFooter'
 
 const POLLING_INTERVAL = 3000
 
@@ -92,7 +92,7 @@ export const SuccessPage = () => {
 
     return (
         <div className="success-page">
-            <Header variant={'page'} />
+            <Header variant="page" />
 
             <main className="success-page__main" aria-busy={isLoading}>
                 <div className="success-page__container">
@@ -132,6 +132,7 @@ export const SuccessPage = () => {
                                     avatar_url={booking.psychologist.avatar_url}
                                     experience_years={psychologist.experience_years}
                                     price_per_hour={booking.price}
+                                    session_minutes={psychologist.session_minutes}
                                     selected_time={booking.selected_time}
                                     is_verified={
                                         'is_verified' in booking.psychologist &&
@@ -162,7 +163,7 @@ export const SuccessPage = () => {
                 </div>
             </main>
 
-            <Footer />
+            <MinimalFooter />
         </div>
     )
 }

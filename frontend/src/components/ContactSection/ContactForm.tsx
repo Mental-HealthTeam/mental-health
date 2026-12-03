@@ -1,3 +1,4 @@
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { type FormEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -25,6 +26,7 @@ const INITIAL_VALUES: ContactFormValues = {
 
 export const ContactForm = () => {
     const { t } = useTranslation('contact')
+    const prefersReducedMotion = useReducedMotion()
     const [sendContactRequest, { isLoading, isSuccess, isError, reset }] =
         useSendContactRequestMutation()
     const submittingRef = useRef(false)
@@ -111,20 +113,42 @@ export const ContactForm = () => {
                     />
                 ))}
 
-                <PrimaryButton
-                    className="contact-section__submit"
-                    type="submit"
-                    disabled={isLoading}
-                    fullWidth
-                    endIcon={<ArrowIcon />}
-                >
-                    {t(isLoading ? 'form.submitting' : 'form.submit')}
-                </PrimaryButton>
+                <div className="contact-section__form-footer">
+                    <PrimaryButton
+                        className="contact-section__submit"
+                        type="submit"
+                        disabled={isLoading}
+                        fullWidth
+                        endIcon={<ArrowIcon />}
+                    >
+                        {t(isLoading ? 'form.submitting' : 'form.submit')}
+                    </PrimaryButton>
 
-                {isSuccess && <p role="status">{t('form.submitSuccess')}</p>}
-                {isError && <p role="alert">{t('form.submitError')}</p>}
+                    <AnimatePresence initial={false}>
+                        {(isSuccess || isError) && (
+                            <motion.div
+                                key="submit-feedback"
+                                className="contact-section__feedback-collapse"
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: 'auto', opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{
+                                    duration: prefersReducedMotion ? 0 : 0.18,
+                                    ease: 'easeOut',
+                                }}
+                            >
+                                <p
+                                    className="contact-section__feedback"
+                                    role={isError ? 'alert' : 'status'}
+                                >
+                                    {t(isError ? 'form.submitError' : 'form.submitSuccess')}
+                                </p>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
 
-                <p className="contact-section__privacy">{t('form.privacy')}</p>
+                    <p className="contact-section__privacy">{t('form.privacy')}</p>
+                </div>
             </form>
         </div>
     )
