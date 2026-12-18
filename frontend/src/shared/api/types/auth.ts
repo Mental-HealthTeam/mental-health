@@ -1,4 +1,4 @@
-import type { SymptomCode } from './psychologist'
+import type { SymptomCode } from '../../../entities/specialist/modal/psychologist.ts'
 
 export type Role = 'client' | 'psychologist' | 'admin'
 

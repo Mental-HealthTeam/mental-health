@@ -6,7 +6,7 @@ import type {
     FetchBaseQueryError,
 } from '@reduxjs/toolkit/query/react'
 
-import { sessionExpired, sessionRestored } from '../app/store/slices/authSlice'
+import { sessionExpired, sessionRestored } from '../../app/store/slices/authSlice.ts'
 
 const baseQuery = fetchBaseQuery({
     baseUrl: '/api',

@@ -1,4 +1,4 @@
-import type { SymptomCode } from "./psychologist"
+import type { SymptomCode } from '../../../entities/specialist/modal/psychologist.ts'
 
 export type BookingStatus =
     'pending' | 'confirmed' | 'declined' | 'cancelled' | 'completed' | 'disputed'
@@ -64,4 +64,3 @@ export type PsychologistSessionsResponse = {
 }
 
 export type SessionItem = SessionBooking | SessionPsychologistBooking | AvailableSlot
-

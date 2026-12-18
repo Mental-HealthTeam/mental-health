@@ -1,6 +1,6 @@
-import { authApi } from './authApi'
-import type { UserProfile } from '../types/auth'
-import type { SessionsResponse } from '../types/session'
+import { authApi } from '../../../shared/api/authApi.ts'
+import type { UserProfile } from '../../../shared/api/types/auth.ts'
+import type { SessionsResponse } from '../../../shared/api/types/session.ts'
 
 const sessionUrls = {
     all: '/user/sessions',

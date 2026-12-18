@@ -1,4 +1,4 @@
-import type { SymptomCode } from './psychologist'
+import type { SymptomCode } from './psychologist.ts'
 
 export type Language = 'uk' | 'en'
 export type Rating = 1 | 2 | 3 | 4 | 5

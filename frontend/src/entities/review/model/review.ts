@@ -1,4 +1,4 @@
-import type { Rating } from "./specialist"
+import type { Rating } from '../../specialist/modal/specialist.ts'
 
 export type FeaturedReview = {
     psychologist_id: string

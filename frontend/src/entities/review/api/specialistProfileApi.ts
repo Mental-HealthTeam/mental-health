@@ -1,6 +1,14 @@
-import { authApi } from './authApi'
-import type { SpecialistMe, SpecialistProfile, UpdateProfileBody } from '../types/specialist'
-import type { AvailableSlot, PsychologistSessionsResponse, SessionItem } from '../types/session'
+import { authApi } from '../../../shared/api/authApi.ts'
+import type {
+    SpecialistMe,
+    SpecialistProfile,
+    UpdateProfileBody,
+} from '../../specialist/modal/specialist.ts'
+import type {
+    AvailableSlot,
+    PsychologistSessionsResponse,
+    SessionItem,
+} from '../../../shared/api/types/session.ts'
 
 export const specialistProfileApi = authApi.injectEndpoints({
     endpoints: (builder) => ({

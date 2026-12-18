@@ -1,10 +1,10 @@
 import { createApi } from '@reduxjs/toolkit/query/react'
-import { baseQueryWithReauth } from './baseQueryWithReauth'
+import { baseQueryWithReauth } from '../../../shared/api/baseQueryWithReauth.ts'
 import type {
     FeaturedReview,
     GetPsychologistReviewsParams,
     PsychologistReviewsResponse,
-} from '../types/review'
+} from '../../review/model/review.ts'
 
 export const FEATURED_REVIEWS_LIMIT = 10
 export const PSYCHOLOGIST_REVIEWS_LIMIT = 10
