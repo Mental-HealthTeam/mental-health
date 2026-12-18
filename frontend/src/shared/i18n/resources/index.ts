@@ -1,5 +1,5 @@
-import { ukResources } from './uk'
-import { enResources } from './en'
+import { ukResources } from './uk.ts'
+import { enResources } from './en.ts'
 
 export const resources = {
     uk: ukResources,

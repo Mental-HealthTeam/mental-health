@@ -1,4 +1,4 @@
-import { DEFAULT_LANGUAGE, LANGUAGES, type Language } from './constants'
+import { DEFAULT_LANGUAGE, LANGUAGES, type Language } from './constants.ts'
 
 const LANGUAGE_COOKIE = 'language'
 
