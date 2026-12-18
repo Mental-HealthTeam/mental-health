@@ -1,14 +1,15 @@
-import { Footer } from '../../components/Footer'
-import { Header } from '../../components/Header'
-import { Hero } from '../../components/Hero'
-import { WhyChooseUs } from '../../components/WhyChooseUs'
-import './Home.scss'
-import { SpecialistsSection } from '../../components/SpecialistsSection'
-import { AiChat } from '../../components/AiChat'
-import { WhyUs } from '../../components/WhyUs'
-import { ReviewsSection } from '../../components/ReviewsSection'
-import { ContactSection } from '../../components/ContactSection'
-import { FaqSection } from '../../components/FaqSection'
+import { Footer } from '@/widgets/footer'
+import { Header } from '@/widgets/header'
+import { AiChat } from '@/widgets/ai-chat'
+import { ContactSection } from './ui/ContactSection/ContactSection'
+import { Hero } from './ui/Hero/Hero'
+
+import { SpecialistsSection } from './ui/SpecialistsSection/SpecialistsSection'
+
+import { ReviewsSection } from './ui/ReviewsSection/ReviewsSection'
+import { FaqSection } from './ui/FaqSection/FaqSection'
+import { WhyChooseUs } from '@/pages/Home/ui/WhyChooseUs/WhyChooseUs.tsx'
+import { WhyUs } from '@/pages/Home/ui/WhyUs/WhyUs.tsx'
 
 export const Home = () => {
     return (
@@ -33,7 +34,7 @@ export const Home = () => {
                 <section id="reviews">
                     <ReviewsSection />
                 </section>
-        
+
                 <FaqSection />
 
                 <section id="contact">
