@@ -1,1 +1,0 @@
-export { InfoTile } from './InfoTile'
