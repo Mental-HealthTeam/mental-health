@@ -1,13 +1,13 @@
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 
-import { useAppSelector } from '../../app/hooks'
-import { Container } from '../../components/Container'
-import { LoginForm } from '../../components/LoginForm'
-import { BackButton } from '../../components/UI/Buttons'
-import { useMeQuery } from '../../services/authApi'
-import type { Role } from '../../types/auth'
+import { useAppSelector } from '@/app/hooks.ts'
+import { Container } from '@/shared/ui/Container'
+import { BackButton } from '@/shared/ui/Buttons'
+import { useMeQuery } from '@/shared/api/authApi.ts'
+import type { Role } from '@/shared/api/types/auth.ts'
 
 import './SignIn.scss'
+import { LoginForm } from './ui/LoginForm'
 
 type SignInState = {
     from?: string

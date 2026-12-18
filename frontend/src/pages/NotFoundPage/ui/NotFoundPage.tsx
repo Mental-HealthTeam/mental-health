@@ -1,13 +1,13 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
-import umbrellaImage from '../../assets/images/errors/umbrella.png'
-import { Container } from '../../components/Container'
-import { Header } from '../../components/Header'
-import { BackButton } from '../../components/UI/Buttons'
+import umbrellaImage from '../../../assets/images/errors/umbrella.png'
+import { Container } from '@/shared/ui/Container'
+import { Header } from '@/widgets/header'
+import { BackButton } from '@/shared/ui/Buttons'
 
 import './NotFoundPage.scss'
-import { MinimalFooter } from '../../components/MinimalFooter'
+import { MinimalFooter } from '@/widgets/footer'
 
 export const NotFoundPage = () => {
     const { t } = useTranslation('errors')

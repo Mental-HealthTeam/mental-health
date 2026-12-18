@@ -2,14 +2,14 @@ import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'react-router-dom'
 
-import hourglassImage from '../../assets/images/errors/hourglass.png'
-import { Container } from '../../components/Container'
-import { Header } from '../../components/Header'
-import { BackButton } from '../../components/UI/Buttons'
-import { TimeSlot } from '../../components/UI/TimeSlot'
+import hourglassImage from '../../../assets/images/errors/hourglass.png'
+import { Container } from '@/shared/ui/Container'
+import { Header } from '@/widgets/header'
+import { BackButton } from '@/shared/ui/Buttons'
+import { TimeSlot } from '@/shared/ui/TimeSlot'
 
 import './SlotUnavailablePage.scss'
-import { MinimalFooter } from '../../components/MinimalFooter'
+import { MinimalFooter } from '@/widgets/footer'
 
 type SlotUnavailableState = {
     psychologistId?: string

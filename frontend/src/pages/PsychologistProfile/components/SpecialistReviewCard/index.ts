@@ -1,1 +1,0 @@
-export { SpecialistReviewCard } from './SpecialistReviewCard'

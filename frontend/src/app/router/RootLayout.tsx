@@ -1,7 +1,7 @@
 import { Outlet } from 'react-router-dom'
 
-import { PageTransition } from '../components/UI/PageTransition'
-import { BookingModalProvider } from '../providers/BookingModalProvider'
+import { PageTransition } from '@/shared/ui/PageTransition'
+import { BookingModalProvider } from '@/features/book-session'
 
 export const RootLayout = () => (
     <BookingModalProvider>

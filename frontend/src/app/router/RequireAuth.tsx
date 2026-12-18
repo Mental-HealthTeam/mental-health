@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 
-import { OutlineButton } from '../components/UI/Buttons'
-import { PageLoadingOverlay } from '../components/UI/PageLoadingOverlay'
-import { useRequireAuth } from '../hooks/useRequireAuth'
+import { OutlineButton } from '@/shared/ui/Buttons'
+import { PageLoadingOverlay } from '@/shared/ui/PageLoadingOverlay'
+import { useRequireAuth } from './useRequireAuth.ts'
 
 export const RequireAuth = () => {
     const auth = useRequireAuth()

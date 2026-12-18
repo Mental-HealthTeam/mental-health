@@ -1,5 +1,8 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
-import type { SpecialistProfile, SpecialistReview } from '../../../types/specialist'
+import type {
+    SpecialistProfile,
+    SpecialistReview,
+} from '../../../entities/specialist/modal/specialist.ts'
 
 export type ReviewCategory = 'anxiety' | 'stress' | 'relationships' | 'depression' | 'self-esteem'
 

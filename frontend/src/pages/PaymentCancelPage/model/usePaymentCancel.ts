@@ -6,9 +6,9 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import {
     useCreateCheckoutMutation,
     useGetBookingRetryInfoQuery,
-} from '../../../services/bookingsApi'
+} from '@/features/book-session/api/bookingsApi.ts'
 
-import { isExpiredCheckoutError } from '../utils/isExpiredCheckoutError'
+import { isExpiredCheckoutError } from './isExpiredCheckoutError.ts'
 
 const PAYMENT_SAFETY_WINDOW_MS = 2 * 60 * 1000
 const BOOKING_POLLING_INTERVAL_MS = 10 * 1000

@@ -1,7 +1,7 @@
-@use '../../styles/abstracts' as a;
-@use '../../styles/components/error-pages' as e;
+@use '../../../styles/abstracts/index' as a;
+@use '../../../styles/components/error-pages' as e;
 
-.not-found-page {
+.slot-unavailable-page {
   display: flex;
   flex-direction: column;
 
@@ -34,7 +34,7 @@
     display: inline-flex;
     align-self: flex-start;
 
-    margin-top: e.$not-found-back-margin-top;
+    margin-top: e.$slot-unavailable-back-margin-top;
   }
 
   &__content {
@@ -44,8 +44,8 @@
 
     width: 100%;
     min-width: 0;
-    margin-top: e.$not-found-content-margin-top;
-    padding-bottom: e.$not-found-content-padding-bottom;
+    margin-top: e.$slot-unavailable-content-margin-top;
+    padding-bottom: e.$slot-unavailable-content-padding-bottom;
 
     text-align: center;
   }
@@ -54,7 +54,6 @@
     max-width: 100%;
     margin: 0;
 
-    font-family: a.$font-family-primary;
     font-size: a.$font-size-h4;
     line-height: a.$line-height-h4;
     letter-spacing: a.$letter-spacing-h4;
@@ -64,8 +63,8 @@
   }
 
   &__description {
-    max-width: e.$not-found-description-max-width;
-    margin: e.$not-found-description-margin-top 0 0;
+    max-width: e.$slot-unavailable-description-max-width;
+    margin: e.$slot-unavailable-description-margin-top 0 0;
 
     color: a.$color-text-muted;
 
@@ -80,10 +79,10 @@
   &__image {
     display: block;
 
-    width: e.$not-found-image-width;
+    width: e.$slot-unavailable-image-width;
     max-width: 100%;
     height: auto;
-    margin-top: e.$not-found-image-margin-top;
+    margin-top: e.$slot-unavailable-image-margin-top;
 
     object-fit: contain;
   }
@@ -92,53 +91,31 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: e.$not-found-actions-gap;
+    gap: e.$slot-unavailable-actions-gap;
 
     width: 100%;
-    margin-top: e.$not-found-actions-margin-top;
+    margin-top: e.$slot-unavailable-actions-margin-top;
   }
 
-  &__specialists-link {
-    display: inline-flex;
+  &__slot {
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: e.$not-found-button-gap;
-
-    box-sizing: border-box;
+    gap: e.$slot-unavailable-slot-gap;
 
     max-width: 100%;
-    min-height: e.$not-found-button-min-height;
-    padding: e.$not-found-button-padding;
-
-    border-radius: e.$not-found-button-radius;
-
-    background: a.$color-secondary-gradient;
-    color: a.$color-text-primary;
-
-    font-family: a.$font-family-primary;
-    font-size: a.$font-size-button-large;
-    line-height: a.$line-height-button-large;
-    letter-spacing: a.$letter-spacing-button-large;
-    font-weight: a.$font-weight-button-large;
-
-    text-decoration: none;
-    overflow-wrap: anywhere;
-
-    &:hover {
-      background: a.$color-tertiary-gradient;
-    }
-
-    &:focus-visible {
-      outline: e.$not-found-focus-outline-width solid a.$color-optional;
-      outline-offset: e.$not-found-focus-outline-offset;
-    }
-
-    span {
-      flex-shrink: 0;
-    }
   }
 
-  &__home-link {
+  &__slot-title {
+    margin: 0;
+
+    font-size: a.$font-size-body;
+    line-height: a.$line-height-body;
+    letter-spacing: a.$letter-spacing-body;
+    font-weight: a.$font-weight-body;
+  }
+
+  &__time-link {
     max-width: 100%;
 
     color: a.$color-optional;
@@ -168,7 +145,7 @@
   &__footer {
     flex-shrink: 0;
 
-    padding-block: 16px 12px;
+    padding-block: e.$slot-unavailable-footer-padding-block;
 
     color: a.$color-text-muted;
 
@@ -186,14 +163,14 @@
 }
 
 @media (max-width: e.$not-found-mobile-breakpoint) {
-  .not-found-page {
+  .slot-unavailable-page {
     &__content {
-      margin-top: e.$not-found-content-margin-top-mobile;
-      padding-bottom: e.$not-found-content-padding-bottom-mobile;
+      margin-top: e.$slot-unavailable-content-margin-top-mobile;
+      padding-bottom: e.$slot-unavailable-content-padding-bottom-mobile;
     }
 
     &__description {
-      max-width: e.$not-found-description-max-width-mobile;
+      max-width: e.$slot-unavailable-description-max-width-mobile;
 
       font-size: a.$font-size-caption-secondary;
       line-height: a.$line-height-caption-secondary;
@@ -202,15 +179,21 @@
     }
 
     &__image {
-      margin-top: e.$not-found-image-margin-top-mobile;
+      margin-top: e.$slot-unavailable-image-margin-top-mobile;
     }
 
     &__actions {
-      margin-top: e.$not-found-actions-margin-top-mobile;
+      margin-top: e.$slot-unavailable-actions-margin-top-mobile;
     }
 
-    &__specialists-link,
-    &__home-link {
+    &__slot-title {
+      font-size: a.$font-size-caption-secondary;
+      line-height: a.$line-height-caption-secondary;
+      letter-spacing: a.$letter-spacing-caption-secondary;
+      font-weight: a.$font-weight-caption-secondary;
+    }
+
+    &__time-link {
       font-size: a.$font-size-button-medium;
       line-height: a.$line-height-button-medium;
       letter-spacing: a.$letter-spacing-button-medium;
