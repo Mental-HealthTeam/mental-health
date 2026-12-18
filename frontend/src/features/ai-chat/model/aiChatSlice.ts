@@ -1,9 +1,8 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit'
-import { createMessage } from '../../../utils/createMessage'
-import type { MatchData } from '../../../types/aiChat'
-import type { RootState } from '../store'
-import { streamChatMessage } from '../../../api/chatApi'
-import type { Psychologist } from '../../../types/psychologist.ts'
+import { createMessage } from './createMessage.ts'
+import type { MatchData } from '@/features/ai-chat/api/aiChat.ts'
+import { streamChatMessage } from '@/features/ai-chat/api/chatApi.ts'
+import type { Psychologist } from '@/entities/specialist/modal/psychologist.ts'
 
 export type MessageAuthor = 'bot' | 'user'
 
@@ -19,7 +18,7 @@ export type Message = {
 }
 
 export type ChatErrorCode = 'timeout' | 'empty' | 'noResults' | 'unknown'
-
+type AiChatThunkState = { aiChat: InitialState }
 type InitialState = {
     isOpen: boolean
     status: 'idle' | 'waiting' | 'streaming'
@@ -152,7 +151,7 @@ export default aiChatSlice.reducer
 export const sendUserMessage = createAsyncThunk<
     void,
     { text: string; retry?: boolean },
-    { state: RootState }
+    { state: AiChatThunkState }
 >('aiChat/sendUserMessage', async ({ text, retry = false }, { dispatch, getState }) => {
     if (getState().aiChat.status !== 'idle') {
         return
@@ -216,7 +215,7 @@ const API_URL = '/api'
 export const searchPsychologists = createAsyncThunk<
     void,
     { lang: 'uk' | 'en' },
-    { state: RootState }
+    { state: AiChatThunkState }
 >(
     'aiChat/searchPsychologists',
     async ({ lang }, { dispatch, getState }) => {

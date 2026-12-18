@@ -1,11 +1,12 @@
 import classNames from 'classnames'
-import { Button } from '../../UI/Button'
-import { CloseAiChatIcon } from '../../UI/Icons/CloseAiChatIcon'
+
+import { CloseAiChatIcon } from '../../../shared/ui/Icons/CloseAiChatIcon.tsx'
 import AvatarAi from '../../../assets/avatars/avatar-ai.png'
-import { Avatar } from '../../UI/Avatar'
+import { Avatar } from '../../../shared/ui/Avatar'
 
 import './ChatHeader.scss'
 import { useTranslation } from 'react-i18next'
+import { Button } from '@/shared/ui/Button'
 
 type Props = {
     className?: string
@@ -35,15 +36,9 @@ export const ChatHeader = ({ onClose, className }: Props) => {
                 />
 
                 <div className="chat-header__info">
-                    <h2 className="chat-header__name">
-                      {t('header.name')}
-                    </h2>
-                    <p className="chat-header__role">
-                      {t('header.role')}
-                    </p>
-                    <span className="chat-header__status">
-                      {t('header.status')}
-                    </span>
+                    <h2 className="chat-header__name">{t('header.name')}</h2>
+                    <p className="chat-header__role">{t('header.role')}</p>
+                    <span className="chat-header__status">{t('header.status')}</span>
                 </div>
             </div>
         </div>

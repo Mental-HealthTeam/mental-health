@@ -1,6 +1,6 @@
 import classNames from 'classnames'
 
-import type { MessageAuthor } from '../../../app/store/slices/aiChatSlice'
+import type { MessageAuthor } from '../../../features/ai-chat/model/aiChatSlice.ts'
 
 import './ChatMessage.scss'
 

@@ -1,9 +1,9 @@
 import classNames from 'classnames'
 import './ChatInput.scss'
-import { Button } from '../../UI/Button'
 import { useEffect, useRef, useState, type SubmitEvent } from 'react'
-import { ArrowTopIcon } from '../../UI/Icons/ArrowTopIcon'
+import { ArrowTopIcon } from '@/shared/ui/Icons/ArrowTopIcon.tsx'
 import { useTranslation } from 'react-i18next'
+import { Button } from '@/shared/ui/Button'
 
 type Props = {
     className?: string

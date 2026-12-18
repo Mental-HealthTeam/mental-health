@@ -1,5 +1,5 @@
-import type { Message, MessageAuthor, MessageKind } from '../app/store/slices/aiChatSlice'
-import type { Psychologist } from '../types/psychologist'
+import type { Message, MessageAuthor, MessageKind } from './aiChatSlice.ts'
+import type { Psychologist } from '../../../entities/specialist/modal/psychologist.ts'
 
 export const createMessage = (
     message: string,

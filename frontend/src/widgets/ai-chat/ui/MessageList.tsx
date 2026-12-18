@@ -2,24 +2,25 @@ import classNames from 'classnames'
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { useAppDispatch, useAppSelector } from '../../../app/hooks'
+import { useAppDispatch, useAppSelector } from '../../../app/hooks.ts'
 import {
     GREETING_ID,
     searchPsychologists,
     sendUserMessage,
-} from '../../../app/store/slices/aiChatSlice'
-import { useGetPsychologistByIdQuery } from '../../../services/psychologistsApi'
-import type { Psychologist } from '../../../types/psychologist'
-import { formatChatDate } from '../../../utils/date'
+} from '../../../features/ai-chat/model/aiChatSlice.ts'
+import { useGetPsychologistByIdQuery } from '../../../entities/review/api/psychologistsApi.ts'
+import type { Psychologist } from '../../../entities/specialist/modal/psychologist.ts'
+import { formatChatDate } from '../../../shared/lib/date.ts'
 
-import { SpecialistCard } from '../../SpecialistCard'
-import { Button } from '../../UI/Button'
-import { PrimaryButton } from '../../UI/Buttons'
-import { ArrowIcon, SparkIcon } from '../../UI/Icons'
-import { ChatMessage } from '../ChatMessage/ChatMessage'
-import { TypingIndicator } from '../TypingIndicator/TypingIndicator'
+import { SpecialistCard } from '../../specialist-card'
+
+import { PrimaryButton } from '../../../shared/ui/Buttons'
+import { ArrowIcon, SparkIcon } from '../../../shared/ui/Icons'
+import { ChatMessage } from './ChatMessage.tsx'
+import { TypingIndicator } from './TypingIndicator.tsx'
 
 import './MessageList.scss'
+import { Button } from '@/shared/ui/Button'
 
 type Props = {
     className?: string

@@ -1,4 +1,4 @@
-import type { MatchData, TypeData } from '../types/aiChat'
+import type { MatchData, TypeData } from './aiChat.ts'
 
 export class ChatApiError extends Error {}
 
