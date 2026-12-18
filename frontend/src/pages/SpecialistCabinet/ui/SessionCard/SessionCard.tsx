@@ -2,12 +2,12 @@ import classNames from 'classnames'
 import { useTranslation } from 'react-i18next'
 
 import './SessionCard.scss'
-import type { SessionItem } from '../../../../types/session'
-import { Avatar } from '../../../../components/UI/Avatar'
-import { RadioIcon } from '../../../../components/UI/Icons'
-import { PrimaryButton } from '../../../../components/UI/Buttons'
-import { getSessionStatus, isBooking } from '../../../../utils/session'
-import { formatTime } from '../../../../utils/date'
+import type { SessionItem } from '../../../../shared/api/types/session.ts'
+import { Avatar } from '../../../../shared/ui/Avatar'
+import { RadioIcon } from '../../../../shared/ui/Icons'
+import { PrimaryButton } from '../../../../shared/ui/Buttons'
+import { getSessionStatus, isBooking } from '../../lib/session.ts'
+import { formatTime } from '../../../../shared/lib/date.ts'
 
 type Props = {
     className?: string

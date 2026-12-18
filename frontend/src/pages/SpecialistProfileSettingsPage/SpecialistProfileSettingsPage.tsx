@@ -1,31 +1,35 @@
-import { Container } from '../../components/Container'
-import { Footer } from '../../components/Footer'
-import { Header } from '../../components/Header'
-import { BackButton } from '../../components/UI/Buttons'
+import { Container } from '@/shared/ui/Container'
+import { Footer } from '@/widgets/footer'
+import { Header } from '@/widgets/header'
+import { BackButton } from '@/shared/ui/Buttons'
 import './SpecialistProfileSettingsPage.scss'
-import { SpecialistProfileForm } from '../../components/SpecialistProfileForm/SpecialistProfileForm'
+import { SpecialistProfileForm } from './ui/SpecialistProfileForm.tsx'
 import type {
     SpecialistProfileSubmit,
     SpecialistProfileValues,
-} from '../../components/SpecialistProfileForm/specialistProfile.types'
+} from './model/specialistProfile.types.ts'
 import {
     useDeleteAvatarMutation,
     useMeQuery,
     useUpdateProfileMutation,
     useUploadAvatarMutation,
-} from '../../services/authApi'
+} from '@/shared/api/authApi.ts'
 import { useTranslation } from 'react-i18next'
 
-import type { SpecialistProfile, UpdateProfileBody } from '../../types/specialist'
+import type {
+    SpecialistProfile,
+    UpdateProfileBody,
+} from '@/entities/specialist/modal/specialist.ts'
 import { useBlocker, useNavigate } from 'react-router-dom'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
     useGetSpecialistMeQuery,
     useUpdateSpecialistProfileMutation,
-} from '../../services/specialistProfileApi'
-import { PageLoadingOverlay } from '../../components/UI/PageLoadingOverlay'
-import { ConfirmModal } from '../../components/UI/ConfirmModal'
-import { cabinetSpecialistNavigationItems } from '../../constants/navigation'
+} from '@/entities/review/api/specialistProfileApi.ts'
+import { PageLoadingOverlay } from '@/shared/ui/PageLoadingOverlay'
+
+import { cabinetSpecialistNavigationItems } from '@/widgets/header/model/navigation.ts'
+import { ConfirmModal } from '@/shared/ui/Modal'
 
 type ProfileEditorProps = {
     specialist: SpecialistProfile
@@ -37,10 +41,7 @@ const getInitialValues = (specialist: SpecialistProfile): SpecialistProfileValue
     price_per_hour: specialist.price_per_hour?.toString() ?? '',
     approach: specialist.bio.approach ?? '',
     about: specialist.bio.about ?? '',
-    certificates: [
-        ...(specialist.certificates ?? []),
-        ...(specialist.certificates_eng ?? []),
-    ],
+    certificates: [...(specialist.certificates ?? []), ...(specialist.certificates_eng ?? [])],
     topics: specialist.topics ?? [],
 })
 

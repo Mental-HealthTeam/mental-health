@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Skeleton } from '../../../../../components/UI/Skeleton'
+import { Skeleton } from '../../../../../shared/ui/Skeleton'
 
 const SKELETON_ROWS = 4
 
