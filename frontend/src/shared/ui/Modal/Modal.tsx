@@ -18,7 +18,7 @@ type Props = {
     closeDisabled?: boolean
 }
 
-const SCROLLBAR_GAP_PROPERTY = '--model-scrollbar-gap'
+const SCROLLBAR_GAP_PROPERTY = '--modal-scrollbar-gap'
 
 let scrollLockCount = 0
 let restorePageScroll: (() => void) | undefined
@@ -188,7 +188,7 @@ export const Modal = ({
     const handleAnimationEnd = (event: AnimationEvent<HTMLDialogElement>) => {
         if (
             event.target === event.currentTarget &&
-            event.animationName === 'model-disappear' &&
+            event.animationName === 'modal-disappear' &&
             !event.pseudoElement
         ) {
             finishClose()
