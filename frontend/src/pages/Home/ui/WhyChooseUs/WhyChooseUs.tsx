@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import { whyChooseUs } from './whyChooseUs.ts'
+import { whyChooseUsData } from './whyChooseUs.data.ts'
 import { useDispatch } from 'react-redux'
 import { openAiChat } from '@/features/ai-chat'
 
@@ -47,7 +47,7 @@ export const WhyChooseUs = () => {
                     </div>
 
                     <ul className="why-choose-platform__list">
-                        {whyChooseUs.map(({ id, labelKey, titleKey, Icon }) => (
+                        {whyChooseUsData.map(({ id, labelKey, titleKey, Icon }) => (
                             <li className="why-choose-platform__item" key={id}>
                                 <div className="why-choose-platform__item-label">
                                     <Icon

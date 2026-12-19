@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { openAiChat } from '@/features/ai-chat'
 import { useGetFeaturedPsychologistQuery } from '@/entities/specialist'
 import { useDispatch } from 'react-redux'
-import { whyUsCards } from '@/pages/Home/ui/WhyUs/whyUs.ts'
+import { whyUsCards } from '@/pages/Home/ui/WhyUs/whyUs.data.ts'
 
 import featuredFemaleImage from '../../../../assets/images/featured-female.png'
 import featuredMaleImage from '../../../../assets/images/featured-male.png'

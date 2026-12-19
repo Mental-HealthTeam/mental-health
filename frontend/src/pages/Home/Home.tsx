@@ -8,8 +8,8 @@ import { SpecialistsSection } from './ui/SpecialistsSection/SpecialistsSection'
 import { SpecialistCard } from '@/widgets/specialist-card'
 import { ReviewsSection } from './ui/ReviewsSection/ReviewsSection'
 import { FaqSection } from './ui/FaqSection/FaqSection'
-import { WhyChooseUs } from '@/pages/Home/ui/WhyChooseUs/WhyChooseUs.tsx'
-import { WhyUs } from '@/pages/Home/ui/WhyUs/WhyUs.tsx'
+import { WhyChooseUs } from './ui/WhyChooseUs/WhyChooseUs.tsx'
+import { WhyUs } from './ui/WhyUs/WhyUs.tsx'
 
 export const Home = () => {
     return (

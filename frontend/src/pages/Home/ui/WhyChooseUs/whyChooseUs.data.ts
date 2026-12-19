@@ -20,7 +20,7 @@ type WhyChooseUsItem = {
     }
 }[WhyChooseUsItemId]
 
-export const whyChooseUs: WhyChooseUsItem[] = [
+export const whyChooseUsData: WhyChooseUsItem[] = [
     {
         id: 'relationships',
         labelKey: 'items.relationships.label',
