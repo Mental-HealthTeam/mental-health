@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { SlotGroup } from '../../model/bookingSlots.types.ts'
-import { TimeSlot } from '../../../../shared/ui/TimeSlot'
+import { TimeSlot } from '@/shared/ui/TimeSlot'
 import './BookingSlotsList.scss'
 
 type Props = {

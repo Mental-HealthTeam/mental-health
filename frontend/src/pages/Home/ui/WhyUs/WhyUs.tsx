@@ -5,8 +5,8 @@ import { useGetFeaturedPsychologistQuery } from '@/entities/specialist'
 import { useDispatch } from 'react-redux'
 import { whyUsCards } from '@/pages/Home/ui/WhyUs/whyUs.data.ts'
 
-import featuredFemaleImage from '../../../../assets/images/featured-female.png'
-import featuredMaleImage from '../../../../assets/images/featured-male.png'
+import featuredFemaleImage from '@/assets/images/featured-female.png'
+import featuredMaleImage from '@/assets/images/featured-male.png'
 
 import { Container } from '@/shared/ui/Container'
 import { Avatar } from '@/shared/ui/Avatar'

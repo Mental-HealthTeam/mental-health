@@ -1,6 +1,6 @@
 import classNames from 'classnames'
 
-import { Skeleton } from '../../../shared/ui/Skeleton'
+import { Skeleton } from '@/shared/ui/Skeleton'
 
 import './ProfileTabs.scss'
 

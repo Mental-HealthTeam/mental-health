@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import { PrimaryButton } from '../../../../shared/ui/Buttons'
-import { ArrowIcon } from '../../../../shared/ui/Icons'
+import { PrimaryButton } from '@/shared/ui/Buttons'
+import { ArrowIcon } from '@/shared/ui/Icons'
 import './BookingSlotsFooter.scss'
 
 type Props = {

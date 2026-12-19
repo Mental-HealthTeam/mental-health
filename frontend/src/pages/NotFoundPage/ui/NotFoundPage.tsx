@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
-import umbrellaImage from '../../../assets/images/errors/umbrella.png'
+import umbrellaImage from '@/assets/images/errors/umbrella.png'
 import { Container } from '@/shared/ui/Container'
 import { Header } from '@/widgets/header'
 import { BackButton } from '@/shared/ui/Buttons'

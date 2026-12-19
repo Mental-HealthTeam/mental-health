@@ -1,4 +1,4 @@
-import { FooterCircleCloseIcon, FooterEmailIcon, FooterPhoneIcon } from '../../../shared/ui/Icons'
+import { FooterCircleCloseIcon, FooterEmailIcon, FooterPhoneIcon } from '@/shared/ui/Icons'
 
 export const FOOTER_CONTACTS = [
     {

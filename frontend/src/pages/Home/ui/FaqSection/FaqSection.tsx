@@ -1,6 +1,6 @@
 import { Container } from '@/shared/ui/Container'
 import { SectionIndex } from '@/shared/ui/SectionIndex'
-import faqImage from '../../../../assets/images/faq-image.png'
+import faqImage from '@/assets/images/faq-image.png'
 import { FaqItem } from './FaqItem'
 import { FAQ_IDS } from '@/pages/Home/ui/FaqSection/faqs.ts'
 import { useState } from 'react'

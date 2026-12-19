@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 import { ReviewCard } from './ReviewCard'
 import { ArrowButton } from '@/shared/ui/Buttons'
 import { SectionIndex } from '@/shared/ui/SectionIndex'
-import reviewsImage from '../../../../assets/images/reviews-image.png'
+import reviewsImage from '@/assets/images/reviews-image.png'
 import { Container } from '@/shared/ui/Container'
 
 import './ReviewsSection.scss'

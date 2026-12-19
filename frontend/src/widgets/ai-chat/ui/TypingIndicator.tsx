@@ -1,6 +1,6 @@
 import classNames from 'classnames'
 import './TypingIndicator.scss'
-import { PenIcon } from '../../../shared/ui/Icons'
+import { PenIcon } from '@/shared/ui/Icons'
 import { useTranslation } from 'react-i18next'
 
 type Props = {

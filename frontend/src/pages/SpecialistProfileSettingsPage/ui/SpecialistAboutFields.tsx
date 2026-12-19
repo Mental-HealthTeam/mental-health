@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import { FormField } from '../../../shared/ui/Form'
-import { CloseIcon } from '../../../shared/ui/Icons'
+import { FormField } from '@/shared/ui/Form'
+import { CloseIcon } from '@/shared/ui/Icons'
 import {
     ABOUT_MAX_LENGTH,
     EDUCATION_MAX_LENGTH,

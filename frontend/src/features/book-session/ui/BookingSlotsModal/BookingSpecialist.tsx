@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import type { BookingSpecialistData } from '../../model/bookingSlots.types.ts'
-import { Avatar } from '../../../../shared/ui/Avatar'
+import { Avatar } from '@/shared/ui/Avatar'
 import './BookingSpecialist.scss'
 
 type Props = {

@@ -2,7 +2,7 @@ import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'react-router-dom'
 
-import hourglassImage from '../../../assets/images/errors/hourglass.png'
+import hourglassImage from '@/assets/images/errors/hourglass.png'
 import { Container } from '@/shared/ui/Container'
 import { Header } from '@/widgets/header'
 import { BackButton } from '@/shared/ui/Buttons'
