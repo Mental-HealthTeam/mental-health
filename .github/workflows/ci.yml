@@ -88,6 +88,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Check FSD architecture
+        run: npm run lint:fsd
+
       - name: Build
         run: npm run build
         env:
@@ -100,7 +103,6 @@ jobs:
           push: false
           build-args: |
             VITE_GOOGLE_CLIENT_ID=${{ vars.VITE_GOOGLE_CLIENT_ID }}
-
 
 
 
