@@ -1,9 +1,8 @@
 import classNames from 'classnames'
 import { useTranslation } from 'react-i18next'
 
-import { changeLanguage } from '@/shared/i18n/change-language.ts'
-
 import './LanguageSwitcher.scss'
+import { changeLanguage } from '@/shared/i18n'
 
 type Props = {
     className?: string

@@ -1,5 +1,5 @@
 import { StrictMode } from 'react'
-import './shared/i18n/config.ts'
+import '@/shared/i18n'
 import { createRoot } from 'react-dom/client'
 import App from './app/App.tsx'
 import './styles/base/_global.scss'
