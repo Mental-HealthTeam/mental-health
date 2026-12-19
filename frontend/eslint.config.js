@@ -21,13 +21,28 @@ export default defineConfig([
         },
         rules: {
             'no-console': ['warn', { allow: ['warn', 'error'] }],
+
             'no-unused-vars': 'off',
+
             '@typescript-eslint/no-unused-vars': [
                 'error',
                 {
                     varsIgnorePattern: '^_',
                     argsIgnorePattern: '^_',
                     ignoreRestSiblings: true,
+                },
+            ],
+
+            'no-restricted-imports': [
+                'error',
+                {
+                    patterns: [
+                        {
+                            regex: '^(\\.\\./)+(app|pages|widgets|features|entities|shared|assets|styles)(/|$)',
+                            message:
+                                'Use the @/ alias instead of relative paths to top-level modules.',
+                        },
+                    ],
                 },
             ],
         },
