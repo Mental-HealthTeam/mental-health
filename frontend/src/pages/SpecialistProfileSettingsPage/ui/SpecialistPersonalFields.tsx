@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { FormField } from '../../../shared/ui/Form/FormField'
+import { FormField } from '../../../shared/ui/Form'
 import type {
     SpecialistProfileErrors,
     SpecialistProfileValues,
