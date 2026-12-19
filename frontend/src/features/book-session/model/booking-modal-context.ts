@@ -1,7 +1,7 @@
 import { createContext } from 'react'
 
-import type { Booking } from '@/shared/api/types/booking.ts'
-import type { Slot, SpecialistProfile } from '@/entities/specialist/modal/specialist.ts'
+import type { Booking } from '@/shared/api'
+import type { Slot, SpecialistProfile } from '@/entities/specialist'
 import type { SelectionSource } from '@/shared/lib/analytics.ts'
 
 export type BookingSpecialist = Pick<

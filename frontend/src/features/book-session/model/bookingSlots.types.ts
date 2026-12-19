@@ -1,5 +1,5 @@
-import type { Slot, SpecialistProfile } from '../../../entities/specialist/modal/specialist.ts'
-import type { SelectionSource } from '../../../shared/lib/analytics.ts'
+import type { Slot, SpecialistProfile } from '@/entities/specialist'
+import type { SelectionSource } from '@/shared/lib/analytics.ts'
 
 export type BookingSpecialistData = Pick<
     SpecialistProfile,

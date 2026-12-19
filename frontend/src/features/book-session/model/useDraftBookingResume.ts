@@ -1,11 +1,11 @@
-import { useEffect, useRef } from 'react'
 import { skipToken } from '@reduxjs/toolkit/query'
+import { useEffect, useRef } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 
-import { useAppDispatch, useAppSelector } from '../../../app/hooks.ts'
-import { consumeBookingResume } from './bookingSlice.ts'
-import { useGetPsychologistByIdQuery } from '../../../entities/review/api/psychologistsApi.ts'
+import { useGetPsychologistByIdQuery } from '@/entities/specialist'
 
 import type { OpenBookingModalOptions } from './booking-modal-context.ts'
+import { consumeBookingResume, selectBooking } from './bookingSlice.ts'
 
 export type BookingModalRequest = Omit<OpenBookingModalOptions, 'onContinue'> & {
     initialSelectedTime?: string
@@ -19,10 +19,9 @@ type Props = {
 }
 
 export const useDraftBookingResume = ({ enabled, language, onResume }: Props) => {
-    const dispatch = useAppDispatch()
+    const dispatch = useDispatch()
     const handledResume = useRef(false)
-
-    const { draft, bookingId, resumeAfterLogin } = useAppSelector((state) => state.booking)
+    const { draft, bookingId, resumeAfterLogin } = useSelector(selectBooking)
 
     const shouldLoad = enabled && Boolean(draft) && !bookingId
 

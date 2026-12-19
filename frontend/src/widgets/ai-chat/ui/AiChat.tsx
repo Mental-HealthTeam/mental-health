@@ -1,19 +1,23 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { createPortal } from 'react-dom'
 import { ChatHeader } from './ChatHeader.tsx'
-import { useAppDispatch, useAppSelector } from '../../../app/hooks.ts'
-import { closeAiChat, sendUserMessage } from '../../../features/ai-chat/model/aiChatSlice.ts'
+import { useAiChatDispatch, useAiChatSelector } from '@/features/ai-chat'
+import { closeAiChat, sendUserMessage } from '@/features/ai-chat'
 import { useCallback, useEffect } from 'react'
-import { MessageList } from './MessageList.tsx'
+import { MessageList, type SpecialistCardComponent } from './MessageList.tsx'
 import './AiChat.scss'
 import { ChatInput } from './ChatInput.tsx'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 
-export const AiChat = () => {
+type Props = {
+    SpecialistCard: SpecialistCardComponent
+}
+
+export const AiChat = ({ SpecialistCard }: Props) => {
     const { t } = useTranslation('aiChat')
-    const dispatch = useAppDispatch()
-    const { isOpen, status, initialText } = useAppSelector((state) => state.aiChat)
+    const dispatch = useAiChatDispatch()
+    const { isOpen, status, initialText } = useAiChatSelector((state) => state.aiChat)
     const location = useLocation()
 
     const handleClose = useCallback(() => {
@@ -58,7 +62,10 @@ export const AiChat = () => {
                     <div className="ai-chat__content">
                         <ChatHeader onClose={handleClose} />
 
-                        <MessageList className="ai-chat__message-list" />
+                        <MessageList
+                            className="ai-chat__message-list"
+                            SpecialistCard={SpecialistCard}
+                        />
 
                         <ChatInput
                             onSend={handleSend}

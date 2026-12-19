@@ -2,19 +2,14 @@ import { useId, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 
-import { useGetSymptomCodesQuery } from '../../../entities/review/api/psychologistsApi.ts'
-import type { SymptomCode } from '../../../entities/specialist/modal/psychologist.ts'
+import { useGetSymptomCodesQuery } from '@/entities/specialist'
 
-import {
-    OutlineButton,
-    PrimaryButton,
-    TagButton,
-    TagButtonSkeleton,
-} from '../../../shared/ui/Buttons'
-import { ArrowIcon } from '../../../shared/ui/Icons'
-import { TimeSlot } from '../../../shared/ui/TimeSlot'
+import { OutlineButton, PrimaryButton, TagButton, TagButtonSkeleton } from '@/shared/ui/Buttons'
+import { ArrowIcon } from '@/shared/ui/Icons'
+import { TimeSlot } from '@/shared/ui/TimeSlot'
 
 import './CatalogFilters.scss'
+import type { SymptomCode } from '@/shared/api'
 
 const TOPIC_SKELETON_WIDTHS = [
     56, 143, 125, 123, 74, 154, 137, 191, 187, 174, 64, 92, 135, 197, 133, 192, 185, 123,

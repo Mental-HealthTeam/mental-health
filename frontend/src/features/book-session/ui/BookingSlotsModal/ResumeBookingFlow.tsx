@@ -2,10 +2,10 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
-import { useAppDispatch } from '@/app/hooks.ts'
+import { useDispatch } from 'react-redux'
 import { requestBookingResume } from '@/features/book-session/model/bookingSlice.ts'
 import { useCreateCheckoutMutation } from '@/features/book-session/api/bookingsApi.ts'
-import type { Booking } from '@/shared/api/types/booking.ts'
+import type { Booking } from '@/shared/api'
 
 import { canContinuePayment } from '../../model/bookingResume.utils.ts'
 import { ModalLoadingFallback } from '@/shared/ui/Modal'
@@ -24,7 +24,7 @@ type Props = {
 }
 
 export const ResumeBookingFlow = ({ bookings, onClose, onExpired, onCheckoutReady }: Props) => {
-    const dispatch = useAppDispatch()
+    const dispatch = useDispatch()
     const navigate = useNavigate()
     const location = useLocation()
     const { t } = useTranslation('specialistProfile')

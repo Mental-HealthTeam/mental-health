@@ -4,8 +4,8 @@ import heroDesktopImage from '../../../../assets/images/hero/hero-desktop.png'
 import heroMobileImage from '../../../../assets/images/hero/hero-mobile.png'
 
 import { avatars } from '@/pages/Home/ui/Hero/avatars.ts'
-import { openAiChat } from '@/features/ai-chat/model/aiChatSlice.ts'
-import { useAppDispatch } from '@/app/hooks.ts'
+import { addInitialText, openAiChat } from '@/features/ai-chat'
+import { useDispatch } from 'react-redux'
 
 import { AvatarGroup } from '@/shared/ui/Avatar'
 import { Search } from '@/shared/ui/Search'
@@ -14,9 +14,10 @@ import './Hero.scss'
 
 export const Hero = () => {
     const { t } = useTranslation('hero')
-    const dispatch = useAppDispatch()
+    const dispatch = useDispatch()
 
-    const handleOpenChat = () => {
+    const handleOpenChat = (value: string) => {
+        dispatch(addInitialText(value))
         dispatch(openAiChat())
     }
 

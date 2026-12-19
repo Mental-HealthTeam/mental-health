@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef } from 'react'
-import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { useDispatch, useSelector } from 'react-redux'
+import { useLocation } from 'react-router-dom'
 
-import { useAppDispatch, useAppSelector } from '../../../app/hooks.ts'
-import { clearBookingDraft } from './bookingSlice.ts'
-import { useMeQuery } from '../../../shared/api/authApi.ts'
+import { useMeQuery } from '@/shared/api'
+
+import { clearBookingDraft, selectBooking } from './bookingSlice.ts'
 
 type Props = {
     onUserChange: () => void
@@ -12,12 +13,11 @@ type Props = {
 
 export const usePendingBookingResume = ({ onUserChange }: Props) => {
     const location = useLocation()
-    const dispatch = useAppDispatch()
+    const dispatch = useDispatch()
     const { i18n } = useTranslation()
 
     const previousUserId = useRef<string | null | undefined>(undefined)
-
-    const { resumeAfterLogin, returnPath } = useAppSelector((state) => state.booking)
+    const { resumeAfterLogin, returnPath } = useSelector(selectBooking)
 
     const {
         currentData: user,

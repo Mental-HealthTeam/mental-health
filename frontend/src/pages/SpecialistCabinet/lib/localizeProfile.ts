@@ -1,4 +1,4 @@
-import type { SpecialistProfile } from '../../../entities/specialist/modal/specialist.ts'
+import type { SpecialistProfile } from '@/entities/specialist'
 
 type RawProfile = Omit<SpecialistProfile, 'bio' | 'methods' | 'certificates' | 'title'> & {
     title: string

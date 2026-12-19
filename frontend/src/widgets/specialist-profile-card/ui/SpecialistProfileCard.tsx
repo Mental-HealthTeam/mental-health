@@ -5,7 +5,7 @@ import { InfoTile } from '@/shared/ui/InfoTile'
 import { AwardIcon, ClockCardIcon, MoneyIcon } from '@/shared/ui/Icons'
 import { type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { SpecialistProfile } from '@/entities/specialist/modal/specialist.ts'
+import type { SpecialistProfile } from '@/entities/specialist'
 import { Avatar } from '@/shared/ui/Avatar'
 
 type Props = {

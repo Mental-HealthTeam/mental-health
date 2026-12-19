@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next'
 
 import { Avatar } from '@/shared/ui/Avatar'
 import { ReviewIcon, StarIcon } from '@/shared/ui/Icons'
-import type { Rating } from '@/entities/specialist/modal/specialist.ts'
 
 import './ReviewCard.scss'
+import type { Rating } from '@/shared/api'
 
 type Props = {
     className?: string

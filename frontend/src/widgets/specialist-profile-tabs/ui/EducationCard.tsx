@@ -1,5 +1,5 @@
 import classNames from 'classnames'
-import { LearnIcon } from '@/shared/ui/Icons/WhyChoosePlatform'
+import { LearnIcon } from '@/shared/ui/Icons'
 import { SectionLabel } from '@/shared/ui/SectionLabel'
 import './EducationCard.scss'
 import { useTranslation } from 'react-i18next'

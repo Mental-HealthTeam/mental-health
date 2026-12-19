@@ -7,7 +7,7 @@ import { Container } from '@/shared/ui/Container'
 
 import './ReviewsSection.scss'
 import { useTranslation } from 'react-i18next'
-import { useGetFeaturedReviewsQuery } from '@/entities/specialist/api/reviewsApi.ts'
+import { useGetFeaturedReviewsQuery } from '@/entities/review'
 import { Skeleton } from '@/shared/ui/Skeleton'
 import classNames from 'classnames'
 import { useScreenLayout } from '@/shared/lib/useScreenLayout.ts'

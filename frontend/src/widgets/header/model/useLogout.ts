@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useAppDispatch } from '@/app/hooks.ts'
-import { authApi, useLogoutMutation } from '@/shared/api/authApi.ts'
+import { useDispatch } from 'react-redux'
+import { authApi, useLogoutMutation } from '@/shared/api'
 
 export const useLogout = () => {
-    const dispatch = useAppDispatch()
+    const dispatch = useDispatch()
     const navigate = useNavigate()
     const [logout, { isLoading }] = useLogoutMutation()
     const [logoutError, setLogoutError] = useState(false)

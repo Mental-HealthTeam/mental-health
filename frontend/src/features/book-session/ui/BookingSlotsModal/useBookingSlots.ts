@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 
-import type { Slot } from '../../../../entities/specialist/modal/specialist.ts'
+import type { Slot } from '@/entities/specialist'
 import type { SlotGroup } from '../../model/bookingSlots.types.ts'
 
 type Props = {

@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import type { Booking } from '../../../../shared/api/types/booking.ts'
+import type { Booking } from '@/shared/api'
 
-import { Avatar } from '../../../../shared/ui/Avatar'
-import { OutlineButton, PrimaryButton } from '../../../../shared/ui/Buttons'
-import { ArrowIcon } from '../../../../shared/ui/Icons'
-import { Modal } from '../../../../shared/ui/Modal'
-import { RadioButton } from '../../../../shared/ui/RadioButton'
+import { Avatar } from '@/shared/ui/Avatar'
+import { OutlineButton, PrimaryButton } from '@/shared/ui/Buttons'
+import { ArrowIcon } from '@/shared/ui/Icons'
+import { Modal } from '@/shared/ui/Modal'
+import { RadioButton } from '@/shared/ui/RadioButton'
 
 import './ResumeBookingModal.scss'
 

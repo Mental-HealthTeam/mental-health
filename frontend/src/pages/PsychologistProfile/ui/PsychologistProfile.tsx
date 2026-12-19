@@ -4,30 +4,29 @@ import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useParams } from 'react-router-dom'
 
-import { useAppDispatch } from '@/app/hooks.ts'
-import { setSpecialistProfile } from '@/app/store/slices/specialistProfileSlice.ts'
+import { useDispatch } from 'react-redux'
+import { Header, specialistNavigationItems } from '@/widgets/header'
+import { useGetPsychologistByIdQuery } from '@/entities/specialist'
+import { useGetPsychologistReviewsQuery } from '@/entities/review'
 import { AiChat } from '@/widgets/ai-chat'
 import { BookingModalButton, PendingBookingButton } from '@/features/book-session'
 import { Container } from '@/shared/ui/Container'
 import { Footer } from '@/widgets/footer'
-import { Header } from '@/widgets/header'
 import { ProfileTabs } from '@/widgets/specialist-profile-tabs'
 import { ProfileTabsSkeleton } from '@/widgets/specialist-profile-tabs'
 import { SpecialistProfileCard } from '@/widgets/specialist-profile-card'
 import { BackButton } from '@/shared/ui/Buttons'
 import { Skeleton } from '@/shared/ui/Skeleton'
-import { specialistNavigationItems } from '@/widgets/header/model/navigation.ts'
-import { useGetPsychologistByIdQuery } from '@/entities/review/api/psychologistsApi.ts'
-import { useGetPsychologistReviewsQuery } from '@/entities/specialist/api/reviewsApi.ts'
 import { trackEvent, type SelectionSource } from '@/shared/lib/analytics.ts'
-
+import { SpecialistCard } from '@/widgets/specialist-card'
 import './PsychologistProfile.scss'
+import { setSpecialistProfile } from '@/entities/specialist'
 
 export const PsychologistProfile = () => {
     const { t, i18n } = useTranslation(['specialistProfile', 'common', 'errors'])
     const { id } = useParams()
     const location = useLocation()
-    const dispatch = useAppDispatch()
+    const dispatch = useDispatch()
     const prefersReducedMotion = useReducedMotion()
     const lastTrackedView = useRef<string | null>(null)
 
@@ -166,7 +165,7 @@ export const PsychologistProfile = () => {
             </main>
 
             <Footer variant="page" />
-            <AiChat />
+            <AiChat SpecialistCard={SpecialistCard} />
         </div>
     )
 }

@@ -9,8 +9,8 @@ import {
     legalLinks,
     specialistLinks,
     type LegalLinkKey,
+    footerNavigationItems,
 } from '@/widgets/footer/ui/footerLinks.ts'
-import { footerNavigationItems } from '@/widgets/header/model/navigation.ts'
 
 import { Container } from '@/shared/ui/Container'
 import { LogoIcon } from '@/shared/ui/Icons'

@@ -1,4 +1,4 @@
-import type { Booking } from '../../../shared/api/types/booking.ts'
+import type { Booking } from '@/shared/api'
 
 export const canContinuePayment = (booking: Booking): boolean => {
     const expiresAt = booking.hold_expires_at ? Date.parse(booking.hold_expires_at) : NaN

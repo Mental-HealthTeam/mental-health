@@ -1,9 +1,6 @@
 import { createApi } from '@reduxjs/toolkit/query/react'
-
-import type { Booking, CreateBookingRequest } from '@/shared/api/types/booking.ts'
-import type { BookingRetryInfo } from '@/shared/api/types/bookingRetryInfo.ts'
-import { baseQueryWithReauth } from '@/shared/api/baseQueryWithReauth.ts'
-
+import { baseQueryWithReauth } from '@/shared/api'
+import type { Booking, BookingRetryInfo, CreateBookingRequest } from '@/shared/api'
 type CreateCheckoutRequest = {
     booking_id: string
 }

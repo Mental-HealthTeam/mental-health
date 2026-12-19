@@ -2,19 +2,18 @@ import { useId, useLayoutEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 
-import { useAppDispatch } from '@/app/hooks'
-import { openAiChat } from '@/features/ai-chat/model/aiChatSlice.ts'
+import { useDispatch } from 'react-redux'
+import { Header, catalogNavigationItems } from '@/widgets/header'
+import { addInitialText, openAiChat } from '@/features/ai-chat'
 import { AiChat } from '@/widgets/ai-chat'
 import { Footer } from '@/widgets/footer'
-import { Header } from '@/widgets/header'
-import { catalogNavigationItems } from '@/widgets/header/model/navigation.ts'
 import { BackButton } from '@/shared/ui/Buttons'
 import { Container } from '@/shared/ui/Container'
 import { Search } from '@/shared/ui/Search'
 
 import type { CatalogQuery } from './model/catalog.types'
 import { CatalogFilterPanel } from './ui/CatalogFilterPanel.tsx'
-
+import { SpecialistCard } from '@/widgets/specialist-card'
 import './CatalogPage.scss'
 import type { CatalogFilterValues } from './ui/CatalogFilters.tsx'
 import { CatalogResults } from './ui/CatalogResults.tsx'
@@ -28,7 +27,7 @@ const createEmptyFilters = (): CatalogFilterValues => ({
 
 export const CatalogPage = () => {
     const { t, i18n } = useTranslation('catalog')
-    const dispatch = useAppDispatch()
+    const dispatch = useDispatch()
     const titleId = useId()
 
     const [filters, setFilters] = useState(createEmptyFilters)
@@ -53,6 +52,7 @@ export const CatalogPage = () => {
     }
 
     const handleSearch = (value: string) => {
+        dispatch(addInitialText(value))
         if (value) {
             dispatch(openAiChat())
         }
@@ -93,7 +93,7 @@ export const CatalogPage = () => {
                 </Container>
             </main>
 
-            <AiChat />
+            <AiChat SpecialistCard={SpecialistCard} />
             <Footer />
         </div>
     )

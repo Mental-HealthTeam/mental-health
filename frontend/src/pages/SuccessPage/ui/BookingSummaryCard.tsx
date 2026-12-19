@@ -3,7 +3,7 @@ import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 
-import type { Psychologist } from '@/entities/specialist/modal/psychologist.ts'
+import type { Psychologist } from '@/entities/specialist'
 
 import { Avatar } from '@/shared/ui/Avatar'
 import { OutlineButton } from '@/shared/ui/Buttons'

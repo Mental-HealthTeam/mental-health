@@ -13,22 +13,19 @@ import {
     useMeQuery,
     useUpdateProfileMutation,
     useUploadAvatarMutation,
-} from '@/shared/api/authApi.ts'
+} from '@/shared/api'
 import { useTranslation } from 'react-i18next'
-
-import type {
-    SpecialistProfile,
-    UpdateProfileBody,
-} from '@/entities/specialist/modal/specialist.ts'
 import { useBlocker, useNavigate } from 'react-router-dom'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
     useGetSpecialistMeQuery,
     useUpdateSpecialistProfileMutation,
-} from '@/entities/review/api/specialistProfileApi.ts'
+    type SpecialistProfile,
+    type UpdateProfileBody,
+} from '@/entities/specialist'
 import { PageLoadingOverlay } from '@/shared/ui/PageLoadingOverlay'
 
-import { cabinetSpecialistNavigationItems } from '@/widgets/header/model/navigation.ts'
+import { cabinetSpecialistNavigationItems } from '@/widgets/header'
 import { ConfirmModal } from '@/shared/ui/Modal'
 
 type ProfileEditorProps = {

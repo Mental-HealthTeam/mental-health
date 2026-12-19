@@ -1,7 +1,6 @@
-import { createSlice } from '@reduxjs/toolkit'
-import type { PayloadAction } from '@reduxjs/toolkit'
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 
-import type { Booking, CreateBookingRequest } from '../../../shared/api/types/booking.ts'
+import type { Booking, CreateBookingRequest } from '@/shared/api'
 
 type BookingState = {
     draft: CreateBookingRequest | null
@@ -19,9 +18,7 @@ const initialState: BookingState = {
 
 const bookingSlice = createSlice({
     name: 'booking',
-
     initialState,
-
     reducers: {
         setBookingDraft: (state, action: PayloadAction<CreateBookingRequest>) => {
             const nextDraft = action.payload
@@ -89,3 +86,4 @@ export const {
 } = bookingSlice.actions
 
 export const bookingReducer = bookingSlice.reducer
+export const selectBooking = (state: { booking: BookingState }) => state.booking

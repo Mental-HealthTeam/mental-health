@@ -66,3 +66,11 @@ export const legalLinks: FooterLink<LegalLinkKey>[] = [
         href: '#platform-rules',
     },
 ]
+export const footerNavigationItems = [
+    { key: 'home', href: '#home' },
+    { key: 'about', href: '#about' },
+    { key: 'psychologists', href: '#psychologists' },
+    { key: 'howItWorks', href: '#how-it-works' },
+    { key: 'reviews', href: '#reviews' },
+    { key: 'contact', href: '#contact' },
+] as const

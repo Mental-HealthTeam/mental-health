@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import classNames from 'classnames'
-import type { UserPublic } from '@/shared/api/types/auth.ts'
+import type { UserPublic } from '@/shared/api'
 
 import { Avatar } from '@/shared/ui/Avatar'
 

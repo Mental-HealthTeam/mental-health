@@ -1,5 +1,5 @@
 import classNames from 'classnames'
-import { ArrowTopIcon } from '@/shared/ui/Icons/ArrowTopIcon.tsx'
+import { ArrowTopIcon } from '@/shared/ui/Icons'
 
 import './FaqItem.scss'
 

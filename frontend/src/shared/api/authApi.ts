@@ -1,8 +1,7 @@
 import { createApi } from '@reduxjs/toolkit/query/react'
-
 import { baseQueryWithReauth } from './baseQueryWithReauth.ts'
 import type { UserPublic, UserProfile } from './types/auth.ts'
-import type { SymptomCode } from '../../entities/specialist/modal/psychologist.ts'
+import type { SymptomCode } from './types/symptomCode.ts'
 
 type UpdateProfileBody = {
     name: string

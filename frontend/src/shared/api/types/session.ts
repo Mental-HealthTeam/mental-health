@@ -1,4 +1,4 @@
-import type { SymptomCode } from '../../../entities/specialist/modal/psychologist.ts'
+import type { SymptomCode } from '@/shared/api'
 
 export type BookingStatus =
     'pending' | 'confirmed' | 'declined' | 'cancelled' | 'completed' | 'disputed'

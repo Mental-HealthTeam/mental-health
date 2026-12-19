@@ -4,7 +4,7 @@ import type {
     SessionItem,
     SessionPsychologistBooking,
     SessionStatus,
-} from '@/shared/api/types/session.ts'
+} from '@/shared/api'
 
 const SESSION_DURATION_MS = 60 * 60 * 1000
 

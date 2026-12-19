@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import { Footer } from '@/widgets/footer'
-import { Header } from '@/widgets/header'
 import { Container } from '@/shared/ui/Container'
 import { AiChat } from '@/widgets/ai-chat'
 import { SpecialistProfileCard } from '@/widgets/specialist-profile-card'
@@ -11,13 +10,13 @@ import { ProfileTabs } from '@/widgets/specialist-profile-tabs'
 import { MySessions } from '@/pages/SpecialistCabinet/ui/MySessions'
 import { OutlineButton } from '@/shared/ui/Buttons'
 import { BackButton } from '@/shared/ui/Buttons'
-
+import { SpecialistCard } from '@/widgets/specialist-card'
 import './SpecialistCabinet.scss'
-import { useMeQuery } from '@/shared/api/authApi.ts'
 import { localizeProfile } from './lib/localizeProfile.ts'
-import { useGetSpecialistMeQuery } from '@/entities/review/api/specialistProfileApi.ts'
 import { ClientProfileCardSkeleton } from '@/shared/ui/ProfileCardSkeleton'
-import { cabinetSpecialistNavigationItems } from '@/widgets/header/model/navigation.ts'
+import { useMeQuery } from '@/shared/api'
+import { useGetSpecialistMeQuery } from '@/entities/specialist'
+import { Header, cabinetSpecialistNavigationItems } from '@/widgets/header'
 
 export const SpecialistCabinet = () => {
     const navigate = useNavigate()
@@ -109,7 +108,7 @@ export const SpecialistCabinet = () => {
 
             <Footer variant="page" />
 
-            <AiChat />
+            <AiChat SpecialistCard={SpecialistCard} />
         </div>
     )
 }

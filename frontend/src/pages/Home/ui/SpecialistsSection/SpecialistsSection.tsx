@@ -2,23 +2,21 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { type CSSProperties, useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import {
-    useGetSymptomCodesQuery,
-    useLazyGetPsychologistsQuery,
-} from '@/entities/review/api/psychologistsApi.ts'
-import type { Psychologist, SymptomCode } from '@/entities/specialist/modal/psychologist.ts'
+import { useGetSymptomCodesQuery, useLazyGetPsychologistsQuery } from '@/entities/specialist'
 
 import { Container } from '@/shared/ui/Container'
 import { SpecialistCard, SpecialistCardSkeleton } from '@/widgets/specialist-card'
 import { ArrowButton } from '@/shared/ui/Buttons'
 import { TagButton, TagButtonSkeleton } from '@/shared/ui/Buttons'
-import { TextLink } from '@/shared/ui/Buttons/TextLink'
+import { TextLink } from '@/shared/ui/Buttons'
 import { SectionIndex } from '@/shared/ui/SectionIndex'
 
 import { SPECIALISTS_FILTER_CODES } from './specialistsFilters.ts'
 
 import './SpecialistsSection.scss'
 import { useScreenLayout } from '@/shared/lib/useScreenLayout.ts'
+import type { SymptomCode } from '@/shared/api'
+import type { Psychologist } from '@/entities/specialist'
 
 const SLIDER_GAP = 16
 const PAGE_SIZE = 5

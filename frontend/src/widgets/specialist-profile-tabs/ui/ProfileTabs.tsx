@@ -3,14 +3,15 @@ import classNames from 'classnames'
 import { useTranslation } from 'react-i18next'
 
 import { Tab } from '@/shared/ui/Tab'
-import type { SpecialistProfile } from '@/entities/specialist/modal/specialist.ts'
-import type { PsychologistReview } from '@/entities/review/model/review.ts'
+import type { SpecialistProfile } from '@/entities/specialist'
+import type { PsychologistReview } from '@/entities/review'
 
 import './ProfileTabs.scss'
-import { ReviewsCard } from './ReviewsCard/ReviewsCard'
+
 import { AboutCard } from './AboutCard'
 import { EducationCard } from './EducationCard'
 import { SpecializationsCard } from './SpecializationsCard'
+import { ReviewsCard } from './ReviewsCard/ReviewsCard'
 
 type ProfileSection = 'basicInf' | 'reviews'
 

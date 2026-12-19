@@ -1,14 +1,15 @@
 import { createApi } from '@reduxjs/toolkit/query/react'
+import { baseQueryWithReauth, type Booking, type SymptomCode } from '@/shared/api'
 
-import type { Booking } from '../../../shared/api/types/booking.ts'
 import type {
     FeaturedPsychologist,
     GetPsychologistsParams,
     Psychologist,
-    SymptomCode,
-} from '../../specialist/modal/psychologist.ts'
-import type { SpecialistMeResponse, SpecialistProfile } from '../../specialist/modal/specialist.ts'
-import { baseQueryWithReauth } from '../../../shared/api/baseQueryWithReauth.ts'
+} from '@/entities/specialist/model/psychologist.ts'
+import type {
+    SpecialistMeResponse,
+    SpecialistProfile,
+} from '@/entities/specialist/model/specialist.ts'
 import { normalizeCertificates } from './normalizeCertificates.ts'
 
 export const psychologistsApi = createApi({

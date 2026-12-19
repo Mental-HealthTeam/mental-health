@@ -1,8 +1,7 @@
 import { useTranslation } from 'react-i18next'
 
-import type { ClientSessionsFilter } from '@/entities/client/api/clientCabinetApi.ts'
 import { TagButton } from '@/shared/ui/Buttons'
-
+import type { ClientSessionsFilter } from '@/entities/client'
 import './ClientSessionFilters.scss'
 
 const FILTERS = ['all', 'scheduled', 'completed', 'saved'] as const

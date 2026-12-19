@@ -3,9 +3,7 @@ import type { CredentialResponse } from '@react-oauth/google'
 import classNames from 'classnames'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-
-import { useGoogleLoginMutation } from '@/shared/api/authApi.ts'
-import type { UserPublic } from '@/shared/api/types/auth.ts'
+import { useGoogleLoginMutation, type UserPublic } from '@/shared/api'
 import { OutlineButton } from '@/shared/ui/Buttons'
 import { GoogleIcon, LogoIcon } from '@/shared/ui/Icons'
 

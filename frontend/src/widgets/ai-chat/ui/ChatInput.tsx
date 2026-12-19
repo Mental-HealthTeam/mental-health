@@ -1,7 +1,7 @@
 import classNames from 'classnames'
 import './ChatInput.scss'
 import { useEffect, useRef, useState, type SubmitEvent } from 'react'
-import { ArrowTopIcon } from '@/shared/ui/Icons/ArrowTopIcon.tsx'
+import { ArrowTopIcon } from '@/shared/ui/Icons'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/shared/ui/Button'
 

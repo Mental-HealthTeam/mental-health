@@ -2,7 +2,7 @@ import classNames from 'classnames'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import type { PsychologistReview } from '@/entities/review/model/review.ts'
+import type { PsychologistReview } from '@/entities/review'
 import { ArrowButton } from '@/shared/ui/Buttons'
 import { Skeleton } from '@/shared/ui/Skeleton'
 

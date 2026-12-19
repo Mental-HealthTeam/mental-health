@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import type { BookingRetryInfo } from '@/shared/api/types/bookingRetryInfo.ts'
+import type { BookingRetryInfo } from '@/shared/api'
 
 import './PaymentCancelContent.scss'
 import { PaymentCancelBookingCard } from './PaymentCancelBookingCard'

@@ -5,10 +5,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 
 import { Header } from '@/widgets/header'
 import { BackButton } from '@/shared/ui/Buttons'
-import {
-    useGetBookingByIdQuery,
-    useGetPsychologistByIdQuery,
-} from '@/entities/review/api/psychologistsApi.ts'
+import { useGetBookingByIdQuery, useGetPsychologistByIdQuery } from '@/entities/specialist'
 
 import './SuccessPage.scss'
 

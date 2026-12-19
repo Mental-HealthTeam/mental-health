@@ -3,10 +3,7 @@ import { skipToken } from '@reduxjs/toolkit/query'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 
-import {
-    useCreateCheckoutMutation,
-    useGetBookingRetryInfoQuery,
-} from '@/features/book-session/api/bookingsApi.ts'
+import { useCreateCheckoutMutation, useGetBookingRetryInfoQuery } from '@/features/book-session'
 
 import { isExpiredCheckoutError } from './isExpiredCheckoutError.ts'
 

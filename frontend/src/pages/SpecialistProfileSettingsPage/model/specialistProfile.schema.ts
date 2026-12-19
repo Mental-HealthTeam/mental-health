@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { SymptomCode } from '../../../entities/specialist/modal/psychologist.ts'
+import type { SymptomCode } from '@/shared/api'
 
 const required = 'validation.required'
 

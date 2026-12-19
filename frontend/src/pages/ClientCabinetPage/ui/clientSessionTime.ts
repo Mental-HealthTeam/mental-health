@@ -1,4 +1,4 @@
-import type { SessionBooking } from '@/shared/api/types/session.ts'
+import type { SessionBooking } from '@/shared/api'
 import { formatDate, formatTime } from '@/shared/lib/date.ts'
 
 export const JOIN_BEFORE_START_MS = 10 * 60_000

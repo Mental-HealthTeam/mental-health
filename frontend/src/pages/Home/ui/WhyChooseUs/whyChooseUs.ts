@@ -1,5 +1,4 @@
 import type { ComponentType } from 'react'
-
 import {
     BalanceIcon,
     CreateIcon,
@@ -7,10 +6,8 @@ import {
     LearnIcon,
     SearchSpecialistIcon,
     SupportIcon,
-} from '../../../../shared/ui/Icons/WhyChoosePlatform'
-
-import type { IconProps } from '../../../../shared/ui/Icons/WhyChoosePlatform'
-
+    type IconProps,
+} from '@/shared/ui/Icons'
 type WhyChooseUsItemId =
     'relationships' | 'specialists' | 'space' | 'learning' | 'support' | 'balance'
 

@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import { useGetPsychologistsQuery } from '@/entities/review/api/psychologistsApi.ts'
+import { useGetPsychologistsQuery } from '@/entities/specialist'
 
 import { SpecialistCard, SpecialistCardSkeleton } from '@/widgets/specialist-card'
 import { OutlineButton } from '@/shared/ui/Buttons'

@@ -5,7 +5,7 @@ import { ContactSection } from './ui/ContactSection/ContactSection'
 import { Hero } from './ui/Hero/Hero'
 
 import { SpecialistsSection } from './ui/SpecialistsSection/SpecialistsSection'
-
+import { SpecialistCard } from '@/widgets/specialist-card'
 import { ReviewsSection } from './ui/ReviewsSection/ReviewsSection'
 import { FaqSection } from './ui/FaqSection/FaqSection'
 import { WhyChooseUs } from '@/pages/Home/ui/WhyChooseUs/WhyChooseUs.tsx'
@@ -44,7 +44,7 @@ export const Home = () => {
 
             <Footer />
 
-            <AiChat />
+            <AiChat SpecialistCard={SpecialistCard} />
         </div>
     )
 }

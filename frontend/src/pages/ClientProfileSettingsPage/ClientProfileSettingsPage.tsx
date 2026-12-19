@@ -1,21 +1,18 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useBlocker, useNavigate } from 'react-router-dom'
-
+import { useClientProfileQuery } from '@/entities/client'
 import { Container } from '@/shared/ui/Container'
 import { Footer } from '@/widgets/footer'
-import { Header } from '@/widgets/header'
 import { BackButton } from '@/shared/ui/Buttons'
-
+import { Header, cabinetClientNavigationItems } from '@/widgets/header'
 import { PageLoadingOverlay } from '@/shared/ui/PageLoadingOverlay'
-import { cabinetClientNavigationItems } from '@/widgets/header/model/navigation.ts'
 import {
     useDeleteAvatarMutation,
     useUpdateProfileMutation,
     useUploadAvatarMutation,
-} from '@/shared/api/authApi.ts'
-import { useClientProfileQuery } from '@/entities/client/api/clientCabinetApi.ts'
-import type { UserProfile } from '@/shared/api/types/auth.ts'
+    type UserProfile,
+} from '@/shared/api'
 import { trackEvent } from '@/shared/lib/analytics.ts'
 
 import './ClientProfileSettingsPage.scss'

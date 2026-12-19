@@ -1,15 +1,12 @@
 import { configureStore } from '@reduxjs/toolkit'
 import { setupListeners } from '@reduxjs/toolkit/query'
 
-import { psychologistsApi } from '@/entities/review/api/psychologistsApi.ts'
-
-import { specialistProfileReducer } from './slices/specialistProfileSlice'
-import { authReducer } from './slices/authSlice'
-import { authApi } from '@/shared/api/authApi.ts'
-import { bookingReducer } from '../../features/book-session/model/bookingSlice.ts'
-import { bookingsApi } from '@/features/book-session/api/bookingsApi.ts'
-import { reviewsApi } from '@/entities/specialist/api/reviewsApi.ts'
+import { specialistProfileReducer } from '@/entities/specialist'
 import { aiChatReducer } from '@/features/ai-chat'
+import { psychologistsApi } from '@/entities/specialist'
+import { reviewsApi } from '@/entities/review'
+import { bookingReducer, bookingsApi } from '@/features/book-session'
+import { authApi, authReducer } from '@/shared/api'
 
 export const store = configureStore({
     reducer: {

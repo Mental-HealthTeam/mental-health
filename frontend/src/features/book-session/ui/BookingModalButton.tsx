@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import type { Slot } from '@/entities/specialist/modal/specialist.ts'
+import type { Slot } from '@/entities/specialist'
 import type { SelectionSource } from '@/shared/lib/analytics.ts'
 
 import { PrimaryButton } from '@/shared/ui/Buttons'

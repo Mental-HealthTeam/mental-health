@@ -1,6 +1,6 @@
 import { fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 
-import { authApi } from '@/shared/api/authApi.ts'
+import { authApi } from '@/shared/api'
 
 type ContactRequest = {
     name: string

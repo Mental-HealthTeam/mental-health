@@ -1,14 +1,20 @@
 import { useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 
-import { useAppDispatch, useAppSelector } from '../../../../app/hooks.ts'
 import { requestBookingResume, restoreBooking, setBookingDraft } from '../../model/bookingSlice.ts'
-import { updateSpecialistProfile } from '../../../../app/store/slices/specialistProfileSlice.ts'
 
 import { useCreateBookingMutation, useCreateCheckoutMutation } from '../../api/bookingsApi.ts'
-import { psychologistsApi } from '../../../../entities/review/api/psychologistsApi.ts'
 
-import type { CreateBookingRequest } from '../../../../shared/api/types/booking.ts'
+import type { CreateBookingRequest } from '@/shared/api'
+
+import type { ThunkDispatch, UnknownAction } from '@reduxjs/toolkit'
+import { useDispatch, useSelector } from 'react-redux'
+
+import {
+    psychologistsApi,
+    selectSpecialistProfile,
+    updateSpecialistProfile,
+} from '@/entities/specialist'
 
 const isSameTime = (first: string, second: string) => {
     const firstTime = Date.parse(first)
@@ -24,6 +30,9 @@ type Props = {
     onClose: () => void
     onCheckoutReady: (checkoutUrl: string) => void
 }
+type PsychologistsApiState = {
+    [psychologistsApi.reducerPath]: ReturnType<typeof psychologistsApi.reducer>
+}
 
 export const useBookingSubmit = ({
     psychologistId,
@@ -32,11 +41,11 @@ export const useBookingSubmit = ({
     onClose,
     onCheckoutReady,
 }: Props) => {
-    const dispatch = useAppDispatch()
+    const dispatch = useDispatch<ThunkDispatch<PsychologistsApiState, unknown, UnknownAction>>()
     const navigate = useNavigate()
     const location = useLocation()
 
-    const profile = useAppSelector((state) => state.specialistProfile.profile)
+    const profile = useSelector(selectSpecialistProfile)
 
     const submittingRef = useRef(false)
 
@@ -173,15 +182,10 @@ export const useBookingSubmit = ({
 
             const booking = bookingResult.data
 
-            // Бронирование успешно создано.
-            // Сразу исключаем занятый слот из Redux и RTK Query.
             removeBookedSlot(booking.selected_time)
 
-            // Сохраняем ID созданного бронирования в Redux
-            // для текущего процесса оплаты.
             dispatch(restoreBooking(booking))
 
-            // Создаём checkout только после успешного бронирования.
             const checkoutResult = await createCheckout({
                 booking_id: booking.booking_id,
             })

@@ -1,10 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-
-import { useAppDispatch } from '@/app/hooks.ts'
-import { openAiChat } from '@/features/ai-chat/model/aiChatSlice.ts'
+import { openAiChat } from '@/features/ai-chat'
+import { useGetFeaturedPsychologistQuery } from '@/entities/specialist'
+import { useDispatch } from 'react-redux'
 import { whyUsCards } from '@/pages/Home/ui/WhyUs/whyUs.ts'
-import { useGetFeaturedPsychologistQuery } from '@/entities/review/api/psychologistsApi.ts'
 
 import featuredFemaleImage from '../../../../assets/images/featured-female.png'
 import featuredMaleImage from '../../../../assets/images/featured-male.png'
@@ -18,7 +17,7 @@ import { SectionIndex } from '@/shared/ui/SectionIndex'
 import './WhyUs.scss'
 
 export const WhyUs = () => {
-    const dispatch = useAppDispatch()
+    const dispatch = useDispatch()
     const { t, i18n } = useTranslation('whyUs')
     const lang = (i18n.resolvedLanguage ?? i18n.language).split('-')[0] === 'en' ? 'en' : 'uk'
 

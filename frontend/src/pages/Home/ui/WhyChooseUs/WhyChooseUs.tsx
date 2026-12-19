@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 
 import { whyChooseUs } from './whyChooseUs.ts'
-import { useAppDispatch } from '@/app/hooks.ts'
+import { useDispatch } from 'react-redux'
 import { openAiChat } from '@/features/ai-chat'
 
 import { PrimaryButton } from '@/shared/ui/Buttons'
@@ -12,7 +12,7 @@ import './WhyChooseUs.scss'
 
 export const WhyChooseUs = () => {
     const { t } = useTranslation('whyChooseUs')
-    const dispatch = useAppDispatch()
+    const dispatch = useDispatch()
 
     const handleOpenChat = () => {
         dispatch(openAiChat())

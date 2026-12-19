@@ -2,13 +2,13 @@ import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'motion/react'
 
-import { useGetSymptomCodesQuery } from '../../../entities/review/api/psychologistsApi.ts'
-import type { SymptomCode } from '../../../entities/specialist/modal/psychologist.ts'
+import { useGetSymptomCodesQuery } from '@/entities/specialist'
 
-import { PrimaryButton, TagButton, TagButtonSkeleton } from '../../../shared/ui/Buttons'
-import { CloseAiChatIcon } from '../../../shared/ui/Icons/CloseAiChatIcon.tsx'
+import { PrimaryButton, TagButton, TagButtonSkeleton } from '@/shared/ui/Buttons'
+import { CloseAiChatIcon } from '@/shared/ui/Icons'
 
 import './ClientTopicsField.scss'
+import type { SymptomCode } from '@/shared/api'
 
 type Props = {
     selectedTopics: SymptomCode[]

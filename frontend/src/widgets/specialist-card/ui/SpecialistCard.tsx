@@ -2,7 +2,7 @@ import classNames from 'classnames'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 
-import type { Psychologist } from '@/entities/specialist/modal/psychologist.ts'
+import type { Psychologist } from '@/entities/specialist'
 import type { SelectionSource } from '@/shared/lib/analytics.ts'
 
 import { BookingModalButton } from '@/features/book-session'

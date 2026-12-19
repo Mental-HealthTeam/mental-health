@@ -1,37 +1,48 @@
 import classNames from 'classnames'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type ComponentType } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { useAppDispatch, useAppSelector } from '../../../app/hooks.ts'
+import { useGetPsychologistByIdQuery, type Psychologist } from '@/entities/specialist'
 import {
     GREETING_ID,
     searchPsychologists,
     sendUserMessage,
-} from '../../../features/ai-chat/model/aiChatSlice.ts'
-import { useGetPsychologistByIdQuery } from '../../../entities/review/api/psychologistsApi.ts'
-import type { Psychologist } from '../../../entities/specialist/modal/psychologist.ts'
-import { formatChatDate } from '../../../shared/lib/date.ts'
+    useAiChatDispatch,
+    useAiChatSelector,
+} from '@/features/ai-chat'
+import { formatChatDate } from '@/shared/lib/date.ts'
+import { Button } from '@/shared/ui/Button'
+import { PrimaryButton } from '@/shared/ui/Buttons'
+import { ArrowIcon, SparkIcon } from '@/shared/ui/Icons'
 
-import { SpecialistCard } from '../../specialist-card'
-
-import { PrimaryButton } from '../../../shared/ui/Buttons'
-import { ArrowIcon, SparkIcon } from '../../../shared/ui/Icons'
 import { ChatMessage } from './ChatMessage.tsx'
 import { TypingIndicator } from './TypingIndicator.tsx'
 
 import './MessageList.scss'
-import { Button } from '@/shared/ui/Button'
+
+export type SpecialistCardComponent = ComponentType<
+    Omit<Psychologist, 'methods'> & {
+        variant: 'compact'
+        selectionSource: 'ai'
+    }
+>
 
 type Props = {
     className?: string
+    SpecialistCard: SpecialistCardComponent
 }
 
 type RecommendedSpecialistCardProps = {
     specialist: Psychologist
     lang: 'uk' | 'en'
+    SpecialistCard: SpecialistCardComponent
 }
 
-const RecommendedSpecialistCard = ({ specialist, lang }: RecommendedSpecialistCardProps) => {
+const RecommendedSpecialistCard = ({
+    specialist,
+    lang,
+    SpecialistCard,
+}: RecommendedSpecialistCardProps) => {
     const { currentData: profile } = useGetPsychologistByIdQuery({
         id: specialist.psychologist_id,
         lang,
@@ -47,18 +58,18 @@ const RecommendedSpecialistCard = ({ specialist, lang }: RecommendedSpecialistCa
     )
 }
 
-export const MessageList = ({ className }: Props) => {
+export const MessageList = ({ className, SpecialistCard }: Props) => {
     const { t, i18n } = useTranslation(['aiChat', 'errors'])
     const lang: 'uk' | 'en' = i18n.resolvedLanguage?.startsWith('en') ? 'en' : 'uk'
 
-    const messages = useAppSelector((state) => state.aiChat.messages)
-    const status = useAppSelector((state) => state.aiChat.status)
-    const error = useAppSelector((state) => state.aiChat.error)
-    const errorSource = useAppSelector((state) => state.aiChat.errorSource)
-    const lastUserText = useAppSelector((state) => state.aiChat.lastUserText)
-    const readyForSearch = useAppSelector((state) => state.aiChat.matchData?.ready_for_search)
+    const messages = useAiChatSelector((state) => state.aiChat.messages)
+    const status = useAiChatSelector((state) => state.aiChat.status)
+    const error = useAiChatSelector((state) => state.aiChat.error)
+    const errorSource = useAiChatSelector((state) => state.aiChat.errorSource)
+    const lastUserText = useAiChatSelector((state) => state.aiChat.lastUserText)
+    const readyForSearch = useAiChatSelector((state) => state.aiChat.matchData?.ready_for_search)
 
-    const dispatch = useAppDispatch()
+    const dispatch = useAiChatDispatch()
     const endRef = useRef<HTMLDivElement>(null)
 
     const firstCreatedAt = messages[0].createdAt
@@ -105,6 +116,7 @@ export const MessageList = ({ className }: Props) => {
                                     key={specialist.psychologist_id}
                                     specialist={specialist}
                                     lang={lang}
+                                    SpecialistCard={SpecialistCard}
                                 />
                             ))}
                         </div>
@@ -149,9 +161,7 @@ export const MessageList = ({ className }: Props) => {
                         variant="secondary"
                         ariaLabel={t('messageList.retry')}
                         onClick={handleRetry}
-                    >
-                        {t('messageList.retry')}
-                    </Button>
+                    />
                 </div>
             )}
 

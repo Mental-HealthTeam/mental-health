@@ -2,7 +2,7 @@ import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/tool
 import { createMessage } from './createMessage.ts'
 import type { MatchData } from '@/features/ai-chat/api/aiChat.ts'
 import { streamChatMessage } from '@/features/ai-chat/api/chatApi.ts'
-import type { Psychologist } from '@/entities/specialist/modal/psychologist.ts'
+import type { Psychologist } from '@/entities/specialist'
 
 export type MessageAuthor = 'bot' | 'user'
 

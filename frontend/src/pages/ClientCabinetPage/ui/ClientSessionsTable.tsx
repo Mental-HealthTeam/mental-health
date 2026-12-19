@@ -3,14 +3,14 @@ import { motion, useReducedMotion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch } from 'react-redux'
 
-import { useCancelBookingMutation } from '@/features/book-session/api/bookingsApi.ts'
+import { useCancelBookingMutation } from '@/features/book-session'
 import {
     clientCabinetApi,
     useClientSessionsQuery,
     useSetSessionSavedMutation,
     type ClientSessionsFilter,
-} from '@/entities/client/api/clientCabinetApi.ts'
-import type { SessionBooking } from '@/shared/api/types/session.ts'
+} from '@/entities/client'
+import type { SessionBooking } from '@/shared/api'
 import {
     ApiErrorResolver,
     type BookingCancellationErrorKey,

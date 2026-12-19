@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-
-import type { SessionBooking } from '@/shared/api/types/session.ts'
+import type { SessionBooking } from '@/shared/api'
 import { Avatar } from '@/shared/ui/Avatar'
 import { OutlineButton, PrimaryButton, SaveButton } from '@/shared/ui/Buttons'
 import {

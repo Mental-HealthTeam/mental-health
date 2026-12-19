@@ -1,8 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
-import type {
-    SpecialistProfile,
-    SpecialistReview,
-} from '../../../entities/specialist/modal/specialist.ts'
+import type { SpecialistProfile, SpecialistReview } from '@/entities/specialist/model/specialist.ts'
 
 export type ReviewCategory = 'anxiety' | 'stress' | 'relationships' | 'depression' | 'self-esteem'
 
@@ -44,4 +41,6 @@ export const {
     clearSpecialistProfile,
 } = specialistProfileSlice.actions
 
+export const selectSpecialistProfile = (state: { specialistProfile: SpecialistProfileState }) =>
+    state.specialistProfile.profile
 export const specialistProfileReducer = specialistProfileSlice.reducer

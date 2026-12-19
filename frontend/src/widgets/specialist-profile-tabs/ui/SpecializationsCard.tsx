@@ -1,10 +1,10 @@
 import classNames from 'classnames'
-import { BalanceIcon } from '../../../shared/ui/Icons/WhyChoosePlatform'
-import { SectionLabel } from '../../../shared/ui/SectionLabel'
+import { BalanceIcon } from '@/shared/ui/Icons'
+import type { SymptomCode } from '@/shared/api'
+import { SectionLabel } from '@/shared/ui/SectionLabel'
 import './SpecializationsCard.scss'
-import { Tag } from '../../../shared/ui/Tag'
+import { Tag } from '@/shared/ui/Tag'
 import { useTranslation } from 'react-i18next'
-import type { SymptomCode } from '../../../entities/specialist/modal/psychologist.ts'
 
 type Props = {
     className?: string

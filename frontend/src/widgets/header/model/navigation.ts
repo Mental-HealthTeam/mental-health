@@ -49,12 +49,3 @@ export const catalogNavigationItems: HeaderNavigationItem[] = [
     { type: 'anchor', key: 'catalogSearch', href: '#search' },
     { type: 'anchor', key: 'catalogList', href: '#catalog' },
 ]
-
-export const footerNavigationItems: NavigationItem[] = [
-    { key: 'home', href: '#home' },
-    { key: 'about', href: '#about' },
-    { key: 'psychologists', href: '#psychologists' },
-    { key: 'howItWorks', href: '#how-it-works' },
-    { key: 'reviews', href: '#reviews' },
-    { key: 'contact', href: '#contact' },
-]

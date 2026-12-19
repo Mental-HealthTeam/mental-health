@@ -1,4 +1,4 @@
-import type { CertificateItem } from '../../specialist/modal/specialist.ts'
+import type { CertificateItem } from '@/entities/specialist/model/specialist.ts'
 
 export const normalizeCertificates = (items?: CertificateItem[] | null): string[] =>
     (items ?? [])

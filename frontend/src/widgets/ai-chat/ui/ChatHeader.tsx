@@ -1,8 +1,8 @@
 import classNames from 'classnames'
 
-import { CloseAiChatIcon } from '../../../shared/ui/Icons/CloseAiChatIcon.tsx'
+import { CloseAiChatIcon } from '@/shared/ui/Icons'
 import AvatarAi from '../../../assets/avatars/avatar-ai.png'
-import { Avatar } from '../../../shared/ui/Avatar'
+import { Avatar } from '@/shared/ui/Avatar'
 
 import './ChatHeader.scss'
 import { useTranslation } from 'react-i18next'

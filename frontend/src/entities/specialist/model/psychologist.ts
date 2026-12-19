@@ -1,21 +1,4 @@
-export type SymptomCode =
-    | 'anxiety'
-    | 'burnout'
-    | 'relationship'
-    | 'stress'
-    | 'grief'
-    | 'self_esteem'
-    | 'low_mood'
-    | 'sleep'
-    | 'family'
-    | 'anger'
-    | 'trauma'
-    | 'addiction'
-    | 'eating'
-    | 'loneliness'
-    | 'identity'
-    | 'work_career'
-    | 'motivation'
+import type { SymptomCode } from '@/shared/api'
 
 export type PsychologistTimeSlot = {
     time: string

@@ -1,13 +1,10 @@
 import { useTranslation } from 'react-i18next'
 
-import type { SymptomCode } from '@/entities/specialist/modal/psychologist.ts'
-
 import { Avatar } from '@/shared/ui/Avatar'
 import { OutlineButton } from '@/shared/ui/Buttons'
-
-import { ClientProfileCardSkeleton } from '@/shared/ui/ProfileCardSkeleton/ClientProfileCardSkeleton.tsx'
-
+import { ClientProfileCardSkeleton } from '@/shared/ui/ProfileCardSkeleton'
 import './ClientProfileCard.scss'
+import type { SymptomCode } from '@/shared/api'
 
 export type ClientRequest = {
     code: SymptomCode

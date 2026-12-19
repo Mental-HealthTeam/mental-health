@@ -1,5 +1,5 @@
-import type { SymptomCode } from '../../../entities/specialist/modal/psychologist.ts'
 import type { SpecialistProfilePayload } from './specialistProfile.schema.ts'
+import type { SymptomCode } from '@/shared/api'
 
 export type SpecialistProfileValues = {
     name: string

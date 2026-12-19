@@ -4,15 +4,14 @@ import { useTranslation } from 'react-i18next'
 import { useReducedMotion } from 'framer-motion'
 
 import './MySessions.scss'
-import type { SessionItem } from '../../../../shared/api/types/session.ts'
-import { Tab } from '../../../../shared/ui/Tab'
+import { Tab } from '@/shared/ui/Tab'
 import { SessionCard } from '../SessionCard/SessionCard'
 import { getSessionKey, getSessionStatus, isVisibleSession } from '../../lib/session.ts'
-import { formatDate } from '../../../../shared/lib/date.ts'
-import { OutlineButton } from '../../../../shared/ui/Buttons'
-import { useGetPsychologistSessionsQuery } from '../../../../entities/review/api/specialistProfileApi.ts'
+import { formatDate } from '@/shared/lib/date.ts'
+import { OutlineButton } from '@/shared/ui/Buttons'
 import { MySessionsSkeleton } from './MySessionsSkeleton/MySessionsSkeleton'
-
+import type { SessionItem } from '@/shared/api'
+import { useGetPsychologistSessionsQuery } from '@/entities/specialist'
 type Props = {
     className?: string
 }

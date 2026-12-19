@@ -22,5 +22,5 @@ export const authSlice = createSlice({
 })
 
 export const { sessionExpired, sessionRestored } = authSlice.actions
-
+export const selectSessionExpired = (state: { auth: InitialState }) => state.auth.sessionExpired
 export const authReducer = authSlice.reducer

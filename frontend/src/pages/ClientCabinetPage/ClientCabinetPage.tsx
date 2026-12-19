@@ -1,16 +1,15 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-
+import { useClientProfileQuery } from '@/entities/client'
 import { AiChat } from '@/widgets/ai-chat'
 import { Footer } from '@/widgets/footer'
-import { Header } from '@/widgets/header'
-import { cabinetClientNavigationItems } from '@/widgets/header/model/navigation.ts'
-import { useClientProfileQuery } from '@/entities/client/api/clientCabinetApi.ts'
+import { Header, cabinetClientNavigationItems } from '@/widgets/header'
+
 import { BackButton } from '@/shared/ui/Buttons'
 import { Container } from '@/shared/ui/Container'
 import { trackEvent } from '@/shared/lib/analytics.ts'
-
+import { SpecialistCard } from '@/widgets/specialist-card'
 import './ClientCabinetPage.scss'
 import { ClientSessionsTable } from './ui/ClientSessionsTable.tsx'
 import { ClientProfileCard, type ClientRequest } from './ui/ClientProfileCard.tsx'
@@ -88,7 +87,7 @@ export const ClientCabinetPage = () => {
             </main>
 
             <Footer variant="page" />
-            <AiChat />
+            <AiChat SpecialistCard={SpecialistCard} />
         </div>
     )
 }

@@ -1,5 +1,5 @@
-import { useAppSelector } from '../hooks.ts'
-import { useMeQuery } from '@/shared/api/authApi.ts'
+import { useAppSelector } from '../store/hooks.ts'
+import { useMeQuery } from '@/shared/api'
 
 export const useRequireAuth = () => {
     const sessionExpired = useAppSelector((state) => state.auth.sessionExpired)

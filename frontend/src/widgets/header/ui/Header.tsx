@@ -3,8 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import classNames from 'classnames'
 
-import { useAppDispatch } from '@/app/hooks.ts'
-import { openAiChat } from '@/features/ai-chat/model/aiChatSlice.ts'
+import { openAiChat } from '@/features/ai-chat'
 
 import { Container } from '@/shared/ui/Container'
 import { OutlineButton, PrimaryButton } from '@/shared/ui/Buttons'
@@ -18,11 +17,12 @@ import {
 } from '@/widgets/header/model/navigation.ts'
 
 import './Header.scss'
-import { useMeQuery } from '@/shared/api/authApi.ts'
+import { useMeQuery } from '@/shared/api'
 import { UserMenu } from './UserMenu.tsx'
 
 import { LanguageSwitcher } from './LanguageSwitcher.tsx'
 import { useLogout } from '../model/useLogout.ts'
+import { useDispatch } from 'react-redux'
 
 type Props = {
     variant?: 'landing' | 'page'
@@ -38,7 +38,7 @@ export const Header = ({
     className,
 }: Props) => {
     const { pathname } = useLocation()
-    const dispatch = useAppDispatch()
+    const dispatch = useDispatch()
     const { data: user, isLoading } = useMeQuery()
     const navigate = useNavigate()
 

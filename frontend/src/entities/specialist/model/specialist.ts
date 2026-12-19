@@ -1,7 +1,6 @@
-import type { SymptomCode } from './psychologist.ts'
+import type { Rating, SymptomCode } from '@/shared/api'
 
 export type Language = 'uk' | 'en'
-export type Rating = 1 | 2 | 3 | 4 | 5
 
 export type SpecialistBio = {
     about: string
