@@ -1,13 +1,11 @@
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 
-import { useAppSelector } from '../../app/hooks'
-import { Container } from '../../components/Container'
-import { LoginForm } from '../../components/LoginForm'
-import { BackButton } from '../../components/UI/Buttons'
-import { useMeQuery } from '../../services/authApi'
-import type { Role } from '../../types/auth'
-
+import { Container } from '@/shared/ui/Container'
+import { BackButton } from '@/shared/ui/Buttons'
+import { selectSessionExpired, useMeQuery, type Role } from '@/shared/api'
 import './SignIn.scss'
+import { LoginForm } from './ui/LoginForm'
+import { useSelector } from 'react-redux'
 
 type SignInState = {
     from?: string
@@ -27,7 +25,8 @@ const getHomePath = (role: Role) => {
 
 export const SignIn = () => {
     const { data: user, isLoading, isError } = useMeQuery()
-    const sessionExpired = useAppSelector((state) => state.auth.sessionExpired)
+    const sessionExpired = useSelector(selectSessionExpired)
+
     const navigate = useNavigate()
     const location = useLocation()
 

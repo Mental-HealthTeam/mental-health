@@ -2,22 +2,21 @@ import { useEffect, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
-import { Footer } from '../../components/Footer'
-import { Header } from '../../components/Header'
-import { Container } from '../../components/Container'
-import { AiChat } from '../../components/AiChat'
-import { SpecialistProfileCard } from '../../components/specialist/SpecialistProfileCard'
-import { ProfileTabs } from '../../components/specialist/ProfileTabs'
-import { MySessions } from './components/MySessions'
-import { OutlineButton } from '../../components/UI/Buttons'
-import { BackButton } from '../../components/UI/Buttons/BackButton'
-
+import { Footer } from '@/widgets/footer'
+import { Container } from '@/shared/ui/Container'
+import { AiChat } from '@/widgets/ai-chat'
+import { SpecialistProfileCard } from '@/widgets/specialist-profile-card'
+import { ProfileTabs } from '@/widgets/specialist-profile-tabs'
+import { MySessions } from '@/pages/SpecialistCabinet/ui/MySessions'
+import { OutlineButton } from '@/shared/ui/Buttons'
+import { BackButton } from '@/shared/ui/Buttons'
+import { SpecialistCard } from '@/widgets/specialist-card'
 import './SpecialistCabinet.scss'
-import { useMeQuery } from '../../services/authApi'
-import { localizeProfile } from '../../utils/localizeProfile'
-import { useGetSpecialistMeQuery } from '../../services/specialistProfileApi'
-import { ClientProfileCardSkeleton } from '../../components/ClientProfileCard/ClientProfileCardSkeleton'
-import { cabinetSpecialistNavigationItems } from '../../constants/navigation'
+import { localizeProfile } from './lib/localizeProfile.ts'
+import { ClientProfileCardSkeleton } from '@/shared/ui/ProfileCardSkeleton'
+import { useMeQuery } from '@/shared/api'
+import { useGetSpecialistMeQuery } from '@/entities/specialist'
+import { Header, cabinetSpecialistNavigationItems } from '@/widgets/header'
 
 export const SpecialistCabinet = () => {
     const navigate = useNavigate()
@@ -109,7 +108,7 @@ export const SpecialistCabinet = () => {
 
             <Footer variant="page" />
 
-            <AiChat />
+            <AiChat SpecialistCard={SpecialistCard} />
         </div>
     )
 }

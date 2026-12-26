@@ -1,29 +1,27 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useBlocker, useNavigate } from 'react-router-dom'
-
-import {
-    ClientProfileForm,
-    type ClientProfileSubmit,
-    type ClientProfileValues,
-} from '../../components/ClientProfileForm'
-import { Container } from '../../components/Container'
-import { Footer } from '../../components/Footer'
-import { Header } from '../../components/Header'
-import { BackButton } from '../../components/UI/Buttons'
-import { ConfirmModal } from '../../components/UI/ConfirmModal'
-import { PageLoadingOverlay } from '../../components/UI/PageLoadingOverlay'
-import { cabinetClientNavigationItems } from '../../constants/navigation'
+import { useClientProfileQuery } from '@/entities/client'
+import { Container } from '@/shared/ui/Container'
+import { Footer } from '@/widgets/footer'
+import { BackButton } from '@/shared/ui/Buttons'
+import { Header, cabinetClientNavigationItems } from '@/widgets/header'
+import { PageLoadingOverlay } from '@/shared/ui/PageLoadingOverlay'
 import {
     useDeleteAvatarMutation,
     useUpdateProfileMutation,
     useUploadAvatarMutation,
-} from '../../services/authApi'
-import { useClientProfileQuery } from '../../services/clientCabinetApi'
-import type { UserProfile } from '../../types/auth'
-import { trackEvent } from '../../utils/analytics'
+    type UserProfile,
+} from '@/shared/api'
+import { trackEvent } from '@/shared/lib/analytics.ts'
 
 import './ClientProfileSettingsPage.scss'
+import { ConfirmModal } from '@/shared/ui/Modal'
+import {
+    ClientProfileForm,
+    type ClientProfileSubmit,
+    type ClientProfileValues,
+} from './ui/ClientProfileForm.tsx'
 
 type ProfileEditorProps = {
     user: UserProfile

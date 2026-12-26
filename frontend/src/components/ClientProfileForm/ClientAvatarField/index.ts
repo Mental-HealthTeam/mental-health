@@ -1,1 +1,0 @@
-export { ClientAvatarField } from './ClientAvatarField'

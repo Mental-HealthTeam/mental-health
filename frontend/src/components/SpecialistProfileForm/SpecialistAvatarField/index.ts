@@ -1,1 +1,0 @@
-export { SpecialistAvatarField } from './SpecialistAvatarField'

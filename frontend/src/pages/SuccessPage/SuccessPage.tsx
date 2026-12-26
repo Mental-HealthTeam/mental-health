@@ -3,16 +3,14 @@ import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router-dom'
 
-import { BookingSummaryCard } from '../../components/BookingSummaryCard'
-import { Header } from '../../components/Header'
-import { BackButton } from '../../components/UI/Buttons'
-import {
-    useGetBookingByIdQuery,
-    useGetPsychologistByIdQuery,
-} from '../../services/psychologistsApi'
+import { Header } from '@/widgets/header'
+import { BackButton } from '@/shared/ui/Buttons'
+import { useGetBookingByIdQuery, useGetPsychologistByIdQuery } from '@/entities/specialist'
 
 import './SuccessPage.scss'
-import { MinimalFooter } from '../../components/MinimalFooter'
+
+import { BookingSummaryCard } from './ui/BookingSummaryCard'
+import { MinimalFooter } from '@/widgets/footer'
 
 const POLLING_INTERVAL = 3000
 
