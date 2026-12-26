@@ -8,7 +8,7 @@
     gap: c.$chat-header-gap;
     flex-shrink: 0;
 
-    &__close {
+    &__close.button {
         display: flex;
         justify-content: center;
         align-items: center;

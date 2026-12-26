@@ -308,7 +308,7 @@
 @media (max-width: 1023px) {
     .header {
         &__navigation,
-        &__language-switcher,
+        &__language-switcher.language-switcher,
         &__divider {
             display: none;
         }

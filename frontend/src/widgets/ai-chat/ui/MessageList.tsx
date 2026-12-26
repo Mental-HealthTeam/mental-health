@@ -161,7 +161,9 @@ export const MessageList = ({ className, SpecialistCard }: Props) => {
                         variant="secondary"
                         ariaLabel={t('messageList.retry')}
                         onClick={handleRetry}
-                    />
+                    >
+                        {t('messageList.retry')}
+                    </Button>
                 </div>
             )}
 
