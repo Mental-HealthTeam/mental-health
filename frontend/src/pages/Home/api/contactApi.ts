@@ -1,6 +1,6 @@
 import { fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 
-import { authApi } from '@/shared/api'
+import { baseApi } from '@/shared/api'
 
 type ContactRequest = {
     name: string
@@ -10,7 +10,7 @@ type ContactRequest = {
 
 const contactBaseQuery = fetchBaseQuery({ baseUrl: '/' })
 
-const contactApi = authApi.injectEndpoints({
+const contactApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
         sendContactRequest: builder.mutation<void, ContactRequest>({
             async queryFn(body, api, extraOptions) {

@@ -5,13 +5,13 @@ import type {
 } from '@/entities/specialist/model/specialist.ts'
 
 import {
-    authApi,
+    baseApi,
     type AvailableSlot,
     type PsychologistSessionsResponse,
     type SessionItem,
 } from '@/shared/api'
 
-export const specialistProfileApi = authApi.injectEndpoints({
+export const specialistProfileApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
         getSpecialistMe: builder.query<SpecialistProfile, { lang?: string }>({
             query: ({ lang = 'uk' }) => ({

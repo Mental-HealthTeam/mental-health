@@ -1,5 +1,4 @@
-import { createApi } from '@reduxjs/toolkit/query/react'
-import { baseQueryWithReauth } from './baseQueryWithReauth.ts'
+import { baseApi } from './baseApi'
 import type { UserPublic, UserProfile } from './types/auth.ts'
 import type { SymptomCode } from './types/symptomCode.ts'
 
@@ -10,11 +9,7 @@ type UpdateProfileBody = {
     allow_notifications?: boolean
 }
 
-export const authApi = createApi({
-    reducerPath: 'authApi',
-    baseQuery: baseQueryWithReauth,
-    tagTypes: ['Me', 'SpecialistMe', 'Sessions'],
-
+export const authApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
         me: builder.query<UserPublic, void>({
             query: () => '/auth/me',

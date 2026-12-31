@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useDispatch } from 'react-redux'
-import { authApi, useLogoutMutation } from '@/shared/api'
+import { baseApi, useLogoutMutation } from '@/shared/api'
 
 export const useLogout = () => {
     const dispatch = useDispatch()
@@ -20,7 +20,7 @@ export const useLogout = () => {
                 return
             }
         }
-        dispatch(authApi.util.resetApiState())
+        dispatch(baseApi.util.resetApiState())
         navigate('/', { replace: true })
     }
 

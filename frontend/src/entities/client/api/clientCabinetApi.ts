@@ -1,4 +1,4 @@
-import { authApi, type SessionsResponse, type UserProfile } from '@/shared/api'
+import { baseApi, type SessionsResponse, type UserProfile } from '@/shared/api'
 
 const sessionUrls = {
     all: '/user/sessions',
@@ -19,33 +19,31 @@ type SetSessionSavedResponse = {
     saved: boolean
 }
 
-export const clientCabinetApi = authApi
-    .enhanceEndpoints({ addTagTypes: ['ClientSessions'] })
-    .injectEndpoints({
-        endpoints: (builder) => ({
-            clientProfile: builder.query<UserProfile, void>({
-                query: () => '/users/me',
-                providesTags: ['Me'],
-            }),
-            clientSessions: builder.query<
-                SessionsResponse,
-                { filter: ClientSessionsFilter; lang: 'uk' | 'en' }
-            >({
-                query: ({ filter, lang }) => ({
-                    url: sessionUrls[filter],
-                    params: { lang },
-                }),
-                providesTags: ['ClientSessions'],
-            }),
-            setSessionSaved: builder.mutation<SetSessionSavedResponse, SetSessionSavedRequest>({
-                query: ({ bookingId, saved }) => ({
-                    url: `/user/sessions/${bookingId}/save`,
-                    method: saved ? 'POST' : 'DELETE',
-                }),
-                invalidatesTags: (result) => (result ? ['ClientSessions'] : []),
-            }),
+export const clientCabinetApi = baseApi.injectEndpoints({
+    endpoints: (builder) => ({
+        clientProfile: builder.query<UserProfile, void>({
+            query: () => '/users/me',
+            providesTags: ['Me'],
         }),
-    })
+        clientSessions: builder.query<
+            SessionsResponse,
+            { filter: ClientSessionsFilter; lang: 'uk' | 'en' }
+        >({
+            query: ({ filter, lang }) => ({
+                url: sessionUrls[filter],
+                params: { lang },
+            }),
+            providesTags: ['ClientSessions'],
+        }),
+        setSessionSaved: builder.mutation<SetSessionSavedResponse, SetSessionSavedRequest>({
+            query: ({ bookingId, saved }) => ({
+                url: `/user/sessions/${bookingId}/save`,
+                method: saved ? 'POST' : 'DELETE',
+            }),
+            invalidatesTags: (result) => (result ? ['ClientSessions'] : []),
+        }),
+    }),
+})
 
 export const { useClientProfileQuery, useClientSessionsQuery, useSetSessionSavedMutation } =
     clientCabinetApi
