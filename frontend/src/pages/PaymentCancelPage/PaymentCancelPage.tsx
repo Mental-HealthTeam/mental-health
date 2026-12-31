@@ -1,15 +1,15 @@
 import { useTranslation } from 'react-i18next'
 
-import { Container } from '../../components/Container'
-import { Header } from '../../components/Header'
-import { BackButton } from '../../components/UI/Buttons'
-import { PageLoadingOverlay } from '../../components/UI/PageLoadingOverlay'
-import { PaymentCancelContent } from '../../components/PaymentCancel'
+import { Container } from '@/shared/ui/Container'
+import { Header } from '@/widgets/header'
+import { BackButton } from '@/shared/ui/Buttons'
+import { PageLoadingOverlay } from '@/shared/ui/PageLoadingOverlay'
 
-import { usePaymentCancel } from './hooks/usePaymentCancel'
+import { usePaymentCancel } from './model/usePaymentCancel.ts'
 
 import './PaymentCancelPage.scss'
-import { MinimalFooter } from '../../components/MinimalFooter'
+import { PaymentCancelContent } from './ui/PaymentCancelContent'
+import { MinimalFooter } from '@/widgets/footer'
 
 export const PaymentCancelPage = () => {
     const { t } = useTranslation('paymentCancel')

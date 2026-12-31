@@ -1,0 +1,1 @@
+export { ClientProfileCardSkeleton } from './ClientProfileCardSkeleton'

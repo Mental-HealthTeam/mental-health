@@ -1,1 +1,0 @@
-export { BookingSlotsModal } from './BookingSlotsModal'

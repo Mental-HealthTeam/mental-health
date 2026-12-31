@@ -1,20 +1,19 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
+import { useClientProfileQuery } from '@/entities/client'
+import { AiChat } from '@/widgets/ai-chat'
+import { Footer } from '@/widgets/footer'
+import { Header, cabinetClientNavigationItems } from '@/widgets/header'
 
-import { AiChat } from '../../components/AiChat'
-import { ClientSessionsTable } from '../../components/Catalog/ClientSessionsTable'
-import { ClientProfileCard, type ClientRequest } from '../../components/ClientProfileCard'
-import { ClientProfileCardSkeleton } from '../../components/ClientProfileCard/ClientProfileCardSkeleton'
-import { Container } from '../../components/Container'
-import { Footer } from '../../components/Footer'
-import { Header } from '../../components/Header'
-import { BackButton } from '../../components/UI/Buttons'
-import { cabinetClientNavigationItems } from '../../constants/navigation'
-import { useClientProfileQuery } from '../../services/clientCabinetApi'
-import { trackEvent } from '../../utils/analytics'
-
+import { BackButton } from '@/shared/ui/Buttons'
+import { Container } from '@/shared/ui/Container'
+import { trackEvent } from '@/shared/lib/analytics.ts'
+import { SpecialistCard } from '@/widgets/specialist-card'
 import './ClientCabinetPage.scss'
+import { ClientSessionsTable } from './ui/ClientSessionsTable.tsx'
+import { ClientProfileCard, type ClientRequest } from './ui/ClientProfileCard.tsx'
+import { ClientProfileCardSkeleton } from '@/shared/ui/ProfileCardSkeleton'
 
 export const ClientCabinetPage = () => {
     const { t } = useTranslation('clientCabinet')
@@ -88,7 +87,7 @@ export const ClientCabinetPage = () => {
             </main>
 
             <Footer variant="page" />
-            <AiChat />
+            <AiChat SpecialistCard={SpecialistCard} />
         </div>
     )
 }

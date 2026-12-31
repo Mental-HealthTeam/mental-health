@@ -1,1 +1,1 @@
-export { PsychologistProfile } from './PsychologistProfile'
+export { PsychologistProfile } from './ui/PsychologistProfile.tsx'

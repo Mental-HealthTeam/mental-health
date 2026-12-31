@@ -1,1 +1,0 @@
-export { PaymentCancelContent } from './PaymentCancelContent'
