@@ -1,5 +1,4 @@
-import { createApi } from '@reduxjs/toolkit/query/react'
-import { baseQueryWithReauth, type Booking, type SymptomCode } from '@/shared/api'
+import { baseApi, type Booking, type SymptomCode } from '@/shared/api'
 
 import type {
     FeaturedPsychologist,
@@ -12,13 +11,7 @@ import type {
 } from '@/entities/specialist/model/specialist.ts'
 import { normalizeCertificates } from './normalizeCertificates.ts'
 
-export const psychologistsApi = createApi({
-    reducerPath: 'psychologistsApi',
-
-    baseQuery: baseQueryWithReauth,
-
-    tagTypes: ['MyProfile', 'Sessions'],
-
+export const psychologistsApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
         getPsychologists: builder.query<Psychologist[], GetPsychologistsParams | void>({
             query: (params) => {

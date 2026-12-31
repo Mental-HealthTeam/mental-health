@@ -1,5 +1,4 @@
-import { createApi } from '@reduxjs/toolkit/query/react'
-import { baseQueryWithReauth } from '@/shared/api'
+import { baseApi } from '@/shared/api'
 import type {
     FeaturedReview,
     GetPsychologistReviewsParams,
@@ -14,9 +13,7 @@ type GetFeaturedReviewsParams = {
     limit?: number
 }
 
-export const reviewsApi = createApi({
-    reducerPath: 'reviewsApi',
-    baseQuery: baseQueryWithReauth,
+export const reviewsApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
         getFeaturedReviews: builder.query<FeaturedReview[], GetFeaturedReviewsParams>({
             query: ({ lang, limit = FEATURED_REVIEWS_LIMIT }) => ({

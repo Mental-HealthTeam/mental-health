@@ -1,7 +1,7 @@
 export { authReducer, sessionExpired, selectSessionExpired } from './authSlice'
 export type { SymptomCode } from './types/symptomCode'
 export type { Rating } from './types/rating'
-export { baseQueryWithReauth } from './baseQueryWithReauth.ts'
+
 export {
     authApi,
     useLogoutMutation,
@@ -23,3 +23,4 @@ export type {
 } from './types/session'
 export type { Booking, CreateBookingRequest } from './types/booking'
 export type { BookingRetryInfo } from './types/bookingRetryInfo'
+export { baseApi } from './baseApi'

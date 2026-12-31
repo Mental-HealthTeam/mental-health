@@ -262,6 +262,24 @@ Examples:
 Lower architectural layers must not depend directly
 on application-level store implementation.
 
+### RTK Query Architecture
+
+The frontend uses a single RTK Query API slice for the main backend.
+
+- `shared/api/baseApi.ts` defines the shared API instance.
+- `baseQueryWithReauth` handles authentication and token refresh.
+- Cache tag types are configured centrally in `baseApi`.
+- Domain-specific endpoints are registered using `injectEndpoints`.
+- Endpoint definitions remain within their corresponding FSD slices.
+- The Redux store registers a single API reducer and middleware.
+- The shared API cache is reset on logout.
+
+The contact form preserves its custom base query.
+AI Chat streaming is handled separately using the Fetch API.
+
+When adding new endpoints, extend the existing `baseApi` instead
+of creating another API slice for the same backend.
+
 ## Segments
 
 Slices may contain segments based on their responsibilities:

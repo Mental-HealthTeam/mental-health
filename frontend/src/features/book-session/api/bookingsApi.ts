@@ -1,6 +1,10 @@
-import { createApi } from '@reduxjs/toolkit/query/react'
-import { baseQueryWithReauth } from '@/shared/api'
-import type { Booking, BookingRetryInfo, CreateBookingRequest } from '@/shared/api'
+import {
+    baseApi,
+    type Booking,
+    type BookingRetryInfo,
+    type CreateBookingRequest,
+} from '@/shared/api'
+
 type CreateCheckoutRequest = {
     booking_id: string
 }
@@ -23,11 +27,7 @@ type CancelBookingRequest = {
     confirmNoRefund?: boolean
 }
 
-export const bookingsApi = createApi({
-    reducerPath: 'bookingsApi',
-    baseQuery: baseQueryWithReauth,
-    tagTypes: ['PendingBookings'],
-
+export const bookingsApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
         createBooking: builder.mutation<Booking, CreateBookingRequest>({
             query: (body) => ({
