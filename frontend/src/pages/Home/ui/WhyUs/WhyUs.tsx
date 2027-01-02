@@ -5,8 +5,8 @@ import { useGetFeaturedPsychologistQuery } from '@/entities/specialist'
 import { useDispatch } from 'react-redux'
 import { whyUsCards } from '@/pages/Home/ui/WhyUs/whyUs.data.ts'
 
-import featuredFemaleImage from '@/assets/images/featured-female.png'
-import featuredMaleImage from '@/assets/images/featured-male.png'
+import featuredFemaleImage from '@/assets/images/featured-female.webp'
+import featuredMaleImage from '@/assets/images/featured-male.webp'
 
 import { Container } from '@/shared/ui/Container'
 import { Avatar } from '@/shared/ui/Avatar'
@@ -76,6 +76,7 @@ export const WhyUs = () => {
                     <article className="why-us__specialist" aria-busy={isSpecialistLoading}>
                         <Avatar
                             className="why-us__specialist-image"
+                            loading="lazy"
                             src={isSpecialistLoading ? undefined : specialistImage}
                             alt={specialist?.avatar_url?.trim() ? t('specialist.imageAlt') : ''}
                             shape="rectangle"

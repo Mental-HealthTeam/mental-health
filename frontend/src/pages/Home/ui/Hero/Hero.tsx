@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 
-import heroDesktopImage from '@/assets/images/hero/hero-desktop.png'
-import heroMobileImage from '@/assets/images/hero/hero-mobile.png'
+import heroDesktopImage from '@/assets/images/hero/hero-desktop.webp'
+import heroMobileImage from '@/assets/images/hero/hero-mobile.webp'
 
 import { avatars } from '@/pages/Home/ui/Hero/avatars.ts'
 import { addInitialText, openAiChat } from '@/features/ai-chat'
@@ -47,6 +47,8 @@ export const Hero = () => {
                                 src={heroDesktopImage}
                                 alt={t('imageAlt')}
                                 className="hero__image"
+                                loading="eager"
+                                fetchPriority="high"
                             />
                         </picture>
 

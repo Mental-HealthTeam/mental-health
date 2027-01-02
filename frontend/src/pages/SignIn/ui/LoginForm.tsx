@@ -1,4 +1,4 @@
-import { GoogleLogin } from '@react-oauth/google'
+import { GoogleLogin, GoogleOAuthProvider } from '@react-oauth/google'
 import type { CredentialResponse } from '@react-oauth/google'
 import classNames from 'classnames'
 import { useState } from 'react'
@@ -78,12 +78,14 @@ export const LoginForm = ({
                     </OutlineButton>
 
                     <div className="login-form__google-real">
-                        <GoogleLogin
-                            onSuccess={handleSuccess}
-                            onError={() => setError(t('errorGoogle'))}
-                            size="large"
-                            width="228"
-                        />
+                        <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
+                            <GoogleLogin
+                                onSuccess={handleSuccess}
+                                onError={() => setError(t('errorGoogle'))}
+                                size="large"
+                                width="228"
+                            />
+                        </GoogleOAuthProvider>
                     </div>
                 </div>
 
