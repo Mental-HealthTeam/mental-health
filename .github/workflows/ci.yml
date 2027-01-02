@@ -68,6 +68,8 @@ jobs:
 
   frontend:
     runs-on: ubuntu-latest
+    env:
+      HUSKY: '0'
     defaults:
       run:
         working-directory: frontend
@@ -90,6 +92,9 @@ jobs:
 
       - name: Check FSD architecture
         run: npm run lint:fsd
+
+      - name: Unit tests
+        run: npm run test
 
       - name: Build
         run: npm run build

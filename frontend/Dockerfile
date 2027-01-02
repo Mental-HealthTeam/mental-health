@@ -6,7 +6,7 @@ COPY ./package-lock.json .
 
 COPY ./package.json .
 
-RUN npm ci
+RUN HUSKY=0 npm ci
 
 COPY . .
 

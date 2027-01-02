@@ -12,7 +12,10 @@
         "preview": "vite preview",
         "lint:fsd": "steiger ./src",
         "lint:fsd:fix": "steiger ./src --fix",
-        "test": "vitest run"
+        "test": "vitest run",
+        "prepare": "cd .. && husky frontend/.husky",
+        "lint:staged": "lint-staged",
+        "check": "npm run lint && npm run lint:fsd && npm run test && npm run build"
     },
     "dependencies": {
         "@react-oauth/google": "^0.13.5",
@@ -41,6 +44,8 @@
         "eslint-plugin-react-hooks": "^7.1.1",
         "eslint-plugin-react-refresh": "^0.5.6",
         "globals": "^17.12.0",
+        "husky": "^9.1.7",
+        "lint-staged": "^17.7.1",
         "prettier": "3.9.9",
         "sass": "^1.104.1",
         "steiger": "^0.10.0",
