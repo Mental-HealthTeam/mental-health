@@ -1,18 +1,8 @@
 import { createBrowserRouter } from 'react-router-dom'
 
 import { Home } from '@/pages/Home'
-import { PsychologistProfile } from '@/pages/PsychologistProfile'
-import { SpecialistCabinet } from '@/pages/SpecialistCabinet'
-import { SignIn } from '@/pages/SignIn'
-import { SignUp } from '@/pages/SignUp'
-import { CatalogPage } from '@/pages/CatalogPage'
-import { ClientProfileSettingsPage } from '@/pages/ClientProfileSettingsPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
-import { SlotUnavailablePage } from '@/pages/SlotUnavailablePage'
-import { SuccessPage } from '@/pages/SuccessPage'
-import { SpecialistProfileSettingsPage } from '@/pages/SpecialistProfileSettingsPage'
-import { ClientCabinetPage } from '@/pages/ClientCabinetPage'
-import { PaymentCancelPage } from '@/pages/PaymentCancelPage'
+import { PageLoadingOverlay } from '@/shared/ui/PageLoadingOverlay'
 
 import { RootLayout } from './RootLayout.tsx'
 import { RequireAuth } from './RequireAuth.tsx'
@@ -20,27 +10,84 @@ import { RequireAuth } from './RequireAuth.tsx'
 export const router = createBrowserRouter([
     {
         element: <RootLayout />,
+        hydrateFallbackElement: <PageLoadingOverlay open />,
         children: [
             { path: '/', element: <Home /> },
-            { path: '/psychologist-profile/:id', element: <PsychologistProfile /> },
+            {
+                path: '/psychologist-profile/:id',
+                lazy: async () => ({
+                    Component: (await import('@/pages/PsychologistProfile')).PsychologistProfile,
+                }),
+            },
             {
                 element: <RequireAuth />,
                 children: [
-                    { path: '/cabinet', element: <ClientCabinetPage /> },
-                    { path: '/cabinet/settings', element: <ClientProfileSettingsPage /> },
-                    { path: '/specialist/cabinet', element: <SpecialistCabinet /> },
+                    {
+                        path: '/cabinet',
+                        lazy: async () => ({
+                            Component: (await import('@/pages/ClientCabinetPage'))
+                                .ClientCabinetPage,
+                        }),
+                    },
+                    {
+                        path: '/cabinet/settings',
+                        lazy: async () => ({
+                            Component: (await import('@/pages/ClientProfileSettingsPage'))
+                                .ClientProfileSettingsPage,
+                        }),
+                    },
+                    {
+                        path: '/specialist/cabinet',
+                        lazy: async () => ({
+                            Component: (await import('@/pages/SpecialistCabinet'))
+                                .SpecialistCabinet,
+                        }),
+                    },
                     {
                         path: '/specialist/settings/profile',
-                        element: <SpecialistProfileSettingsPage />,
+                        lazy: async () => ({
+                            Component: (await import('@/pages/SpecialistProfileSettingsPage'))
+                                .SpecialistProfileSettingsPage,
+                        }),
                     },
                 ],
             },
-            { path: '/catalog', element: <CatalogPage /> },
-            { path: '/slot-unavailable', element: <SlotUnavailablePage /> },
-            { path: '/payment/success', element: <SuccessPage /> },
-            { path: '/payment/cancel', element: <PaymentCancelPage /> },
-            { path: '/sign-in', element: <SignIn /> },
-            { path: '/sign-up', element: <SignUp /> },
+            {
+                path: '/catalog',
+                lazy: async () => ({
+                    Component: (await import('@/pages/CatalogPage')).CatalogPage,
+                }),
+            },
+            {
+                path: '/slot-unavailable',
+                lazy: async () => ({
+                    Component: (await import('@/pages/SlotUnavailablePage')).SlotUnavailablePage,
+                }),
+            },
+            {
+                path: '/payment/success',
+                lazy: async () => ({
+                    Component: (await import('@/pages/SuccessPage')).SuccessPage,
+                }),
+            },
+            {
+                path: '/payment/cancel',
+                lazy: async () => ({
+                    Component: (await import('@/pages/PaymentCancelPage')).PaymentCancelPage,
+                }),
+            },
+            {
+                path: '/sign-in',
+                lazy: async () => ({
+                    Component: (await import('@/pages/SignIn')).SignIn,
+                }),
+            },
+            {
+                path: '/sign-up',
+                lazy: async () => ({
+                    Component: (await import('@/pages/SignUp')).SignUp,
+                }),
+            },
             { path: '*', element: <NotFoundPage /> },
         ],
     },

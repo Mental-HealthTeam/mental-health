@@ -19,6 +19,7 @@ type Props = {
     variant?: AvatarVariant
     fluid?: boolean
     className?: string
+    loading?: 'eager' | 'lazy'
 }
 
 const AvatarContent = ({
@@ -29,6 +30,7 @@ const AvatarContent = ({
     shape = 'rounded',
     variant = 'default',
     fluid = false,
+    loading = 'eager',
     className,
 }: Props) => {
     const [imageStatus, setImageStatus] = useState<'loading' | 'loaded' | 'error'>('loading')
@@ -65,6 +67,7 @@ const AvatarContent = ({
                 <img
                     src={src}
                     alt=""
+                    loading={loading}
                     decoding="async"
                     onLoad={() => setImageStatus('loaded')}
                     onError={() => setImageStatus('error')}

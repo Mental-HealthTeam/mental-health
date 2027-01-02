@@ -25,7 +25,13 @@ export const SpecialistIdentity = ({
     className,
 }: Props) => (
     <div className={classNames('specialist-identity', className)} aria-busy={isLoading}>
-        <Avatar src={avatarUrl ?? undefined} alt="" size="large" isLoading={isLoading} />
+        <Avatar
+            src={avatarUrl ?? undefined}
+            alt=""
+            loading="lazy"
+            size="large"
+            isLoading={isLoading}
+        />
 
         <div className="specialist-identity__details">
             <Name className="specialist-identity__name" id={nameId}>
