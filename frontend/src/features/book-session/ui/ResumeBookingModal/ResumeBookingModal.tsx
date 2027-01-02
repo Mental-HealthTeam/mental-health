@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import type { Booking } from '@/shared/api'
@@ -19,6 +18,8 @@ type Props = {
     onContinue: () => void
     isLoading?: boolean
     error?: string | null
+    open: boolean
+    onExited: () => void
 }
 
 export const ResumeBookingModal = ({
@@ -29,14 +30,15 @@ export const ResumeBookingModal = ({
     onContinue,
     isLoading = false,
     error = null,
+    open,
+    onExited,
 }: Props) => {
     const { t, i18n } = useTranslation('specialistProfile')
-    const [isOpen, setIsOpen] = useState(true)
 
     const language = i18n.resolvedLanguage ?? i18n.language ?? 'uk'
     const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
 
-    const actionsDisabled = isLoading || !isOpen
+    const actionsDisabled = isLoading || !open
 
     const selectedBooking =
         bookings.find((booking) => booking.booking_id === selectedBookingId) ?? null
@@ -54,21 +56,15 @@ export const ResumeBookingModal = ({
             currency: booking.currency,
         }).format(Number(booking.price))
 
-    const handleClose = () => {
-        if (!isLoading) {
-            setIsOpen(false)
-        }
-    }
-
     return (
         <Modal
-            open={isOpen}
+            open={open}
             className="resume-booking-modal"
             title={t('resumeBooking.title')}
             closeLabel={t('resumeBooking.close')}
             closeDisabled={actionsDisabled}
-            onClose={handleClose}
-            onExited={onClose}
+            onClose={onClose}
+            onExited={onExited}
         >
             <div className="resume-booking-modal__content" aria-busy={isLoading}>
                 <p className="resume-booking-modal__description">
@@ -153,7 +149,7 @@ export const ResumeBookingModal = ({
                             {t('resumeBooking.continue')}
                         </PrimaryButton>
 
-                        <OutlineButton disabled={actionsDisabled} onClick={handleClose}>
+                        <OutlineButton disabled={actionsDisabled} onClick={onClose}>
                             {t('resumeBooking.later')}
                         </OutlineButton>
                     </div>

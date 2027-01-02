@@ -8,3 +8,5 @@ export {
     bookingsApi,
 } from './api/bookingsApi'
 export { bookingReducer } from './model/bookingSlice'
+export { BookingSlotsModalContainer } from './ui/BookingSlotsModal/BookingSlotsModalContainer'
+export { ResumeBookingModalContainer } from './ui/BookingSlotsModal/ResumeBookingModalContainer'

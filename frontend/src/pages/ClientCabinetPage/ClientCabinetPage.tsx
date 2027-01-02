@@ -40,10 +40,6 @@ export const ClientCabinetPage = () => {
         trackEvent({ event: 'client_cabinet_viewed' })
     }, [])
 
-    const handleJoinSession = () => {
-        trackEvent({ event: 'client_session_link_clicked' })
-    }
-
     return (
         <div className="client-cabinet-page">
             <Header variant="page" navigationItems={cabinetClientNavigationItems} />
@@ -78,10 +74,7 @@ export const ClientCabinetPage = () => {
                             />
                         )}
 
-                        <ClientSessionsTable
-                            isLoading={isLoading}
-                            onJoinSession={handleJoinSession}
-                        />
+                        <ClientSessionsTable isLoading={isLoading} />
                     </div>
                 </Container>
             </main>

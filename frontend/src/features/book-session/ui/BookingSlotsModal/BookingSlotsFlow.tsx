@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ComponentType } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -50,15 +50,24 @@ export const BookingSlotsFlow = (props: BookingSlotsModalProps) => {
     if (loadError) {
         throw loadError
     }
+    const closedByUser = useRef(false)
 
     if (!isLoaderHidden || !Component) {
         return (
             <ModalLoadingFallback
-                open={!Component}
+                open={props.open && !Component}
                 loadingLabel={t('bookingModal.loading')}
                 closeLabel={t('bookingModal.close')}
-                onClose={props.onClose}
+                onClose={() => {
+                    closedByUser.current = true
+                    props.onClose()
+                }}
                 onExited={() => {
+                    if (closedByUser.current || !props.open) {
+                        props.onExited?.()
+                        return
+                    }
+
                     setIsLoaderHidden(true)
                 }}
             />

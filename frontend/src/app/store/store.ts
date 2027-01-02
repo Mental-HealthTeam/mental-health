@@ -7,9 +7,11 @@ import { psychologistsApi } from '@/entities/specialist'
 import { reviewsApi } from '@/entities/review'
 import { bookingReducer, bookingsApi } from '@/features/book-session'
 import { authApi, authReducer } from '@/shared/api'
+import { modalReducer } from '@/shared/model'
 
 export const store = configureStore({
     reducer: {
+        modal: modalReducer,
         aiChat: aiChatReducer,
         auth: authReducer,
         booking: bookingReducer,

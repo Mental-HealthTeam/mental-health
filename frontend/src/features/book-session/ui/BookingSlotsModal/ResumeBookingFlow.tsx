@@ -21,9 +21,18 @@ type Props = {
     onClose: () => void
     onExpired: () => void
     onCheckoutReady: (checkoutUrl: string) => void
+    open: boolean
+    onExited: () => void
 }
 
-export const ResumeBookingFlow = ({ bookings, onClose, onExpired, onCheckoutReady }: Props) => {
+export const ResumeBookingFlow = ({
+    bookings,
+    onClose,
+    onExpired,
+    onCheckoutReady,
+    open,
+    onExited,
+}: Props) => {
     const dispatch = useDispatch()
     const navigate = useNavigate()
     const location = useLocation()
@@ -124,6 +133,8 @@ export const ResumeBookingFlow = ({ bookings, onClose, onExpired, onCheckoutRead
                 onContinue={handleContinue}
                 isLoading={isLoading}
                 error={error ? t('bookingModal.requestError') : null}
+                open={open}
+                onExited={onExited}
             />
         </Suspense>
     )

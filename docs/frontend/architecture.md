@@ -262,6 +262,73 @@ Examples:
 Lower architectural layers must not depend directly
 on application-level store implementation.
 
+## Modal Management
+
+Global modals are managed through a centralized Redux slice
+and rendered by a single ModalRoot.
+
+### Structure
+
+```text
+shared/model/modal/
+├── index.ts
+├── modalTypes.ts
+├── modalSlice.ts
+├── modalSelectors.ts
+└── modalSlice.test.ts
+
+app/router/modals/
+├── ModalRoot.tsx
+└── modalRegistry.tsx
+```
+
+### Architecture
+
+- Modal identifiers and payloads are strongly typed.
+- Redux state contains only serializable data.
+- ModalRoot renders registered modal components.
+- Only one managed modal is active at a time.
+- Pending modals are opened after the active modal exits.
+- Business logic remains within the corresponding FSD slices.
+- Local component-specific dialogs may retain local state.
+
+### Lifecycle
+
+1. `openModal` requests a modal.
+2. `closeModal` initiates its closing lifecycle.
+3. `modalExited` clears the active modal or activates
+   the pending modal.
+
+### Registered Modals
+
+- `legalDocument`
+- `sessionDetails`
+- `cancelSession`
+- `bookingSlots`
+- `resumeBooking`
+
+BookingModalProvider remains responsible for booking data,
+polling, booking recovery, and payment redirection.
+
+### Usage
+
+```tsx
+dispatch(
+    openModal({
+        type: 'legalDocument',
+        props: { documentKey: 'privacy' },
+    }),
+)
+```
+
+### Testing
+
+Modal state transitions are covered by Vitest unit tests.
+
+```bash
+npm run test
+```
+
 ## Segments
 
 Slices may contain segments based on their responsibilities:
@@ -324,6 +391,7 @@ When introducing new functionality:
 npm run lint
 npm run lint:fsd
 npm run build
+npm run test
 ```
 
 ## Architecture Maintenance

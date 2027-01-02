@@ -1,5 +1,4 @@
 import classNames from 'classnames'
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
@@ -14,17 +13,13 @@ import {
 
 import { Container } from '@/shared/ui/Container'
 import { LogoIcon } from '@/shared/ui/Icons'
+import { useDispatch } from 'react-redux'
+import { openModal, type LegalDocumentKey } from '@/shared/model'
 
 import './Footer.scss'
-import { type LegalDocumentKey, LegalDocumentModal } from './LegalDocumentModal.tsx'
 
 type Props = {
     variant?: 'default' | 'page'
-}
-
-type LegalDocumentState = {
-    key: LegalDocumentKey
-    open: boolean
 }
 
 const isLegalDocumentKey = (key: LegalLinkKey): key is LegalDocumentKey =>
@@ -37,12 +32,7 @@ export const Footer = ({ variant = 'default' }: Props) => {
     const { t: tAccessibility } = useTranslation('accessibility')
     const { t: tNavigation } = useTranslation('navigation')
     const { t: tFooter } = useTranslation('footer')
-
-    const [legalDocument, setLegalDocument] = useState<LegalDocumentState | null>(null)
-
-    const closeLegalDocument = () => {
-        setLegalDocument((current) => (current ? { ...current, open: false } : null))
-    }
+    const dispatch = useDispatch()
 
     return (
         <footer
@@ -157,7 +147,12 @@ export const Footer = ({ variant = 'default' }: Props) => {
                                                     className="footer__legal-trigger"
                                                     aria-haspopup="dialog"
                                                     onClick={() =>
-                                                        setLegalDocument({ key, open: true })
+                                                        dispatch(
+                                                            openModal({
+                                                                type: 'legalDocument',
+                                                                props: { documentKey: key },
+                                                            }),
+                                                        )
                                                     }
                                                 >
                                                     {tFooter(`legal.${key}`)}
@@ -198,15 +193,6 @@ export const Footer = ({ variant = 'default' }: Props) => {
                     </p>
                 </div>
             </Container>
-
-            {legalDocument && (
-                <LegalDocumentModal
-                    documentKey={legalDocument.key}
-                    open={legalDocument.open}
-                    onClose={closeLegalDocument}
-                    onExited={() => setLegalDocument(null)}
-                />
-            )}
         </footer>
     )
 }

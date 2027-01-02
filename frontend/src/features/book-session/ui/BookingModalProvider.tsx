@@ -3,6 +3,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
+import { openModal, closeModal, selectActiveModal } from '@/shared/model'
 
 import { PageLoadingOverlay } from '@/shared/ui/PageLoadingOverlay'
 import { useGetPendingBookingsQuery } from '../api/bookingsApi.ts'
@@ -10,8 +12,7 @@ import { useGetPsychologistByIdQuery } from '@/entities/specialist'
 import type { Booking } from '@/shared/api'
 import { BookingModalContext } from '../model/booking-modal-context.ts'
 import type { OpenBookingModalOptions } from '../model/booking-modal-context.ts'
-import { BookingSlotsFlow } from './BookingSlotsModal/BookingSlotsFlow.tsx'
-import { ResumeBookingFlow } from './BookingSlotsModal/ResumeBookingFlow.tsx'
+
 import { canContinuePayment } from '../model/bookingResume.utils.ts'
 import { usePendingBookingResume } from '../model/usePendingBookingResume.ts'
 import { useDraftBookingResume } from '../model/useDraftBookingResume.ts'
@@ -21,11 +22,6 @@ const BOOKING_CHECK_INTERVAL = 5000
 const BOOKING_POLLING_INTERVAL = 20000
 const SLOTS_POLLING_INTERVAL = 20000
 
-type Request = BookingModalRequest & {
-    instanceId: number
-    locationKey: string
-}
-
 type Props = {
     children: ReactNode
 }
@@ -34,20 +30,33 @@ export const BookingModalProvider = ({ children }: Props) => {
     const location = useLocation()
     const { t, i18n } = useTranslation('paymentCancel')
 
-    const nextId = useRef(0)
     const redirectingRef = useRef(false)
 
-    const [request, setRequest] = useState<Request | null>(null)
-    const [manualBookings, setManualBookings] = useState<Booking[] | null>(null)
     const [paymentRedirectUrl, setPaymentRedirectUrl] = useState<string | null>(null)
     const [now, setNow] = useState(() => Date.now())
 
-    const activeRequest = request?.locationKey === location.key ? request : null
+    const dispatch = useDispatch()
+    const activeModal = useSelector(selectActiveModal)
+
+    const activeRequest =
+        activeModal?.type === 'bookingSlots' && activeModal.props.locationKey === location.key
+            ? activeModal.props
+            : null
 
     const closeBookingModal = useCallback(() => {
-        setRequest(null)
-        setManualBookings(null)
-    }, [])
+        if (activeModal?.type === 'bookingSlots' || activeModal?.type === 'resumeBooking') {
+            dispatch(closeModal(activeModal.id))
+        }
+    }, [activeModal, dispatch])
+
+    useEffect(() => {
+        if (
+            activeModal?.type === 'bookingSlots' &&
+            activeModal.props.locationKey !== location.key
+        ) {
+            dispatch(closeModal(activeModal.id))
+        }
+    }, [activeModal, location.key, dispatch])
 
     const { user, isCheckingUser, isReturnPage, language } = usePendingBookingResume({
         onUserChange: closeBookingModal,
@@ -99,17 +108,6 @@ export const BookingModalProvider = ({ children }: Props) => {
         },
     )
 
-    const currentSpecialist =
-        updatedSpecialist?.psychologist_id === activeRequest?.specialist.psychologist_id
-            ? updatedSpecialist
-            : activeRequest?.specialist
-
-    const currentSlots =
-        updatedSpecialist &&
-        updatedSpecialist.psychologist_id === activeRequest?.specialist.psychologist_id
-            ? updatedSpecialist.mock_slots
-            : (activeRequest?.slots ?? [])
-
     useEffect(() => {
         if (!hasPendingBookings) {
             return
@@ -140,51 +138,48 @@ export const BookingModalProvider = ({ children }: Props) => {
         }
     }, [hasPendingBookings, user, isCheckingUser, refetchPendingBookings])
 
-    const activeManualBookings = useMemo(() => {
-        if (!manualBookings) {
-            return []
-        }
+    const openPendingBookingModal = useCallback(
+        (bookings: Booking[]) => {
+            if (redirectingRef.current) {
+                return
+            }
 
-        const bookingIds = new Set(manualBookings.map((booking) => booking.booking_id))
+            const activeBookings = bookings.filter(canContinuePayment)
 
-        return pendingBookings.filter((booking) => bookingIds.has(booking.booking_id))
-    }, [manualBookings, pendingBookings])
+            if (activeBookings.length === 0) {
+                return
+            }
 
-    const closePendingBookingModal = useCallback(() => {
-        setManualBookings(null)
-    }, [])
-
-    const openPendingBookingModal = useCallback((bookings: Booking[]) => {
-        if (redirectingRef.current) {
-            return
-        }
-
-        const activeBookings = bookings.filter(canContinuePayment)
-
-        if (activeBookings.length === 0) {
-            return
-        }
-
-        setRequest(null)
-        setManualBookings(activeBookings)
-    }, [])
+            dispatch(
+                openModal({
+                    type: 'resumeBooking',
+                    props: {
+                        bookingIds: activeBookings.map((booking) => booking.booking_id),
+                        locationKey: location.key,
+                    },
+                }),
+            )
+        },
+        [dispatch, location.key],
+    )
 
     const handleExpiredBooking = useCallback(() => {
-        setManualBookings(null)
         void refetchPendingBookings()
     }, [refetchPendingBookings])
 
-    const handleCheckoutReady = useCallback((checkoutUrl: string) => {
-        if (redirectingRef.current) {
-            return
-        }
+    const handleCheckoutReady = useCallback(
+        (checkoutUrl: string) => {
+            if (redirectingRef.current) {
+                return
+            }
 
-        redirectingRef.current = true
+            redirectingRef.current = true
 
-        setRequest(null)
-        setManualBookings(null)
-        setPaymentRedirectUrl(checkoutUrl)
-    }, [])
+            closeBookingModal()
+            setPaymentRedirectUrl(checkoutUrl)
+        },
+        [closeBookingModal],
+    )
 
     useEffect(() => {
         if (!paymentRedirectUrl) {
@@ -222,17 +217,17 @@ export const BookingModalProvider = ({ children }: Props) => {
                 return
             }
 
-            nextId.current += 1
-
-            setManualBookings(null)
-
-            setRequest({
-                ...options,
-                instanceId: nextId.current,
-                locationKey: location.key,
-            })
+            dispatch(
+                openModal({
+                    type: 'bookingSlots',
+                    props: {
+                        ...options,
+                        locationKey: location.key,
+                    },
+                }),
+            )
         },
-        [location.key],
+        [dispatch, location.key],
     )
 
     const openBookingModal = useCallback(
@@ -248,44 +243,39 @@ export const BookingModalProvider = ({ children }: Props) => {
         onResume: showBookingModal,
     })
 
+    useEffect(() => {
+        if (
+            (activeModal?.type === 'bookingSlots' || activeModal?.type === 'resumeBooking') &&
+            activeModal.props.locationKey !== location.key
+        ) {
+            dispatch(closeModal(activeModal.id))
+        }
+    }, [activeModal, location.key, dispatch])
+
     const contextValue = useMemo(
         () => ({
             openBookingModal,
             closeBookingModal,
             pendingBookings,
             openPendingBookingModal,
+            updatedSpecialist,
+            onCheckoutReady: handleCheckoutReady,
+            onBookingExpired: handleExpiredBooking,
         }),
-        [openBookingModal, closeBookingModal, pendingBookings, openPendingBookingModal],
+        [
+            openBookingModal,
+            closeBookingModal,
+            pendingBookings,
+            openPendingBookingModal,
+            updatedSpecialist,
+            handleCheckoutReady,
+            handleExpiredBooking,
+        ],
     )
 
     return (
         <BookingModalContext.Provider value={contextValue}>
             {children}
-
-            {!paymentRedirectUrl && activeRequest && (
-                <BookingSlotsFlow
-                    key={activeRequest.instanceId}
-                    open
-                    specialist={currentSpecialist ?? activeRequest.specialist}
-                    slots={currentSlots}
-                    timeZone={activeRequest.timeZone}
-                    initialSelectedTime={activeRequest.initialSelectedTime}
-                    aiSessionId={activeRequest.aiSessionId}
-                    selectionSource={activeRequest.selectionSource}
-                    onClose={closeBookingModal}
-                    onCheckoutReady={handleCheckoutReady}
-                />
-            )}
-
-            {!paymentRedirectUrl && !activeRequest && activeManualBookings.length > 0 && (
-                <ResumeBookingFlow
-                    bookings={activeManualBookings}
-                    onClose={closePendingBookingModal}
-                    onExpired={handleExpiredBooking}
-                    onCheckoutReady={handleCheckoutReady}
-                />
-            )}
-
             <PageLoadingOverlay
                 open={Boolean(paymentRedirectUrl)}
                 message={t('states.redirecting')}
