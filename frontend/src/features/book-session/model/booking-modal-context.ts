@@ -9,11 +9,6 @@ export type BookingSpecialist = Pick<
     'psychologist_id' | 'full_name' | 'avatar_url' | 'session_minutes' | 'price_per_hour'
 >
 
-export type BookingSelection = {
-    specialist: BookingSpecialist
-    selectedTime: string
-}
-
 export type OpenBookingModalOptions = {
     specialist: BookingSpecialist
     slots: Slot[]
@@ -26,6 +21,9 @@ type BookingModalContextValue = {
     closeBookingModal: () => void
     pendingBookings: Booking[]
     openPendingBookingModal: (bookings: Booking[]) => void
+    updatedSpecialist?: SpecialistProfile
+    onCheckoutReady: (checkoutUrl: string) => void
+    onBookingExpired: () => void
 }
 
 export const BookingModalContext = createContext<BookingModalContextValue | null>(null)

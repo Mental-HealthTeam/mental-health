@@ -2,46 +2,29 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch } from 'react-redux'
-
-import { useCancelBookingMutation } from '@/features/book-session'
+import { openModal } from '@/shared/model'
 import {
-    clientCabinetApi,
+    type ClientSessionsFilter,
     useClientSessionsQuery,
     useSetSessionSavedMutation,
-    type ClientSessionsFilter,
 } from '@/entities/client'
 import type { SessionBooking } from '@/shared/api'
-import {
-    ApiErrorResolver,
-    type BookingCancellationErrorKey,
-} from '@/pages/ClientCabinetPage/lib/ApiErrorResolver.ts'
 import { OutlineButton } from '@/shared/ui/Buttons'
-import { CancelSessionModal } from './CancelSessionModal.tsx'
 import { ClientSessionFilters } from './ClientSessionFilters.tsx'
 import { ClientSessionRow } from './ClientSessionRow.tsx'
 import { ClientSessionsPagination } from './ClientSessionsPagination.tsx'
 import { ClientSessionsPanel } from './ClientSessionsPanel.tsx'
 import { ClientSessionsTableSkeleton } from './ClientSessionsTableSkeleton.tsx'
-import { formatSessionDateTime, getJoinUrl } from './clientSessionTime.ts'
-import { SessionDetailsModal } from './SessionDetailsModal.tsx'
 
 import './ClientSessionsTable.scss'
 
 const PAGE_SIZE = 5
 
-type SessionModal = 'details' | 'cancel'
-
-type CancellationError = {
-    messageKey: BookingCancellationErrorKey
-    retryBlocked: boolean
-}
-
 type Props = {
-    onJoinSession?: (sessionId: string) => void
     isLoading: boolean
 }
 
-export const ClientSessionsTable = ({ onJoinSession, isLoading }: Props) => {
+export const ClientSessionsTable = ({ isLoading }: Props) => {
     const dispatch = useDispatch()
     const reduceMotion = Boolean(useReducedMotion())
     const { t, i18n } = useTranslation('clientCabinet', { keyPrefix: 'sessionsTable' })
@@ -51,17 +34,12 @@ export const ClientSessionsTable = ({ onJoinSession, isLoading }: Props) => {
     const [activeFilter, setActiveFilter] = useState<ClientSessionsFilter>('scheduled')
     const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
     const [now, setNow] = useState(() => Date.now())
-    const [selectedSession, setSelectedSession] = useState<SessionBooking | null>(null)
-    const [sessionModal, setSessionModal] = useState<SessionModal>('details')
-    const [isModalOpen, setIsModalOpen] = useState(false)
-    const [confirmNoRefund, setConfirmNoRefund] = useState(false)
-    const [cancelError, setCancelError] = useState<CancellationError | null>(null)
 
     const { currentData, isFetching, isError, refetch } = useClientSessionsQuery({
         filter: activeFilter,
         lang: language,
     })
-    const [cancelBooking, { isLoading: isCancelling }] = useCancelBookingMutation()
+
     const [
         setSessionSaved,
         { isLoading: isSavingSession, isError: hasSaveError, reset: resetSave },
@@ -69,24 +47,12 @@ export const ClientSessionsTable = ({ onJoinSession, isLoading }: Props) => {
 
     const scrollRef = useRef<HTMLDivElement>(null)
     const nextRowIndexRef = useRef<number | null>(null)
-    const nextModalRef = useRef<SessionModal | null>(null)
-    const cancelInFlightRef = useRef(false)
 
     const showSkeleton = isFetching && !currentData
     const showLoadError = isError && !currentData && !isFetching
     const panelState = currentData ? 'table' : showLoadError ? 'error' : 'loading'
     const sessions = currentData?.items ?? []
     const visibleSessions = sessions.slice(0, visibleCount)
-
-    const liveSession = sessions.find(
-        (session) => session.booking_id === selectedSession?.booking_id,
-    )
-    const modalSession = liveSession ?? selectedSession
-    const { date: modalDate, time: modalTime } = formatSessionDateTime(
-        modalSession?.selected_time,
-        language,
-    )
-    const modalJoinUrl = liveSession ? getJoinUrl(liveSession, now) : null
 
     useEffect(() => {
         const timer = window.setInterval(() => setNow(Date.now()), 1000)
@@ -136,83 +102,19 @@ export const ClientSessionsTable = ({ onJoinSession, isLoading }: Props) => {
     }
 
     const openSessionDetails = (session: SessionBooking) => {
-        nextModalRef.current = null
-        setConfirmNoRefund(false)
-        setCancelError(null)
-        setSelectedSession(session)
-        setSessionModal('details')
-        setIsModalOpen(true)
-    }
-
-    const closeSessionModal = () => {
-        setIsModalOpen(false)
-    }
-
-    const openCancelModal = () => {
-        if (!isModalOpen || cancelInFlightRef.current) return
-
-        setConfirmNoRefund(false)
-        setCancelError(null)
-        nextModalRef.current = 'cancel'
-        closeSessionModal()
-    }
-
-    const handleSessionModalExited = () => {
-        const nextModal = nextModalRef.current
-        nextModalRef.current = null
-
-        if (nextModal) {
-            setSessionModal(nextModal)
-            setIsModalOpen(true)
-            return
-        }
-
-        setSelectedSession(null)
-    }
-
-    const handleJoin = () => {
-        if (!liveSession || !modalJoinUrl) return
-
-        window.open(modalJoinUrl, '_blank', 'noopener,noreferrer')
-        onJoinSession?.(liveSession.booking_id)
-    }
-
-    const handleCancelSession = async () => {
-        if (
-            !selectedSession ||
-            !isModalOpen ||
-            cancelInFlightRef.current ||
-            cancelError?.retryBlocked
-        ) {
-            return
-        }
-
-        cancelInFlightRef.current = true
-
-        try {
-            await cancelBooking({
-                bookingId: selectedSession.booking_id,
-                lang: language,
-                confirmNoRefund,
-            }).unwrap()
-
-            closeSessionModal()
-            dispatch(clientCabinetApi.util.invalidateTags(['ClientSessions']))
-        } catch (error: unknown) {
-            const resolution = ApiErrorResolver.forBookingCancellation(error)
-
-            if (resolution.action === 'confirmNoRefund') {
-                setCancelError(null)
-                setConfirmNoRefund(true)
-            } else {
-                setCancelError({
-                    messageKey: resolution.messageKey,
-                    retryBlocked: resolution.retryBlocked,
-                })
-            }
-        } finally {
-            cancelInFlightRef.current = false
-        }
+        dispatch(
+            openModal({
+                type: 'sessionDetails',
+                props: {
+                    bookingId: session.booking_id,
+                    selectedTime: session.selected_time,
+                    filter: activeFilter,
+                    name: session.psychologist.full_name,
+                    avatarUrl: session.psychologist.avatar_url,
+                    isVerified: session.psychologist.is_verified,
+                },
+            }),
+        )
     }
 
     return (
@@ -318,36 +220,6 @@ export const ClientSessionsTable = ({ onJoinSession, isLoading }: Props) => {
                     />
                 )}
             </ClientSessionsPanel>
-
-            {modalSession &&
-                (sessionModal === 'details' ? (
-                    <SessionDetailsModal
-                        open={isModalOpen}
-                        isVerified={modalSession.psychologist.is_verified}
-                        name={modalSession.psychologist.full_name}
-                        avatarUrl={modalSession.psychologist.avatar_url}
-                        date={modalDate}
-                        time={modalTime}
-                        canJoin={Boolean(modalJoinUrl)}
-                        onJoin={handleJoin}
-                        onCancel={openCancelModal}
-                        onClose={closeSessionModal}
-                        onExited={handleSessionModalExited}
-                    />
-                ) : (
-                    <CancelSessionModal
-                        open={isModalOpen}
-                        date={modalDate}
-                        time={modalTime}
-                        confirmNoRefund={confirmNoRefund}
-                        isCancelling={isCancelling}
-                        error={cancelError ? t(cancelError.messageKey) : null}
-                        retryBlocked={cancelError?.retryBlocked ?? false}
-                        onConfirm={() => void handleCancelSession()}
-                        onClose={closeSessionModal}
-                        onExited={handleSessionModalExited}
-                    />
-                ))}
         </section>
     )
 }

@@ -25,6 +25,7 @@ export const BookingSlotsModal = ({
     timeZone,
     aiSessionId,
     selectionSource,
+    onExited,
 }: BookingSlotsModalProps) => {
     const { t, i18n } = useTranslation('specialistProfile')
     const { pendingBookings } = useBookingModal()
@@ -112,6 +113,7 @@ export const BookingSlotsModal = ({
             closeLabel={t('bookingModal.close')}
             closeDisabled={isSubmitting}
             onClose={handleClose}
+            onExited={onExited}
         >
             <div className="booking-slots-modal__layout" aria-busy={isSubmitting}>
                 <header className="booking-slots-modal__header">

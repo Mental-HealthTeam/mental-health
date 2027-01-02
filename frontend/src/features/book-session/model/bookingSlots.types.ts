@@ -1,22 +1,13 @@
-import type { Slot, SpecialistProfile } from '@/entities/specialist'
-import type { SelectionSource } from '@/shared/lib/analytics.ts'
+import type { BookingSlotsModalPayload } from '@/shared/model'
 
-export type BookingSpecialistData = Pick<
-    SpecialistProfile,
-    'psychologist_id' | 'full_name' | 'avatar_url' | 'session_minutes' | 'price_per_hour'
->
+export type BookingSpecialistData = BookingSlotsModalPayload['specialist']
 
-export type BookingSlotsModalProps = {
+export type BookingSlotsModalProps = BookingSlotsModalPayload & {
     open: boolean
-    specialist: BookingSpecialistData
-    slots: Slot[]
-    initialSelectedTime?: string
     onClose: () => void
+    onExited?: () => void
     onCheckoutReady: (checkoutUrl: string) => void
     onContinue?: (selectedTime: string) => void
-    timeZone?: string
-    aiSessionId?: string
-    selectionSource?: SelectionSource
 }
 
 export type SlotGroup = {
