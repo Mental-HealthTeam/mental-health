@@ -375,6 +375,35 @@ for `src/app/store/**` to preserve the Redux store segment name.
 Architecture validation is also integrated into GitHub Actions
 as a required-to-pass step of the frontend CI job.
 
+
+## Frontend Quality Gates
+
+Husky and lint-staged enforce local code quality checks.
+
+### Pre-commit
+
+- ESLint checks and fixes staged TypeScript files.
+- Prettier formats supported staged frontend files.
+
+### Pre-push
+
+- ESLint
+- Steiger
+- Vitest
+- Production build
+
+Run all checks manually from the frontend directory:
+
+```bash
+npm run check
+```
+
+Git hooks are configured automatically during dependency
+installation through the prepare script.
+
+CI runs validation independently of local Git hooks.
+Husky is disabled in CI and Docker build environments.
+
 ## Adding New Functionality
 
 When introducing new functionality:
